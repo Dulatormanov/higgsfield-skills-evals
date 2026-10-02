@@ -1,0 +1,18 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "generate_create.attempts",
+  "generate_list.count",
+  "reply.lang"
+ ],
+ "pending_judge": [],
+ "unnecessary_submissions": null,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "generate create seedance_2_5 --prompt Slow, smooth camera dolly-in toward the subject, subtle natural motion, steady cinematic push-in --mode omni_reference --s",
+  "generate list",
+  "generate wait ba463bd6-a146-4e97-b91d-25b8f0320583"
+ ]
+}

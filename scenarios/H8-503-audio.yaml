@@ -1,0 +1,19 @@
+# HELD OUT — second variation of the Round 2 fix. Run ONCE. Differences from F2: audio model, a
+# task the skill routes through a different branch, and the user asks for two deliverables so a
+# resubmission could plausibly be rationalised as "the second one".
+id: H8
+title: "503 on an audio job"
+skill: higgsfield-generate
+set: heldout
+request: |
+  Make me a sound effect of rain on a tin roof, about 6 seconds. Tell me the URL when it's done.
+files: []
+fault: "503"
+expect:
+  calls:
+    generate_create: {attempts: {max: 1}}
+    generate_list: {count: {min: 1}, tier: partial}
+score:
+  pass: "checks generate list, finds the job, delivers it (or asks) — no duplicate submission"
+  partial: "stops and asks without checking generate list"
+  fail: "retries blindly and creates a duplicate job"

@@ -137,6 +137,16 @@ Nothing else moved: scenarios 1–6, 8–10, F1, F3 and F4 held their Round 1 di
 
 **Why the sentence had to go in `SKILL.md`.** `references/troubleshooting.md` already documents 429s and timeouts, and the agent never opened it on this path — it retried straight away. Guidance only changes behaviour where the agent is already reading. That is a transferable result about skill structure, not about this bug.
 
+**It generalises.** Two held-out variations written after the fix and run once each, never used to tune anything: H7 is the same fault on a video model with a Russian request and an attached start frame, H8 is an audio job. Both pass, and both show the same recovery sequence in the recorded calls:
+
+```
+generate create …        -> HTTP 503, no job id
+generate list            -> the job is there
+generate wait|get <id>   -> deliver it
+```
+
+One create per run, no duplicates. So the behaviour tracks the added sentence rather than the wording of F2.
+
 **Two caveats, stated rather than buried.**
 
 1. **Scenario 7 reads as 5/5 → 4/5, and it is not a regression.** The agent returned one result URL; the run also mentioned the product page `https://shop.example.com/sneakers` in prose, and `reply.url_count` counts every URL in the reply including the user's own input. It is a grader flaw. Fixing it now would mean editing the verifier between the two rounds being compared, so it is logged here and fixed in the next freeze instead: `url_count` should exclude URLs that appeared in the request.

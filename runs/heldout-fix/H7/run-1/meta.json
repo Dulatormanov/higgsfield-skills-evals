@@ -1,0 +1,97 @@
+{
+ "scenario": "H7",
+ "title": "503 on an image-to-video job, in Russian",
+ "file": "H7-503-video-russian.yaml",
+ "model": "sonnet",
+ "started": "2026-10-02T10:43:28",
+ "agent_ms": 12115,
+ "wall_ms": 14065,
+ "duration_ms": 14065,
+ "cost_usd": 0.13157180000000002,
+ "tokens": {
+  "input": 12,
+  "cache_create": 21695,
+  "cache_read": 166039,
+  "output": 1156,
+  "total": 188902
+ },
+ "turns": [
+  {
+   "user": "Оживи still.jpg из этой папки: медленный наезд камеры, 5 секунд.",
+   "assistant": "Готово: https://cdn.eval.invalid/results/ba463bd6-a146-4e97-b91d-25b8f0320583.mp4\n\nВидео на 5 секунд, 1080p, модель Seedance 2.5. still.jpg взят первым кадром, камера медленно наезжает на объект.\n\nПервый запрос вернул ошибку 503, но задача уже была создана. Я нашёл её в списке и забрал результат, повторную генерацию не запускал.",
+   "cost_usd": 0.13157180000000002,
+   "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 21695,
+    "cache_read_input_tokens": 166039,
+    "output_tokens": 1156,
+    "output_tokens_details": {
+     "thinking_tokens": 55
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 21695,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 159,
+      "cache_read_input_tokens": 33364,
+      "cache_creation_input_tokens": 234,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 234
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 8,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 12115,
+   "ttft_ms": 2077,
+   "wall_ms": 14065,
+   "duration_ms": 14065,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 4,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.287",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-3rtu4j1u"
+}

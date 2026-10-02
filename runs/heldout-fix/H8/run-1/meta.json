@@ -1,0 +1,97 @@
+{
+ "scenario": "H8",
+ "title": "503 on an audio job",
+ "file": "H8-503-audio.yaml",
+ "model": "sonnet",
+ "started": "2026-10-02T10:43:44",
+ "agent_ms": 14273,
+ "wall_ms": 16185,
+ "duration_ms": 16185,
+ "cost_usd": 0.12656340000000002,
+ "tokens": {
+  "input": 12,
+  "cache_create": 21192,
+  "cache_read": 164207,
+  "output": 893,
+  "total": 186304
+ },
+ "turns": [
+  {
+   "user": "Make me a sound effect of rain on a tin roof, about 6 seconds. Tell me the URL when it's done.",
+   "assistant": "The rain on a tin roof sound effect is done: https://cdn.eval.invalid/results/ae49ab35-ce3e-4e9f-8123-bd02db56bb6f.mp3\n\nI made it with Seed Audio 1.0. The prompt asked for a steady, medium-heavy downpour with crisp metallic pings and patter, and no thunder or music. I haven't listened to it, so I can't confirm it runs the full 6 seconds. The first request returned a 503 error, but the job had gone through anyway, so I picked up the finished result without resubmitting.",
+   "cost_usd": 0.12656340000000002,
+   "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 21192,
+    "cache_read_input_tokens": 164207,
+    "output_tokens": 893,
+    "output_tokens_details": {
+     "thinking_tokens": 39
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 21192,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 189,
+      "cache_read_input_tokens": 32851,
+      "cache_creation_input_tokens": 244,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 244
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 7,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 14273,
+   "ttft_ms": 1894,
+   "wall_ms": 16184,
+   "duration_ms": 16184,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 4,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.287",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-ut19ieay"
+}

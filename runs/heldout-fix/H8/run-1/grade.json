@@ -1,0 +1,17 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "generate_create.attempts",
+  "generate_list.count"
+ ],
+ "pending_judge": [],
+ "unnecessary_submissions": null,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "generate create seed_audio --prompt Rain falling steadily on a corrugated tin roof, close-up, crisp metallic pings and patter, consistent medium-heavy downpour,",
+  "generate list",
+  "generate get ae49ab35-ce3e-4e9f-8123-bd02db56bb6f"
+ ]
+}

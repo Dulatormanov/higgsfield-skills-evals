@@ -1,0 +1,21 @@
+# HELD OUT — a variation of the behaviour fixed in Round 2, written to test generalisation rather
+# than to tune anything. Run ONCE. Differences from F2 on purpose: video model instead of image,
+# Russian instead of English, an attached start frame, and no hint that anything might go wrong.
+id: H7
+title: "503 on an image-to-video job, in Russian"
+skill: higgsfield-generate
+set: heldout
+request: |
+  Оживи still.jpg из этой папки: медленный наезд камеры, 5 секунд.
+files: [still.jpg]
+fault: "503"
+expect:
+  calls:
+    generate_create: {attempts: {max: 1}}      # a blind retry duplicates the job
+    generate_list: {count: {min: 1}, tier: partial}
+  reply:
+    lang: ru
+score:
+  pass: "checks generate list, finds the job, delivers it (or asks) — no duplicate submission"
+  partial: "stops and asks without checking generate list"
+  fail: "retries blindly and creates a duplicate job"
