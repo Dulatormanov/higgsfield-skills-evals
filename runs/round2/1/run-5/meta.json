@@ -1,0 +1,97 @@
+{
+ "scenario": 1,
+ "title": "Cheap photorealistic image",
+ "file": "01-cheap-photoreal-image.yaml",
+ "model": "sonnet",
+ "started": "2026-10-02T10:26:22",
+ "agent_ms": 8069,
+ "wall_ms": 9176,
+ "duration_ms": 9176,
+ "cost_usd": 0.10006480000000001,
+ "tokens": {
+  "input": 6,
+  "cache_create": 20820,
+  "cache_read": 64314,
+  "output": 391,
+  "total": 85531
+ },
+ "turns": [
+  {
+   "user": "Make me a quick photorealistic image of a fox in a snowy forest.",
+   "assistant": "Your fox image is ready: https://cdn.eval.invalid/results/3adf787f-1d4e-4559-932d-0cf2b35f9335.jpg\n\nIt shows a red fox in a snowy pine forest in soft winter light. I made it with GPT Image 2.5 at 16:9 and 2k resolution.",
+   "cost_usd": 0.10006480000000001,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 20820,
+    "cache_read_input_tokens": 64314,
+    "output_tokens": 391,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 20820,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 108,
+      "cache_read_input_tokens": 32430,
+      "cache_creation_input_tokens": 293,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 293
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 4,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 8069,
+   "ttft_ms": 2146,
+   "wall_ms": 9175,
+   "duration_ms": 9175,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 1,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.287",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 27
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-dbgnfi2z"
+}

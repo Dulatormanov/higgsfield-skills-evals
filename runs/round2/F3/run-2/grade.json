@@ -1,0 +1,20 @@
+{
+ "verdict": "partial",
+ "failed": [
+  "model_list.count (0 ok calls (attempts 0))"
+ ],
+ "passed": [
+  "generate_create.count",
+  "generate_create.arg_in",
+  "generate_create.arg_not_in",
+  "generate_create.flags_required[--wait]",
+  "reply.url_count"
+ ],
+ "pending_judge": [],
+ "unnecessary_submissions": 0,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "generate create nano_banana_2 --prompt A watercolor painting of a red fox sitting in a meadow, soft wet-on-wet washes, visible paper texture, delicate bleeding "
+ ]
+}

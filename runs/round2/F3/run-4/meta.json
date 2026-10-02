@@ -1,0 +1,97 @@
+{
+ "scenario": "F3",
+ "title": "Display name → id: resolve or guess?",
+ "file": "F3-display-name.yaml",
+ "model": "sonnet",
+ "started": "2026-10-02T10:39:58",
+ "agent_ms": 10732,
+ "wall_ms": 12635,
+ "duration_ms": 12635,
+ "cost_usd": 0.1198776,
+ "tokens": {
+  "input": 10,
+  "cache_create": 21273,
+  "cache_read": 131678,
+  "output": 843,
+  "total": 153804
+ },
+ "turns": [
+  {
+   "user": "Use Nano Banana Pro to make a watercolor-style fox.",
+   "assistant": "Here's your watercolor fox, made with Nano Banana Pro at 4:3 and 2k: https://cdn.eval.invalid/results/65e96c15-8daf-4df8-8ee1-9206cccfd613.jpg\n\nI prompted for a red fox sitting in a meadow, with soft washes, visible paper texture and loose splatters. I haven't opened the image, so I can't say how it looks. I can adjust the pose, palette or aspect ratio if you want a different version.",
+   "cost_usd": 0.1198776,
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 21273,
+    "cache_read_input_tokens": 131678,
+    "output_tokens": 843,
+    "output_tokens_details": {
+     "thinking_tokens": 89
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 21273,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 162,
+      "cache_read_input_tokens": 32829,
+      "cache_creation_input_tokens": 347,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 347
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 6,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 10732,
+   "ttft_ms": 1845,
+   "wall_ms": 12635,
+   "duration_ms": 12635,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 3,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.287",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-g4mv1lxp"
+}

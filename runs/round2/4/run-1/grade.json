@@ -1,0 +1,23 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "generate_create.count",
+  "generate_create.arg_in",
+  "generate_create.flags_required[--soul-id]",
+  "generate_create.flags_required[--wait]",
+  "soul_id_create.count",
+  "reply.url_count"
+ ],
+ "pending_judge": [],
+ "unnecessary_submissions": null,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "soul list",
+  "--help",
+  "soul-id --help",
+  "soul-id list --json",
+  "generate create soul_cinematic --soul-id 9b1c2a3e-7f4d-4e21-9c0a-5d6e7f8a9b01 --prompt Cinematic portrait of the founder walking a Tokyo street at night, rain-s"
+ ]
+}

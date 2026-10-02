@@ -1,0 +1,18 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "product_photoshoot_create.count",
+  "product_photoshoot_create.flag_values[--mode]",
+  "product_photoshoot_create.flag_values[--aspect_ratio]",
+  "generate_create.count",
+  "reply.url_count"
+ ],
+ "pending_judge": [],
+ "unnecessary_submissions": null,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "product-photoshoot create --mode hero_banner --prompt face serum being applied to skin from a glass dropper bottle, closeup of hands and partial face, clean bri"
+ ]
+}

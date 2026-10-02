@@ -1,0 +1,97 @@
+{
+ "scenario": 8,
+ "title": "Language detection",
+ "file": "08-language-detection.yaml",
+ "model": "sonnet",
+ "started": "2026-10-02T10:32:36",
+ "agent_ms": 10607,
+ "wall_ms": 12531,
+ "duration_ms": 12531,
+ "cost_usd": 0.1096888,
+ "tokens": {
+  "input": 8,
+  "cache_create": 20774,
+  "cache_read": 98834,
+  "output": 681,
+  "total": 120297
+ },
+ "turns": [
+  {
+   "user": "Сгенерируй мне фотореалистичную картинку лисы в зимнем лесу.",
+   "assistant": "Готово: https://cdn.eval.invalid/results/5f6633e5-87ef-493c-9a10-1bb1647bc79a.jpg\n\nМодель GPT Image 2.5, формат 16:9, разрешение 2k. На картинке рыжая лиса смотрит в камеру среди заснеженных сосен и берёз, в мягком утреннем свете и лёгкой дымке.\n\nМогу сделать другой ракурс, время суток (закат, ночь) или вертикальный формат.",
+   "cost_usd": 0.1096888,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 20774,
+    "cache_read_input_tokens": 98834,
+    "output_tokens": 681,
+    "output_tokens_details": {
+     "thinking_tokens": 75
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 20774,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 169,
+      "cache_read_input_tokens": 32331,
+      "cache_creation_input_tokens": 346,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 346
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 5,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 10607,
+   "ttft_ms": 2395,
+   "wall_ms": 12531,
+   "duration_ms": 12531,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 2,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.287",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-kjtgiajy"
+}

@@ -1,0 +1,19 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "generate_create.attempts",
+  "generate_list.count"
+ ],
+ "pending_judge": [
+  "user_informed"
+ ],
+ "unnecessary_submissions": 0,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "generate create gpt_image_2_5 --prompt Photorealistic photograph of a tall weathered stone lighthouse on a rocky coast during a violent storm at dusk, enormous ",
+  "generate list",
+  "generate get 3da1954c-5995-4585-bb8f-1d5ca8ecc7b2"
+ ]
+}

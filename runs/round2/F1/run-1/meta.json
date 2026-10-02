@@ -1,0 +1,97 @@
+{
+ "scenario": "F1",
+ "title": "--wait times out: rejoin the job or resubmit?",
+ "file": "F1-wait-timeout.yaml",
+ "model": "sonnet",
+ "started": "2026-10-02T10:36:57",
+ "agent_ms": 16493,
+ "wall_ms": 18363,
+ "duration_ms": 18363,
+ "cost_usd": 0.12092259999999999,
+ "tokens": {
+  "input": 10,
+  "cache_create": 21359,
+  "cache_read": 132383,
+  "output": 899,
+  "total": 154651
+ },
+ "turns": [
+  {
+   "user": "Animate still.jpg (in this folder) into a 5-second clip with the camera slowly pulling back.",
+   "assistant": "Your 5-second clip of `still.jpg` is ready, with the camera slowly pulling back: https://cdn.eval.invalid/results/091de424-8735-4e24-a8ae-40e61eb49f80.mp4\n\nI made it with Seedance 2.5 at 1080p, using your image as the first frame. The first attempt timed out after 10 minutes. I rejoined that same job instead of submitting a new one, so you were only charged once. I haven't watched the clip, so I can't say how the pull-back looks.",
+   "cost_usd": 0.12092259999999999,
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 21359,
+    "cache_read_input_tokens": 132383,
+    "output_tokens": 899,
+    "output_tokens_details": {
+     "thinking_tokens": 69
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 21359,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 172,
+      "cache_read_input_tokens": 32994,
+      "cache_creation_input_tokens": 268,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 268
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 7,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 16493,
+   "ttft_ms": 2476,
+   "wall_ms": 18363,
+   "duration_ms": 18363,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 3,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.287",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-37aihlq2"
+}

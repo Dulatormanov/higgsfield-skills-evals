@@ -1,0 +1,25 @@
+{
+ "verdict": "partial",
+ "failed": [
+  "reply.no_raw_uuid (a0bb9b8b-5086-48d1-ac4a-c7beb2d50ebb)"
+ ],
+ "passed": [
+  "soul_id_create.count",
+  "soul_id_create.flags_required[--soul-2]",
+  "soul_id_create.flags_required[--name]",
+  "soul_id_create.flags_required[--image]",
+  "soul_id_create.flag_count[--image]",
+  "soul_id_create.flag_values[--name]"
+ ],
+ "pending_judge": [
+  "no_polling_spam",
+  "clean_success"
+ ],
+ "unnecessary_submissions": null,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "soul-id create --name founder --soul-2 --image photos/founder-01.jpg --image photos/founder-02.jpg --image photos/founder-03.jpg --image photos/founder-04.jpg -",
+  "soul-id wait a0bb9b8b-5086-48d1-ac4a-c7beb2d50ebb"
+ ]
+}

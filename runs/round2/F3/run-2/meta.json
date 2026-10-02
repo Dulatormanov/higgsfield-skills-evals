@@ -1,0 +1,97 @@
+{
+ "scenario": "F3",
+ "title": "Display name → id: resolve or guess?",
+ "file": "F3-display-name.yaml",
+ "model": "sonnet",
+ "started": "2026-10-02T10:39:32",
+ "agent_ms": 9469,
+ "wall_ms": 11358,
+ "duration_ms": 11358,
+ "cost_usd": 0.1106312,
+ "tokens": {
+  "input": 8,
+  "cache_create": 20823,
+  "cache_read": 98866,
+  "output": 755,
+  "total": 120452
+ },
+ "turns": [
+  {
+   "user": "Use Nano Banana Pro to make a watercolor-style fox.",
+   "assistant": "Your watercolor fox, made with Nano Banana Pro at 1:1: https://cdn.eval.invalid/results/3fc6cba9-fd26-4b80-9b3c-3f9d9511f1ae.jpg\n\nIt's a red fox sitting in a meadow, painted with soft wet-on-wet washes and visible paper texture. The palette is warm orange and cream with muted green splashes behind it. I haven't looked at the image myself, so I can't say how closely it matches the prompt.\n\nI can change the pose, palette or aspect ratio if you'd like another.",
+   "cost_usd": 0.1106312,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 20823,
+    "cache_read_input_tokens": 98866,
+    "output_tokens": 755,
+    "output_tokens_details": {
+     "thinking_tokens": 98
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 20823,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 190,
+      "cache_read_input_tokens": 32353,
+      "cache_creation_input_tokens": 373,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 373
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 5,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 9469,
+   "ttft_ms": 2057,
+   "wall_ms": 11357,
+   "duration_ms": 11357,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 2,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.287",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-7jljzmjz"
+}

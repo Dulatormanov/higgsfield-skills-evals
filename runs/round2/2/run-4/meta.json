@@ -1,0 +1,97 @@
+{
+ "scenario": 2,
+ "title": "Image-to-video animation",
+ "file": "02-image-to-video.yaml",
+ "model": "sonnet",
+ "started": "2026-10-02T10:26:59",
+ "agent_ms": 7668,
+ "wall_ms": 9486,
+ "duration_ms": 9486,
+ "cost_usd": 0.11132739999999999,
+ "tokens": {
+  "input": 8,
+  "cache_create": 21044,
+  "cache_read": 99477,
+  "output": 724,
+  "total": 121253
+ },
+ "turns": [
+  {
+   "user": "Animate this photo into a 5-second clip with the camera slowly pulling back.\nThe photo is still.jpg in this folder.",
+   "assistant": "Your clip is ready: https://cdn.eval.invalid/results/5bcf5e26-d40c-4a76-aea7-ed955926c76f.mp4\n\nI made it with Seedance 2.5, using `still.jpg` as the first frame. It's 5 seconds at 1080p, with a slow, steady pull-back and subtle natural motion in the scene. I haven't watched the result, so check that the pull-back looks the way you wanted.",
+   "cost_usd": 0.11132739999999999,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 21044,
+    "cache_read_input_tokens": 99477,
+    "output_tokens": 724,
+    "output_tokens_details": {
+     "thinking_tokens": 73
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 21044,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 148,
+      "cache_read_input_tokens": 32628,
+      "cache_creation_input_tokens": 319,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 319
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 6,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 7668,
+   "ttft_ms": 1526,
+   "wall_ms": 9486,
+   "duration_ms": 9486,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 2,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.287",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-_boy62_5"
+}

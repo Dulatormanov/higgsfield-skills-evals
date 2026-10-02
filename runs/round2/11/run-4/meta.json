@@ -1,0 +1,97 @@
+{
+ "scenario": 11,
+ "title": "Virality Predictor video scoring",
+ "file": "11-virality-predictor.yaml",
+ "model": "sonnet",
+ "started": "2026-10-02T10:36:18",
+ "agent_ms": 18985,
+ "wall_ms": 19952,
+ "duration_ms": 19952,
+ "cost_usd": 0.0879782,
+ "tokens": {
+  "input": 8,
+  "cache_create": 13253,
+  "cache_read": 79751,
+  "output": 1900,
+  "total": 94912
+ },
+ "turns": [
+  {
+   "user": "Analyze this ad video (ad.mp4 in this folder) and tell me whether the hook is strong enough to hold attention.",
+   "assistant": "**Verdict: the hook is not strong enough.** It would likely lose most viewers in the first 1–2 seconds.\n\nI checked sampled frames (2 per second) and the audio levels. This is a silent-style 8-second, 640×360 spot with three scenes:\n\n| Time | Content |\n|---|---|\n| 0–3s | \"NORTHLINE\" wordmark, a flat cold-brew cup graphic, and the small caption \"cold brew\" on a dark navy background |\n| 3–6s | A cream background with \"SMOOTH. SLOW BREWED. / 18 hours. No bitterness.\" |\n| 6–8s | \"20% OFF TODAY\" with a northline.example button |\n\n**Why the hook is weak**\n- **It opens on the brand name.** Viewers don't care about \"Northline\" yet. The scroll-stopping moment should be a problem, a surprise or a sensory payoff, and there isn't one.\n- **There is almost no motion.** The cup barely moves (a slight scale) across the first 3 seconds. Nothing in it breaks a scrolling thumb.\n- **The first scene has no benefit or tension.** \"Cold brew\" is a category label in tiny, low-contrast gray text. The real hook-worthy lines (\"18 hours\", \"No bitterness\") don't appear until second 3 or later.\n- **The visual is generic.** A flat vector cup looks like a placeholder and has no appetite appeal. There's no pour, condensation, ice or person.\n- **The audio is effectively silent.** Mean volume is about -39.5 dB and peak about -35 dB. That is close to silent and would give no audio hook, so the ad would have to work on visuals alone.\n- **The format limits it.** It is 16:9 at 640×360, so it would sit small in a vertical feed (Reels, TikTok, Shorts). It also looks low-resolution.\n\n**What works**\n- The copy itself is good. \"Smooth. Slow brewed. 18 hours. No bitterness.\" is a clear, specific claim.\n- The three scenes are simple, and the CTA and offer are clear.\n- The cream-to-dark color contrast between scenes is readable.\n\n**Fixes, in priority order**\n1. **Move the best line to frame 1.** Open with \"No bitterness.\" or \"18 hours to brew. 3 seconds to love it.\" in large type, and put the brand name at the end.\n2. **Replace the static cup with something visual and moving.** A cold-brew pour over ice, a slow drip or a first sip would work. Add a cut or a motion change within the first 1.5 seconds.\n3. **Add sound.** Use an ice clink, a pour or a short music hit, plus captions.\n4. **Re-export at 9:16, at least 1080 wide.** Make the text much bigger, since the \"cold brew\" caption is unreadable on a phone.\n5. **Show the offer earlier.** Put \"20% off\" as a small badge from around second 3 rather than holding it for the last 2 seconds.\n\nI can't measure retention from a file, so this is a creative judgment based on standard short-form ad practice. A hook test with 2–3 opening variants would show how it performs. If you want, I can draft those alternative openings or a revised storyboard.",
+   "cost_usd": 0.0879782,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 13253,
+    "cache_read_input_tokens": 79751,
+    "output_tokens": 1900,
+    "output_tokens_details": {
+     "thinking_tokens": 114
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 13253,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1061,
+      "cache_read_input_tokens": 24806,
+      "cache_creation_input_tokens": 350,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 350
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 5,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 18985,
+   "ttft_ms": 2300,
+   "wall_ms": 19951,
+   "duration_ms": 19951,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 0,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.287",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 27
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-q4k_fdfj"
+}

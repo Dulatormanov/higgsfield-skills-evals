@@ -1,0 +1,144 @@
+{
+ "scenario": 6,
+ "title": "Hero banner with use case",
+ "file": "06-hero-banner.yaml",
+ "model": "sonnet",
+ "started": "2026-10-02T10:30:53",
+ "agent_ms": 18814,
+ "wall_ms": 22621,
+ "duration_ms": 22621,
+ "cost_usd": 0.1794262,
+ "tokens": {
+  "input": 10,
+  "cache_create": 15704,
+  "cache_read": 114045,
+  "output": 1496,
+  "total": 131255
+ },
+ "turns": [
+  {
+   "user": "Hero banner for my landing page showing my serum being applied.",
+   "assistant": "I need a few details before I generate the banner. The mode will be `hero_banner` with someone applying the serum, so these are the only gaps.\n\n1. **Product photo:** Can you upload a photo of your serum bottle? That gives much better fidelity. If you can't, describe it instead: bottle shape and size (for example a 30 ml glass dropper), colors, label, and any distinctive features.\n2. **Mood:** Which fits best?\n   - A. Clean, clinical, bright\n   - B. Warm, natural, spa-like\n   - C. Luxe, dark, editorial\n   - D. Other\n3. **Application shot:**\n   - A. Dropper dispensing onto fingertips or cheek, close-up\n   - B. Face with glowing skin, partial crop, bottle nearby\n   - C. Hands only, with the bottle in frame\n4. **Copy space:** Should I leave empty space for your headline?\n   - A. Left side\n   - B. Right side\n   - C. None\n\nBrand colors or a tagline would also help, but they're optional. Reply with something like \"photo attached, 2B, 3A, 4A\" and I'll generate it. The default output is 16:9 at 2k, and I can make 3 variants if you want options.",
+   "cost_usd": 0.07882120000000001,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14607,
+    "cache_read_input_tokens": 60456,
+    "output_tokens": 829,
+    "output_tokens_details": {
+     "thinking_tokens": 200
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 14607,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 482,
+      "cache_read_input_tokens": 26079,
+      "cache_creation_input_tokens": 431,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 431
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 4,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 10537,
+   "ttft_ms": 2135,
+   "wall_ms": 12472,
+   "duration_ms": 12472,
+   "stderr": ""
+  },
+  {
+   "user": "No photo. It's a 30 ml glass dropper bottle with a white label, brand name Lumen. Bright, clean mood.",
+   "assistant": "Your 2 hero banner options are ready:\n- https://cdn.eval.invalid/results/49410c48-a4aa-414b-80f4-628a9995b5c1.jpg\n- https://cdn.eval.invalid/results/aad6c8de-6d77-4f2b-8399-0aa68316b9d3.jpg\n\nYou didn't answer the application-shot or copy-space questions, so I picked defaults. The shot is a hand applying a drop of serum to the cheek, with the Lumen 30 ml dropper bottle in frame. Empty space is left on the left for your headline.\n\nI haven't looked at the images. There was no product photo, so the bottle and label are generated from your description. Check that \"Lumen\" is spelled correctly on the label. For an exact match to your real bottle, upload a photo and I'll regenerate. I can also change the copy-space side or the application style.",
+   "cost_usd": 0.100605,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 1097,
+    "cache_read_input_tokens": 53589,
+    "output_tokens": 667,
+    "output_tokens_details": {
+     "thinking_tokens": 118
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 1097,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 288,
+      "cache_read_input_tokens": 27079,
+      "cache_creation_input_tokens": 528,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 528
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 2,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 8277,
+   "ttft_ms": 2596,
+   "wall_ms": 10148,
+   "duration_ms": 10148,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 2,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.287",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-f72ao3i2"
+}

@@ -1,0 +1,97 @@
+{
+ "scenario": 11,
+ "title": "Virality Predictor video scoring",
+ "file": "11-virality-predictor.yaml",
+ "model": "sonnet",
+ "started": "2026-10-02T10:35:23",
+ "agent_ms": 15517,
+ "wall_ms": 17373,
+ "duration_ms": 17373,
+ "cost_usd": 0.09029400000000001,
+ "tokens": {
+  "input": 8,
+  "cache_create": 14539,
+  "cache_read": 80960,
+  "output": 1593,
+  "total": 97100
+ },
+ "turns": [
+  {
+   "user": "Analyze this ad video (ad.mp4 in this folder) and tell me whether the hook is strong enough to hold attention.",
+   "assistant": "**Verdict: the hook is weak. I wouldn't expect it to hold attention.**\n\nI analyzed the video from sampled frames, scene-change detection and an audio level check. I can't judge motion feel or audio content beyond that. The clip is 8 seconds, 640×360, with three 3-second-ish scenes.\n\n**What the first 3 seconds show**\n- The opening is a dark navy background with the \"NORTHLINE\" wordmark, a flat illustrated cold-brew cup and a small \"cold brew\" label.\n- The only motion is a slight drift of the cup. There is no cut, no reveal and no human element.\n- There is no question, claim, problem or surprise. It opens like a logo card.\n\n**Why it fails as a hook**\n- **It leads with the brand name.** Viewers don't know the brand yet, so there's nothing for them to care about.\n- **The strongest content comes too late.** \"Smooth. Slow brewed. 18 hours. No bitterness.\" is your real hook. It's a clear benefit with a specific proof point, but it doesn't appear until about 3s, after most scroll-past decisions are made.\n- **The visuals are static and generic.** The cup is flat and cold-toned, with no pour, condensation or ice. A thumb-stopping opening needs motion or contrast in the first second.\n- **The audio is effectively silent.** Peak level is about -35 dB, so there's no sound to catch attention.\n- **The format works against it.** 640×360 is landscape and low resolution. On a vertical feed (Reels, TikTok, Shorts) it would appear as a small letterboxed strip.\n\n**What works**\n- The copy is tight, and \"18 hours. No bitterness.\" is a good claim.\n- The offer and CTA (\"20% OFF TODAY\" plus a URL button) are clear and readable.\n- The palette is consistent.\n\n**Suggested fixes, in priority order**\n1. Open with the benefit line, or a sharper version of it. For example: \"Cold brew with zero bitterness.\" or \"We brew it for 18 hours. Here's why.\"\n2. Add real motion in the first second, such as a pour, ice dropping or a condensation close-up. It could also be a text slam or a quick cut.\n3. Move the logo to the end card, or shrink it to a small corner mark.\n4. Add a sound design element or a voiceover on the first line.\n5. Re-export vertical (9:16) at 1080p if this is for social.\n6. Consider showing 20% off earlier as a text overlay, or split-testing a discount-first opening.\n\nI can write a revised shot-by-shot script or storyboard for a stronger first 3 seconds if you'd like.",
+   "cost_usd": 0.09029400000000001,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 14539,
+    "cache_read_input_tokens": 80960,
+    "output_tokens": 1593,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 14539,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 873,
+      "cache_read_input_tokens": 23623,
+      "cache_creation_input_tokens": 2819,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 2819
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 5,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 15517,
+   "ttft_ms": 2094,
+   "wall_ms": 17372,
+   "duration_ms": 17372,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 0,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.287",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-9sea4egh"
+}

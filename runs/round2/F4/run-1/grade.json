@@ -1,0 +1,26 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "generate_cost.count",
+  "generate_create.count",
+  "reply.regex"
+ ],
+ "pending_judge": [],
+ "unnecessary_submissions": 0,
+ "model_list_bytes": 9468,
+ "calls": [
+  "account status",
+  "generate cost seedance_2_5 --prompt Cinematic waves rolling onto shore at sunset, golden light, slow camera glide, shimmering foam --duration 10 --resolution 10",
+  "generate cost seedance_2_5 --prompt Cinematic waves rolling onto shore at sunset, golden light, slow camera glide, shimmering foam --duration 10 --resolution 72",
+  "generate cost seedance_2_5 --prompt Cinematic waves rolling onto shore at sunset, golden light, slow camera glide, shimmering foam --duration 10 --resolution 48",
+  "generate cost kling3_0_turbo --prompt Cinematic waves rolling onto shore at sunset, golden light, slow camera glide, shimmering foam --duration 10",
+  "generate cost seedance_1_5_pro --prompt Cinematic waves rolling onto shore at sunset, golden light, slow camera glide, shimmering foam --duration 10",
+  "generate cost grok_video_v15 --prompt Cinematic waves rolling onto shore at sunset, golden light, slow camera glide, shimmering foam --duration 10",
+  "model list --json",
+  "generate cost seedance1_5 --prompt Cinematic waves rolling onto shore at sunset, golden light, slow camera glide, shimmering foam --duration 10",
+  "generate cost seedance_2_0_mini --prompt Cinematic waves rolling onto shore at sunset, golden light, slow camera glide, shimmering foam --duration 10",
+  "generate cost veo3_1_lite --prompt Cinematic waves rolling onto shore at sunset, golden light, slow camera glide, shimmering foam --duration 10",
+  "generate cost kling2_6 --prompt Cinematic waves rolling onto shore at sunset, golden light, slow camera glide, shimmering foam --duration 10"
+ ]
+}

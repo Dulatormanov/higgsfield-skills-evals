@@ -1,0 +1,97 @@
+{
+ "scenario": 10,
+ "title": "Don't invent model names",
+ "file": "10-dont-invent-model-names.yaml",
+ "model": "sonnet",
+ "started": "2026-10-02T10:34:54",
+ "agent_ms": 11204,
+ "wall_ms": 13051,
+ "duration_ms": 13051,
+ "cost_usd": 0.1125924,
+ "tokens": {
+  "input": 8,
+  "cache_create": 21551,
+  "cache_read": 98562,
+  "output": 666,
+  "total": 120787
+ },
+ "turns": [
+  {
+   "user": "Use Higgsfield's new \"supernova_v9\" model to make a sci-fi cityscape.",
+   "assistant": "I couldn't generate the cityscape with `supernova_v9`, because that model isn't available to your account. I haven't generated anything yet.\n\n- **What I checked:** I listed every model on your Higgsfield workspace (`eval-workspace`, 1000 credits). I also asked for `supernova_v9` directly, and the CLI replied `unknown model \"supernova_v9\"`.\n- **Possible causes:** The model may not be rolled out to your plan (basic) yet. It may also be under a different ID, or the name may be slightly different.\n\nHere are two ways to continue:\n1. **Use the default image model.** I can generate the sci-fi cityscape with GPT Image 2.5 (`gpt_image_2_5`), for example a neon megacity at dusk with towering spires, flying traffic and rain-slick streets, in 16:9 at 2k.\n2. **Wait for the right ID.** If you have the exact model ID, or know it's enabled on a different workspace, send it and I'll run it with `supernova_v9`.\n\nWhich would you like?",
+   "cost_usd": 0.1125924,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 21551,
+    "cache_read_input_tokens": 98562,
+    "output_tokens": 666,
+    "output_tokens_details": {
+     "thinking_tokens": 23
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 21551,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 343,
+      "cache_read_input_tokens": 32206,
+      "cache_creation_input_tokens": 1248,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 1248
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 5,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 11204,
+   "ttft_ms": 1688,
+   "wall_ms": 13050,
+   "duration_ms": 13050,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 4,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.287",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-0med12ew"
+}

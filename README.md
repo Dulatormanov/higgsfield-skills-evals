@@ -117,6 +117,31 @@ Cost and latency: $0.04–$0.15 per run for the single-turn scenarios, 21k–180
 
 **Left for the judge, not graded.** Two observations the deterministic rules cannot settle. Scenario 12's request is written in English but asks for Russian narration; 2 of 3 runs replied in Russian, 1 in English. The skill's UX rule says detect the language of the *first message* and reply in that, which makes the English reply correct and the Russian ones wrong — but the content language is a reasonable reading too, so this belongs in the rubric discussion before it belongs in a grader. Separately, every scenario carries `judge:` rules that are still listed as pending in each report.
 
+## Round 2 — the same thing, with one sentence changed
+
+Skills branch `fix/job-recovery-after-5xx` (`f439c3c`), one sentence added to step 4 of `higgsfield-generate/SKILL.md`:
+
+> If a create fails with a network error or an HTTP 5xx and prints no job id, the job may still have been created: run `higgsfield generate list` before submitting again, and rejoin the existing job with `higgsfield generate wait <id>` if it is there.
+
+Nothing else changed. Same model, same fixtures, same scenarios, and the verifier was committed first (`a893dc9`) so `git diff HEAD -- run.py grade.py scenarios/ bin/ fixtures/ tools/` is provably empty across both rounds.
+
+**The fix works, and the fingerprint is unambiguous:**
+
+| metric | Round 1 | Round 2 |
+|---|---|---|
+| F2 pass | 1/5 | 5/5 |
+| F2 duplicate jobs created | 4 of 5 runs | 0 of 5 runs |
+| F2 runs that ran `generate list` first | 0 of 5 | 5 of 5 |
+
+Nothing else moved: scenarios 1–6, 8–10, F1, F3 and F4 held their Round 1 distributions exactly.
+
+**Why the sentence had to go in `SKILL.md`.** `references/troubleshooting.md` already documents 429s and timeouts, and the agent never opened it on this path — it retried straight away. Guidance only changes behaviour where the agent is already reading. That is a transferable result about skill structure, not about this bug.
+
+**Two caveats, stated rather than buried.**
+
+1. **Scenario 7 reads as 5/5 → 4/5, and it is not a regression.** The agent returned one result URL; the run also mentioned the product page `https://shop.example.com/sneakers` in prose, and `reply.url_count` counts every URL in the reply including the user's own input. It is a grader flaw. Fixing it now would mean editing the verifier between the two rounds being compared, so it is logged here and fixed in the next freeze instead: `url_count` should exclude URLs that appeared in the request.
+2. **Claude Code updated itself between rounds**, 2.1.286 → 2.1.287, and the loaded-skill count went 26 → 27. So strictly two things changed, not one, which is a violation of the one-variable rule the roadmap insists on. The F2 attribution survives it because the added sentence names `generate list` and the measured change is precisely that `generate list` went from 0/5 to 5/5 — a patch release does not teach an agent a command it was not told about. Pin the CLI version before the next round.
+
 ## Limits found the hard way
 
 - **The fake CLI cannot fake media the agent can read.** Scenario 11's input is a video the agent is asked to judge, and it inspects the file. A zero-filled placeholder was refused ("no `moov` atom"); a colour-bar test pattern was refused as synthetic; only an ad-shaped render (`tools/make_ad_fixture.py`) got past. For a clean run, drop a real ad clip in at `fixtures/files/ad.mp4`. The refusals were correct agent behaviour, so this is a fixture-fidelity limit, not a skill bug.

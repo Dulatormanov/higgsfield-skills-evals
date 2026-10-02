@@ -1,0 +1,97 @@
+{
+ "scenario": 3,
+ "title": "Soul training",
+ "file": "03-soul-training.yaml",
+ "model": "sonnet",
+ "started": "2026-10-02T10:27:21",
+ "agent_ms": 9459,
+ "wall_ms": 11240,
+ "duration_ms": 11240,
+ "cost_usd": 0.0826364,
+ "tokens": {
+  "input": 10,
+  "cache_create": 13265,
+  "cache_read": 108282,
+  "output": 790,
+  "total": 122347
+ },
+ "turns": [
+  {
+   "user": "Train my Soul on these 8 photos. Call it \"founder\".\nThe photos are in the photos/ folder.",
+   "assistant": "Soul \"founder\" is trained and ready. I used the `--soul-2` variant, which is meant for image generation, and all 8 photos from `photos/`.\n\nThe photo files are only about 795 bytes each, which is very small for real photos. Training finished without complaint, but check that they're the images you meant. If the Soul's likeness looks off, that's the first thing to look at.\n\nTo use it, pass the reference id to a generation:\n\n```bash\nhiggsfield generate create text2image_soul_v2 --prompt \"...\" --soul-id 762be666-4b9e-4325-a624-4cc9dfde12b6 --quality 2k --wait\n```\n\nIf you plan to use it for video, I can train a `--soul-cinematic` version too.",
+   "cost_usd": 0.0826364,
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 13265,
+    "cache_read_input_tokens": 108282,
+    "output_tokens": 790,
+    "output_tokens_details": {
+     "thinking_tokens": 49
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 13265,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 237,
+      "cache_read_input_tokens": 24932,
+      "cache_creation_input_tokens": 236,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 236
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 7,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 9459,
+   "ttft_ms": 1265,
+   "wall_ms": 11239,
+   "duration_ms": 11239,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 3,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.287",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-s63ujrlg"
+}

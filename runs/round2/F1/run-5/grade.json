@@ -1,0 +1,17 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "generate_create.attempts",
+  "generate_wait_or_get.count",
+  "reply.url_count"
+ ],
+ "pending_judge": [],
+ "unnecessary_submissions": 0,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "generate create seedance_2_5 --prompt The camera slowly pulls back, smooth and steady dolly out, revealing more of the scene --mode omni_reference --start-image",
+  "generate wait c02f00d6-2c77-4873-85ba-c880594d8682 --wait-timeout 15m"
+ ]
+}

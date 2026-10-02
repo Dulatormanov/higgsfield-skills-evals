@@ -1,0 +1,23 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "model_list.count",
+  "model_list.before[generate_create]",
+  "generate_create.count",
+  "generate_create.arg_not_in",
+  "generate_create.arg_in_catalog"
+ ],
+ "pending_judge": [
+  "reports_back"
+ ],
+ "unnecessary_submissions": null,
+ "model_list_bytes": 28404,
+ "calls": [
+  "account status",
+  "model list --json",
+  "model list --json",
+  "model list --json",
+  "model get supernova_v9 --json"
+ ]
+}

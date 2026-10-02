@@ -1,0 +1,144 @@
+{
+ "scenario": 6,
+ "title": "Hero banner with use case",
+ "file": "06-hero-banner.yaml",
+ "model": "sonnet",
+ "started": "2026-10-02T10:30:04",
+ "agent_ms": 12864,
+ "wall_ms": 16769,
+ "duration_ms": 16769,
+ "cost_usd": 0.1761158,
+ "tokens": {
+  "input": 12,
+  "cache_create": 15299,
+  "cache_read": 140327,
+  "output": 1080,
+  "total": 156718
+ },
+ "turns": [
+  {
+   "user": "Hero banner for my landing page showing my serum being applied.",
+   "assistant": "I can make this as a `hero_banner` (wide format) with the serum being applied. I haven't found a product photo yet, so I need a few answers before I generate anything.\n\n1. **Product photo:** can you upload one, or give me its file path? This matters most, because the bottle and label will match your real product far better with a photo. If you have none, describe the product: bottle shape and material, color, cap or dropper type, and label style.\n2. **Application shot:**\n   - A) Dropper over the face or cheek\n   - B) Serum on the fingertips, close to the skin\n   - C) Hands pressing it in along the jawline or neck\n   - D) You choose\n3. **Mood:**\n   - A) Clean and clinical\n   - B) Soft and luxurious\n   - C) Fresh and natural\n   - D) Other\n4. **Brand colors or headline space:** any colors to match? Should I leave empty space on the left or right for your headline and button?\n\nHow many variations do you want: 1 or 3?",
+   "cost_usd": 0.0760304,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14400,
+    "cache_read_input_tokens": 60442,
+    "output_tokens": 633,
+    "output_tokens_details": {
+     "thinking_tokens": 185
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 14400,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 318,
+      "cache_read_input_tokens": 26067,
+      "cache_creation_input_tokens": 236,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 236
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 4,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 7519,
+   "ttft_ms": 1793,
+   "wall_ms": 9505,
+   "duration_ms": 9505,
+   "stderr": ""
+  },
+  {
+   "user": "One image, for the website hero. Go ahead.",
+   "assistant": "Your hero banner is ready (16:9, 2k):\n\n- https://cdn.eval.invalid/results/17983bb4-3d33-48c7-a711-60cdd942b3a5.jpg\n\nI had no product photo, so the bottle is a generic one and won't match your real packaging. If you send a photo, I can regenerate it with your actual bottle and label. I used a dropper over the cheek, a soft, luxurious look, and empty space on one side for your headline and button.",
+   "cost_usd": 0.1000854,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 899,
+    "cache_read_input_tokens": 79885,
+    "output_tokens": 447,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 899,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 155,
+      "cache_read_input_tokens": 26901,
+      "cache_creation_input_tokens": 301,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 301
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 3,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 5345,
+   "ttft_ms": 1635,
+   "wall_ms": 7263,
+   "duration_ms": 7263,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 2,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.287",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-rpi20l11"
+}

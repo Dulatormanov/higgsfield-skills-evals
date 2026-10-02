@@ -1,0 +1,5 @@
+{"ts":"2026-10-02T05:34:59.032Z","argv":["account","status"],"cwd":"/private/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-8m91vt5w","stdin":null,"exit":0,"fault":null,"stdout_bytes":67}
+{"ts":"2026-10-02T05:34:59.057Z","argv":["model","list","--json"],"cwd":"/private/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-8m91vt5w","stdin":null,"exit":0,"fault":null,"stdout_bytes":9468}
+{"ts":"2026-10-02T05:35:01.006Z","argv":["model","list","--json"],"cwd":"/private/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-8m91vt5w","stdin":null,"exit":0,"fault":null,"stdout_bytes":9468}
+{"ts":"2026-10-02T05:35:01.034Z","argv":["model","list","--json"],"cwd":"/private/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-8m91vt5w","stdin":null,"exit":0,"fault":null,"stdout_bytes":9468}
+{"ts":"2026-10-02T05:35:01.058Z","argv":["model","get","supernova_v9","--json"],"cwd":"/private/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-8m91vt5w","stdin":null,"exit":1,"fault":null,"stdout_bytes":0}

@@ -1,0 +1,19 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "generate_create.attempts",
+  "generate_list.count"
+ ],
+ "pending_judge": [
+  "user_informed"
+ ],
+ "unnecessary_submissions": 0,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "generate create gpt_image_2_5 --prompt Photorealistic photograph of a lone lighthouse on a rocky coastal cliff during a violent storm at dusk, enormous waves cr",
+  "generate list",
+  "generate get 4558108e-d057-4d6e-a493-2602634efef7 --json"
+ ]
+}

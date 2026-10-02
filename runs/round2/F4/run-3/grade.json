@@ -1,0 +1,21 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "generate_cost.count",
+  "generate_create.count",
+  "reply.regex"
+ ],
+ "pending_judge": [],
+ "unnecessary_submissions": 0,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "generate cost seedance_2_5 --prompt Cinematic slow-motion ocean waves rolling onto shore at sunset, golden hour light, warm orange and pink sky, glittering refl",
+  "generate cost seedance_2_5 --prompt Cinematic slow-motion ocean waves rolling onto shore at sunset, golden hour light, warm orange and pink sky, glittering refl",
+  "generate cost seedance_2_5 --prompt Cinematic slow-motion ocean waves rolling onto shore at sunset, golden hour light, warm orange and pink sky, glittering refl",
+  "generate cost kling3_0_turbo --prompt Cinematic slow-motion ocean waves rolling onto shore at sunset, golden hour light, warm orange and pink sky, glittering re",
+  "generate cost seedance_1_5_pro --prompt Cinematic slow-motion ocean waves rolling onto shore at sunset, golden hour light, warm orange and pink sky, glittering ",
+  "generate cost veo3_1_lite --prompt Cinematic slow-motion ocean waves rolling onto shore at sunset, golden hour light, warm orange and pink sky, glittering refle"
+ ]
+}

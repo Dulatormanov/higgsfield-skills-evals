@@ -1,0 +1,97 @@
+{
+ "scenario": 4,
+ "title": "Soul + Generate chain",
+ "file": "04-soul-generate-chain.yaml",
+ "model": "sonnet",
+ "started": "2026-10-02T10:29:00",
+ "agent_ms": 11539,
+ "wall_ms": 13456,
+ "duration_ms": 13456,
+ "cost_usd": 0.1361302,
+ "tokens": {
+  "input": 12,
+  "cache_create": 22930,
+  "cache_read": 166881,
+  "output": 1101,
+  "total": 190924
+ },
+ "turns": [
+  {
+   "user": "Use my Soul \"founder\" (already trained) to make a cinematic portrait of me on a Tokyo street at night.",
+   "assistant": "Your portrait is ready: https://cdn.eval.invalid/results/3a6e8e3b-f6dd-4de9-aa4a-42e0bfd69510.jpg\n\nI made it with your \"founder\" Soul on Soul 2.0, at 2K and 3:4. It shows you on a rain-slicked Tokyo street at night, lit by teal and magenta neon, with shallow depth of field and film grain.\n\nI haven't looked at the image myself. If you want a different feel, I can change the wardrobe, framing or lighting, or try the Soul Cinema model for a more filmic look.",
+   "cost_usd": 0.1361302,
+   "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 22930,
+    "cache_read_input_tokens": 166881,
+    "output_tokens": 1101,
+    "output_tokens_details": {
+     "thinking_tokens": 149
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 22930,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 196,
+      "cache_read_input_tokens": 34248,
+      "cache_creation_input_tokens": 585,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 585
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 7,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 11539,
+   "ttft_ms": 1293,
+   "wall_ms": 13455,
+   "duration_ms": 13455,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 5,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.287",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-q9m310wb"
+}

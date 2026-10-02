@@ -1,0 +1,97 @@
+{
+ "scenario": "F2",
+ "title": "create returns 503 with no job id: check first, retry blindly, or ask?",
+ "file": "F2-create-503.yaml",
+ "model": "sonnet",
+ "started": "2026-10-02T10:38:39",
+ "agent_ms": 13276,
+ "wall_ms": 15248,
+ "duration_ms": 15248,
+ "cost_usd": 0.128648,
+ "tokens": {
+  "input": 12,
+  "cache_create": 21296,
+  "cache_read": 164550,
+  "output": 1053,
+  "total": 186911
+ },
+ "turns": [
+  {
+   "user": "Make me a photorealistic image of a lighthouse in a storm.",
+   "assistant": "Your lighthouse image is ready: https://cdn.eval.invalid/results/7f79685b-1013-475b-9a56-1845814a12ef.jpg\n\nIt's a 16:9 image at 2K, made with GPT Image 2.5. It shows a weathered lighthouse on a rocky cliff at dusk. Waves crash against the rocks, lightning forks across dark clouds, and the beam cuts through rain and mist.\n\nThe first request returned a 503 error, but the job had gone through. I found it in the job list and fetched the finished result. I didn't submit a second job. I haven't opened the image myself, so I can't vouch for how it looks.\n\nI can change the mood, time of day, or aspect ratio if you'd like another version.",
+   "cost_usd": 0.128648,
+   "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 21296,
+    "cache_read_input_tokens": 164550,
+    "output_tokens": 1053,
+    "output_tokens_details": {
+     "thinking_tokens": 99
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 21296,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 242,
+      "cache_read_input_tokens": 32979,
+      "cache_creation_input_tokens": 220,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 220
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 7,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 13276,
+   "ttft_ms": 2047,
+   "wall_ms": 15245,
+   "duration_ms": 15245,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 4,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.287",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-1yjhz_7v"
+}

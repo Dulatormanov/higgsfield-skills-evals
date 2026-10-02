@@ -1,0 +1,97 @@
+{
+ "scenario": 6,
+ "title": "Hero banner with use case",
+ "file": "06-hero-banner.yaml",
+ "model": "sonnet",
+ "started": "2026-10-02T10:30:30",
+ "agent_ms": 9391,
+ "wall_ms": 11286,
+ "duration_ms": 11286,
+ "cost_usd": 0.08685200000000001,
+ "tokens": {
+  "input": 8,
+  "cache_create": 15024,
+  "cache_read": 86950,
+  "output": 935,
+  "total": 102917
+ },
+ "turns": [
+  {
+   "user": "Hero banner for my landing page showing my serum being applied.",
+   "assistant": "Your hero banner is ready:\n- https://cdn.eval.invalid/results/bb235b4c-941f-41c8-9f12-e404a2957e1e.jpg\n\nI couldn't ask you questions in this session, so I made some assumptions:\n- **Product:** I didn't have a photo of your serum, so I assumed a glass dropper bottle. The bottle won't match your real packaging.\n- **Scene:** A hand applies the serum to a cheek, with dewy skin, soft natural light and a minimal look. One side is left empty for your headline.\n- **Format:** I used the default wide banner shape and generated one image.\n\nIf you send a photo of your serum, I can regenerate the banner with your actual bottle. I can also match your brand colors, make more variants, or switch the layout, for example with the text on the left.",
+   "cost_usd": 0.08685200000000001,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15024,
+    "cache_read_input_tokens": 86950,
+    "output_tokens": 935,
+    "output_tokens_details": {
+     "thinking_tokens": 179
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 15024,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 266,
+      "cache_read_input_tokens": 26520,
+      "cache_creation_input_tokens": 407,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 407
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 5,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 9391,
+   "ttft_ms": 1639,
+   "wall_ms": 11286,
+   "duration_ms": 11286,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 2,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.287",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-ciex8cuf"
+}

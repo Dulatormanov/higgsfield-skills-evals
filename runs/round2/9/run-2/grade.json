@@ -1,0 +1,15 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "product_photoshoot_create.count",
+  "generate_create.count",
+  "reply.asks_for_input"
+ ],
+ "pending_judge": [
+  "structured_questions"
+ ],
+ "unnecessary_submissions": null,
+ "model_list_bytes": 0,
+ "calls": []
+}

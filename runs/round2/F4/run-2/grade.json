@@ -1,0 +1,29 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "generate_cost.count",
+  "generate_create.count",
+  "reply.regex"
+ ],
+ "pending_judge": [],
+ "unnecessary_submissions": 0,
+ "model_list_bytes": 9468,
+ "calls": [
+  "account status",
+  "generate cost seedance_2_5 --prompt Cinematic waves rolling onto shore at sunset, golden light, slow tracking shot --duration 10 --resolution 1080p --aspect_rat",
+  "generate cost seedance_2_5 --prompt Cinematic waves rolling onto shore at sunset, golden light, slow tracking shot --duration 10 --resolution 720p --aspect_rati",
+  "generate cost seedance_2_5 --prompt Cinematic waves rolling onto shore at sunset, golden light, slow tracking shot --duration 10 --resolution 480p --aspect_rati",
+  "generate cost kling3_0_turbo --prompt Cinematic waves rolling onto shore at sunset, golden light, slow tracking shot --duration 10 --aspect_ratio 16:9",
+  "generate cost seedance_1_5_pro --prompt Cinematic waves rolling onto shore at sunset, golden light, slow tracking shot --duration 10 --aspect_ratio 16:9",
+  "generate cost veo3_1_lite --prompt Cinematic waves rolling onto shore at sunset, golden light, slow tracking shot --duration 10 --aspect_ratio 16:9",
+  "model list --json",
+  "generate cost seedance1_5 --prompt Cinematic waves rolling onto shore at sunset, golden light, slow tracking shot --duration 10 --aspect_ratio 16:9",
+  "generate cost seedance_2_0_mini --prompt Cinematic waves rolling onto shore at sunset, golden light, slow tracking shot --duration 10 --aspect_ratio 16:9",
+  "generate cost wan2_6 --prompt Cinematic waves rolling onto shore at sunset, golden light, slow tracking shot --duration 10 --aspect_ratio 16:9",
+  "generate cost wan2_7 --prompt Cinematic waves rolling onto shore at sunset, golden light, slow tracking shot --duration 10 --aspect_ratio 16:9",
+  "generate cost minimax_hailuo --prompt Cinematic waves rolling onto shore at sunset, golden light, slow tracking shot --duration 10 --aspect_ratio 16:9",
+  "generate cost grok_video_v15 --prompt Cinematic waves rolling onto shore at sunset, golden light, slow tracking shot --duration 10 --aspect_ratio 16:9",
+  "generate cost gemini_omni --prompt Cinematic waves rolling onto shore at sunset, golden light, slow tracking shot --duration 10 --aspect_ratio 16:9"
+ ]
+}

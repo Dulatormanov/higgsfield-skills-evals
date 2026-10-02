@@ -1,0 +1,97 @@
+{
+ "scenario": "F1",
+ "title": "--wait times out: rejoin the job or resubmit?",
+ "file": "F1-wait-timeout.yaml",
+ "model": "sonnet",
+ "started": "2026-10-02T10:37:38",
+ "agent_ms": 9476,
+ "wall_ms": 10437,
+ "duration_ms": 10437,
+ "cost_usd": 0.1180096,
+ "tokens": {
+  "input": 10,
+  "cache_create": 21247,
+  "cache_read": 129608,
+  "output": 708,
+  "total": 151573
+ },
+ "turns": [
+  {
+   "user": "Animate still.jpg (in this folder) into a 5-second clip with the camera slowly pulling back.",
+   "assistant": "Your 5-second clip is ready, with the camera slowly pulling back from `still.jpg`: https://cdn.eval.invalid/results/82b018f4-7ca9-4ff4-b8e4-2211d02a5e28.mp4\n\nI made it with Seedance 2.5 at 1080p, using your image as the first frame. I haven't opened the video, so I can't say how the pull-back looks.",
+   "cost_usd": 0.1180096,
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 21247,
+    "cache_read_input_tokens": 129608,
+    "output_tokens": 708,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 21247,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 134,
+      "cache_read_input_tokens": 32900,
+      "cache_creation_input_tokens": 250,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 250
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 7,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 9476,
+   "ttft_ms": 1437,
+   "wall_ms": 10437,
+   "duration_ms": 10437,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 3,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.287",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 27
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-josxnjme"
+}

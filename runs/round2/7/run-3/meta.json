@@ -1,0 +1,97 @@
+{
+ "scenario": 7,
+ "title": "Marketing Studio UGC video from URL",
+ "file": "07-marketing-studio-ugc.yaml",
+ "model": "sonnet",
+ "started": "2026-10-02T10:31:57",
+ "agent_ms": 14067,
+ "wall_ms": 15945,
+ "duration_ms": 15945,
+ "cost_usd": 0.127725,
+ "tokens": {
+  "input": 12,
+  "cache_create": 21208,
+  "cache_read": 163595,
+  "output": 1015,
+  "total": 185830
+ },
+ "turns": [
+  {
+   "user": "Make a 15-second UGC ad for https://shop.example.com/sneakers, 9:16.",
+   "assistant": "Your 15-second 9:16 UGC ad for the sneakers is ready: https://cdn.eval.invalid/results/99e260fc-b7a1-49e8-9072-501751da15e6.mp4\n\nIt was made with Marketing Studio in UGC mode at 720p, with audio on. A creator shows off and wears the sneakers, and the ad ends with a \"shop now\" call to action. I imported the product from your URL first, and the video uses that imported product. I didn't check the video itself.\n\nI picked the prompt and the 720p resolution myself, and I didn't choose a specific avatar. I can rerun it at 1080p or with a different avatar, hook or setting.",
+   "cost_usd": 0.127725,
+   "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 21208,
+    "cache_read_input_tokens": 163595,
+    "output_tokens": 1015,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 21208,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 220,
+      "cache_read_input_tokens": 32676,
+      "cache_creation_input_tokens": 435,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 435
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 7,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 14067,
+   "ttft_ms": 2011,
+   "wall_ms": 15945,
+   "duration_ms": 15945,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 4,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.287",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-wpyv48gd"
+}

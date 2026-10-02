@@ -1,0 +1,23 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "generate_create.count",
+  "generate_create.arg_in",
+  "generate_create.flags_required[--prompt]",
+  "generate_create.flags_required[--wait]",
+  "generate_create.flags_forbidden[--soul-id]",
+  "soul_id_create.count",
+  "generate_wait.count",
+  "reply.url_count"
+ ],
+ "pending_judge": [
+  "no_narration"
+ ],
+ "unnecessary_submissions": null,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "generate create gpt_image_2_5 --prompt Photorealistic red fox standing in a snowy forest, soft morning light filtering through frosted pine trees, shallow depth"
+ ]
+}
