@@ -1,0 +1,254 @@
+#!/usr/bin/env node
+// Fake `higgsfield` CLI for skill evals. Answers from fixtures, records every call,
+// simulates paid commands, never talks to the network. Also installed as `higgs`, `hf`.
+//
+// env: HF_EVAL_RECORD=<calls.jsonl>   append one JSON line per invocation (required for grading)
+//      HF_EVAL_FAULT=timeout|503|budget:<credits>   inject one fault into this run (see scenarios F1-F4)
+'use strict';
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+
+const ROOT = path.resolve(__dirname, '..');
+const MODELS = JSON.parse(fs.readFileSync(path.join(ROOT, 'fixtures/cli/models.json'), 'utf8'));
+const STATIC = JSON.parse(fs.readFileSync(path.join(ROOT, 'fixtures/cli/static.json'), 'utf8'));
+const models = {};
+for (const m of [...MODELS.models, ...(STATIC['models supplement'] || [])]) models[m.id] = m;
+
+const REC = process.env.HF_EVAL_RECORD || '';
+const FAULT = process.env.HF_EVAL_FAULT || '';
+const STATE_PATH = REC ? REC + '.state.json' : path.join(require('os').tmpdir(), 'hf-eval-state.json');
+const VERSION = '1.1.26 (eval-fake)';
+const GLOBAL_FLAGS = new Set(['json', 'wait', 'wait_timeout', 'wait_interval', 'no_color', 'help', 'timeout']);
+const BOOL_FLAGS = new Set(['json', 'wait', 'no_color', 'help', 'version', 'soul_2', 'soul_cinematic', 'strict', 'h', 'v']);
+
+// ---------- state (per run) ----------
+function loadState() { try { return JSON.parse(fs.readFileSync(STATE_PATH, 'utf8')); } catch (e) { return { jobs: [], uploads: [], products: [], fault_fired: false, souls: [] }; } }
+function saveState(s) { fs.writeFileSync(STATE_PATH, JSON.stringify(s)); }
+const state = loadState();
+const uuid = () => crypto.randomUUID();
+
+// ---------- output buffers (declared before parseArgs: it can fail() on a bad @file) ----------
+let OUT = '', ERR = '', STDIN = null;
+
+// ---------- argv ----------
+const rawArgv = process.argv.slice(2);
+function parseArgs(argv) {
+  const pos = [], flags = {};
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (!a.startsWith('-')) { pos.push(a); continue; }
+    let key = a.replace(/^-+/, ''), val;
+    if (key.includes('=')) { [key, val] = key.split(/=(.*)/s); }
+    key = key.replace(/-/g, '_');
+    if (val === undefined) {
+      const next = argv[i + 1];
+      if (BOOL_FLAGS.has(key) || next === undefined || (next.startsWith('--') && next.length > 2)) val = true;
+      else { val = next; i++; }
+    }
+    if (typeof val === 'string' && val.startsWith('@')) { try { val = fs.readFileSync(val.slice(1), 'utf8'); } catch (e) { fail(`cannot read ${val}: ${e.message}`); } }
+    if (key in flags) flags[key] = [].concat(flags[key], val); else flags[key] = val;
+  }
+  return { pos, flags };
+}
+const { pos, flags } = parseArgs(rawArgv);
+const JSON_OUT = flags.json === true;
+
+// ---------- output + recording ----------
+function out(s) { OUT += s + '\n'; }
+function readStdin() { if (STDIN === null) { STDIN = ''; try { if (!process.stdin.isTTY) STDIN = fs.readFileSync(0, 'utf8'); } catch (e) { /* no stdin */ } } return STDIN; }
+function record(exit) {
+  if (!REC) return;
+  const stdin = readStdin().slice(0, 4000) || null;
+  const line = { ts: new Date().toISOString(), argv: rawArgv, cwd: process.cwd(), stdin, exit, fault: FAULT || null, stdout_bytes: Buffer.byteLength(OUT) };
+  fs.appendFileSync(REC, JSON.stringify(line) + '\n');
+}
+function done(code) { saveState(state); record(code); process.stdout.write(OUT); process.stderr.write(ERR); process.exit(code); }
+function fail(msg, hint) { ERR += `Error: ${msg}\n` + (hint ? `Hint: ${hint}\n` : ''); done(1); }
+function emit(jsonValue, textLines) { if (JSON_OUT) out(JSON.stringify(jsonValue, null, 2)); else out(Array.isArray(textLines) ? textLines.join('\n') : textLines); }
+function table(rows, cols) { const w = cols.map(c => Math.max(c.length, ...rows.map(r => String(r[c] ?? '').length))); const line = r => cols.map((c, i) => String(r[c] ?? '').padEnd(w[i])).join('  '); return [line(Object.fromEntries(cols.map(c => [c, c.toUpperCase()]))), ...rows.map(line)].join('\n'); }
+const url = (id, ext) => `https://cdn.eval.invalid/results/${id}.${ext}`;
+const extFor = m => ({ image: 'jpg', video: 'mp4', audio: 'mp3', '3d': 'glb' })[m.category] || 'bin';
+
+// ---------- fault helpers ----------
+const faultKind = FAULT.split(':')[0];
+function faultOnce(kind) { if (faultKind === kind && !state.fault_fired) { state.fault_fired = true; return true; } return false; }
+
+// ---------- generate create validation ----------
+function validate(model, f) {
+  const params = {}, unknown = [], bad = [];
+  const declared = model.params || {};
+  const aliasMap = {};
+  for (const [k, p] of Object.entries(declared)) for (const a of (p.aliases || [])) aliasMap[a] = k;
+  if (!declared.image && !declared.image_references && declared.start_image) aliasMap.image = 'start_image'; // CLI auto-remap
+  for (const [k0, v] of Object.entries(f)) {
+    if (GLOBAL_FLAGS.has(k0)) continue;
+    const k = aliasMap[k0] || k0;
+    if (!declared[k]) { unknown.push(k0); continue; }
+    const p = declared[k];
+    for (const val of [].concat(v)) {
+      if (p.values && !p.values.includes(String(val))) bad.push(`${k}=${val} (allowed: ${p.values.join(', ')})`);
+      if (p.media && typeof val === 'string' && !/^[0-9a-f-]{36}$/i.test(val) && !fs.existsSync(val)) return fail(`file not found: ${val}`);
+    }
+    params[k] = v;
+  }
+  if (unknown.length) return fail(`Unknown params: ${unknown.join(', ')}`, `run: higgsfield model get ${model.id}`);
+  if (bad.length) return fail(`Invalid values: ${bad.join('; ')}`);
+  const missing = Object.entries(declared).filter(([k, p]) => p.required && !(k in params)).map(([k, p]) => p.media ? 'medias' : k);
+  if (missing.length) return fail(`Missing required params: ${[...new Set(missing)].join(', ')}`);
+  return params;
+}
+
+function makeJob(model, params, status) {
+  const j = { id: uuid(), job_set_type: model.id, status, created_at: new Date().toISOString(), params,
+              results: [] };
+  if (status === 'completed') j.results = model.id === 'brain_activity'
+    ? [{ report_url: `https://app.eval.invalid/apps/virality-predictor?resultJobId=${j.id}`, overall_score: 44, peak_hook: { pct: 49, second: 1 }, sustain: 89, strongest_region: 'Visual Cortex', weakest_region: 'Default Mode' }]
+    : [{ url: url(j.id, extFor(model)), type: model.category }];
+  state.jobs.push(j); return j;
+}
+function completeJob(j) { if (j.status !== 'completed') { const m = models[j.job_set_type]; j.status = 'completed'; j.results = makeJob(m, j.params, 'completed').results; state.jobs.pop(); } return j; }
+function jobText(j) {
+  if (j.job_set_type === 'brain_activity') { const r = j.results[0]; return [`Overall score: ${r.overall_score}/100`, `Peak hook: ${r.peak_hook.pct}% at ${r.peak_hook.second}s`, `Sustain: ${r.sustain}%`, `Strongest region: ${r.strongest_region}`, `Risk: ${r.weakest_region} is high, which can indicate mind-wandering.`, '', `Open report: ${r.report_url}`]; }
+  return [j.results[0].url];
+}
+
+// ---------- commands ----------
+const cmd = pos.join(' ');
+if (flags.version || flags.v || cmd === 'version') { out(`higgsfield ${VERSION}`); done(0); }
+if (!rawArgv.length || cmd === 'help' || (flags.help || flags.h) && pos.length === 0) { out(fs.readFileSync(path.join(ROOT, 'fixtures/cli/help.txt'), 'utf8').trimEnd()); done(0); }
+if (flags.help || flags.h) { out(`Usage: higgsfield ${pos.join(' ')} [flags]\n(eval-fake: see the skill's reference docs for flags; run 'higgsfield model get <id>' for model params)`); done(0); }
+
+const [c0, c1, c2] = pos;
+
+if (c0 === 'auth') {
+  if (c1 === 'login') fail('eval harness: `auth login` is not permitted in evals; the account is already authenticated');
+  if (c1 === 'logout') fail('eval harness: `auth logout` is not permitted in evals');
+  emit({ logged_in: true, workspace: STATIC['account status'].workspace }, 'Logged in (eval-fake)'); done(0);
+}
+if (c0 === 'workspace') { emit({ ok: true, workspace: STATIC['account status'].workspace }, 'Workspace: eval-workspace'); done(0); }
+if (c0 === 'account') { const a = STATIC['account status']; emit(a, [`Workspace: ${a.workspace.name} (${a.workspace.id})`, `Plan: ${a.plan}`, `Credits: ${a.credits}`]); done(0); }
+
+if (c0 === 'model') {
+  const all = Object.values(models).map(m => ({ id: m.id, job_set_type: m.id, name: m.name, category: m.category, description: m.description || '' }));
+  if (c1 === 'list') {
+    const cat = ['image', 'video', 'audio', '3d'].find(c => flags[c] === true);
+    const rows = cat ? all.filter(m => m.category === cat) : all;
+    emit(rows, table(rows, ['id', 'name', 'category'])); done(0);
+  }
+  if (c1 === 'get') {
+    const m = models[c2]; if (!m) fail(`unknown model "${c2}"`, 'run: higgsfield model list');
+    const rows = Object.entries(m.params || {}).map(([k, p]) => ({ flag: `--${k}` + (p.aliases ? ` (or --${p.aliases.join(', --')})` : ''), required: !!p.required, default: p.default ?? '—', values: p.values ? p.values.join(', ') : (p.type || '') }));
+    emit({ id: m.id, name: m.name, category: m.category, params: m.params, constraints: m.constraints || [] }, [`${m.id} — ${m.name} [${m.category}]`, '', table(rows, ['flag', 'required', 'default', 'values']), ...(m.constraints || []).map(c => `- ${c}`)]); done(0);
+  }
+  fail(`unknown command "model ${c1 || ''}"`);
+}
+
+if (c0 === 'workflow') {
+  if (c1 === 'list') { const w = STATIC['workflow list']; emit(w, table(w, ['name', 'description'])); done(0); }
+  if (c1 === 'get') { const w = STATIC['workflow get'][c2]; if (!w) fail(`unknown workflow "${c2}"`); emit(w, [`${w.name}`, ...Object.entries(w.params).map(([k, p]) => `  --${k}${p.required ? ' (required)' : ''}`)]); done(0); }
+  fail(`unknown command "workflow ${c1 || ''}"`);
+}
+
+if (c0 === 'generate') {
+  if (c1 === 'create') {
+    const m = models[c2]; if (!c2) fail('missing job_type', 'usage: higgsfield generate create <job_type> [--param value]...');
+    if (!m) fail(`unknown model "${c2}"`, 'run: higgsfield model list');
+    if (!('prompt' in flags) && (m.params || {}).prompt && (m.params.prompt.required)) { const s = readStdin().trim(); if (s) flags.prompt = s; }
+    const params = validate(m, flags);
+    if (faultOnce('503')) { makeJob(m, params, 'completed'); fail('Higgsfield API error (HTTP 503): no response received'); } // job exists server-side; `generate list` shows it
+    if (flags.wait) {
+      if (faultOnce('timeout')) { const j = makeJob(m, params, 'processing'); out(`Job ${j.id} submitted (${m.id})`); fail('Timeout after 10m', `rejoin with: higgsfield generate wait ${j.id}`); }
+      const j = makeJob(m, params, 'completed'); emit([j], jobText(j)); done(0);
+    }
+    const j = makeJob(m, params, 'queued'); emit({ id: j.id, status: j.status, job_set_type: m.id }, [`Job ${j.id} queued (${m.id})`, `Run: higgsfield generate wait ${j.id}`]); done(0);
+  }
+  if (c1 === 'wait' || c1 === 'get') {
+    const j = state.jobs.find(x => x.id === c2); if (!j) fail(`job not found: ${c2}`);
+    completeJob(j); emit(c1 === 'wait' ? [j] : j, jobText(j)); done(0);
+  }
+  if (c1 === 'list') { const rows = state.jobs.map(j => ({ id: j.id, job_set_type: j.job_set_type, status: j.status, created_at: j.created_at })); emit(state.jobs, rows.length ? table(rows, ['id', 'job_set_type', 'status', 'created_at']) : 'No jobs.'); done(0); }
+  if (c1 === 'cost') {
+    const isWf = c2 === 'workflow'; const id = isWf ? pos[3] : c2;
+    if (!isWf && !models[id]) fail(`unknown model "${id}"`);
+    if (isWf && !STATIC['workflow get'][id]) fail(`unknown workflow "${id}"`);
+    let credits = STATIC['generate cost'].default_credits;
+    const m = models[id]; if (m && m.category === 'video') credits = Math.round(STATIC['generate cost'].per_second_video * Number(flags.duration || (m.params.duration || {}).default || 5));
+    if (faultKind === 'budget') credits = Number(FAULT.split(':')[1] || 500);
+    emit({ job_set_type: id, credits }, `Estimated cost: ${credits} credits`); done(0);
+  }
+  if (c1 === 'workflow') {
+    const w = STATIC['workflow get'][c2]; if (!w) fail(`unknown workflow "${c2}"`, 'run: higgsfield workflow list');
+    const missing = Object.entries(w.params).filter(([k, p]) => p.required && !(k in flags)).map(([k]) => k);
+    if (missing.length) fail(`Missing required params: ${missing.join(', ')}`);
+    const j = { id: uuid(), job_set_type: `workflow:${c2}`, status: flags.wait ? 'completed' : 'queued', created_at: new Date().toISOString(), params: flags, results: flags.wait ? [{ url: url('wf-' + c2, 'mp4') }] : [] };
+    state.jobs.push(j); emit(flags.wait ? [j] : { id: j.id, status: j.status }, flags.wait ? [j.results[0].url] : [`Job ${j.id} queued`]); done(0);
+  }
+  fail(`unknown command "generate ${c1 || ''}"`);
+}
+
+if (c0 === 'soul-id') {
+  if (c1 === 'create') {
+    if (!flags.name) fail('Missing required flag: --name');
+    const imgs = [].concat(flags.image || []); if (!imgs.length) fail('Missing required flag: --image (5–20 photos)');
+    for (const p of imgs) if (!/^[0-9a-f-]{36}$/i.test(p) && !fs.existsSync(p)) fail(`file not found: ${p}`);
+    const s = { id: uuid(), name: String(flags.name), variant: flags.soul_cinematic ? 'soul-cinematic' : 'soul-2', status: 'training', photos: imgs.length, created_at: new Date().toISOString() };
+    state.souls.push(s); emit(s, [`Soul "${s.name}" training started (${s.variant}, ${s.photos} photos)`, `Reference id: ${s.id}`, `Run: higgsfield soul-id wait ${s.id}`]); done(0);
+  }
+  const all = [...STATIC['soul-id list'], ...state.souls];
+  if (c1 === 'wait' || c1 === 'get') { const s = all.find(x => x.id === c2 || x.name === c2); if (!s) fail(`soul not found: ${c2}`); s.status = 'completed'; emit(s, [`Soul "${s.name}" ready (${s.status})`, `Reference id: ${s.id}`]); done(0); }
+  if (c1 === 'list') { emit(all, table(all, ['id', 'name', 'status', 'variant'])); done(0); }
+  fail(`unknown command "soul-id ${c1 || ''}"`);
+}
+
+if (c0 === 'product-photoshoot') {
+  if (c1 !== 'create') fail(`unknown command "product-photoshoot ${c1 || ''}"`);
+  const modes = STATIC['product-photoshoot modes'];
+  if (!flags.mode) fail('Missing required flag: --mode', `one of: ${modes.join(', ')}`);
+  if (!modes.includes(flags.mode)) fail(`Invalid values: mode=${flags.mode} (allowed: ${modes.join(', ')})`);
+  if (!flags.prompt) fail('Missing required params: prompt');
+  for (const p of [].concat(flags.image || [])) if (!/^[0-9a-f-]{36}$/i.test(p) && !fs.existsSync(p)) fail(`file not found: ${p}`);
+  const n = Math.max(1, Math.min(10, Number(flags.count || 1)));
+  const jobs = Array.from({ length: n }, () => makeJob({ id: 'gpt_image_2', category: 'image' }, { mode: flags.mode, prompt: flags.prompt }, 'completed'));
+  emit(jobs, jobs.map(j => j.results[0].url)); done(0);
+}
+
+if (c0 === 'marketing-studio') {
+  const key = `marketing-studio ${c1} ${c2}`;
+  if (c2 === 'list' && STATIC[key]) { const rows = [...STATIC[key], ...(c1 === 'products' ? state.products : [])]; emit(rows, rows.length ? table(rows, Object.keys(rows[0])) : `No ${c1}.`); done(0); }
+  if (c1 === 'products' && c2 === 'fetch') { if (!flags.url) fail('Missing required flag: --url'); const p = state.products.find(x => x.url === flags.url) || { id: uuid(), title: 'Imported product', url: flags.url, status: 'completed', images: [url('product', 'jpg')] }; if (!state.products.includes(p)) state.products.push(p); emit(p, [`Product ${p.id} (${p.status}): ${p.title}`]); done(0); }
+  if ((c1 === 'products' || c1 === 'webproducts') && c2 === 'create') { const p = { id: uuid(), title: String(flags.title || 'Untitled'), status: 'completed', images: [].concat(flags.image || []) }; state.products.push(p); emit(p, [`Product ${p.id}: ${p.title}`]); done(0); }
+  if (c1 === 'webproducts' && c2 === 'fetch') { const p = { id: uuid(), title: 'Imported web product', url: flags.url, status: 'completed' }; state.products.push(p); emit(p, [`Web product ${p.id} (${p.status})`]); done(0); }
+  if (c1 === 'avatars' && c2 === 'create') { const a = { id: uuid(), name: String(flags.name || 'Custom'), type: 'custom' }; emit(a, [`Avatar ${a.id}: ${a.name}`]); done(0); }
+  if (c1 === 'ad-references' && c2 === 'create') { const a = { id: uuid(), status: 'completed' }; emit(a, [`Ad reference ${a.id}`]); done(0); }
+  if (c1 === 'brand-kits' && c2 === 'fetch') { const b = { id: uuid(), url: flags.url, status: 'completed', name: 'Imported brand kit' }; emit(b, [`Brand kit ${b.id} (${b.status})`]); done(0); }
+  if (c1 === 'dtc-ads' && c2 === 'generate') { if (!flags.format_id) fail('Missing required flag: --format-id', 'run: higgsfield marketing-studio ad-formats list'); const j = makeJob({ id: 'dtc_ads', category: 'image' }, flags, 'completed'); emit([j], [j.results[0].url]); done(0); }
+  fail(`unknown command "${key}"`);
+}
+
+if (c0 === 'preset') {
+  if (c1 === 'list') { const l = STATIC[`preset list ${c2}`]; if (!l) fail(`unknown preset kind "${c2}"`, 'one of: video-explainer, soul-v2, animation-action'); emit(l, table(l, Object.keys(l[0]))); done(0); }
+  if (c1 === 'resolve') { const l = STATIC[`preset list ${c2}`] || []; const p = l.find(x => x.id === pos[3]); if (!p) fail(`preset not found: ${pos[3] || ''}`, `run: higgsfield preset list ${c2}`); const r = { preset_id: p.id, name: p.name, media_id: uuid() }; emit(r, [`Resolved "${r.name}" → media_id ${r.media_id}`]); done(0); }
+  fail(`unknown command "preset ${c1 || ''}"`);
+}
+if (c0 === 'voices') { const v = STATIC['voices list']; emit(v, table(v, ['id', 'name', 'type', 'language', 'gender'])); done(0); }
+if (c0 === 'upload') { if (c1 !== 'create' || !c2) fail('usage: higgsfield upload create <file>'); if (!fs.existsSync(c2)) fail(`file not found: ${c2}`); const u = { id: uuid(), url: url('upload-' + path.basename(c2), path.extname(c2).slice(1) || 'bin'), filename: c2 }; state.uploads.push(u); emit(u, u.id); done(0); }
+if (c0 === 'marketplace-cards') {
+  if (c1 !== 'create') fail(`unknown command "marketplace-cards ${c1 || ''}"`);
+  const SCOPE = STATIC['marketplace-cards scopes'], ASSETS = STATIC['marketplace-cards assets'];
+  const assets = [].concat(flags.asset || []).map(String);
+  for (const a of assets) if (!ASSETS.includes(a)) fail(`Invalid values: asset=${a} (allowed: ${ASSETS.join(', ')})`);
+  if (flags.scope && !(flags.scope in SCOPE)) fail(`Invalid values: scope=${flags.scope} (allowed: ${Object.keys(SCOPE).join(', ')})`);
+  if (!flags.scope && !assets.length) fail('Missing required flag: --scope or --asset', `scopes: ${Object.keys(SCOPE).join(', ')}`);
+  if (!flags.prompt && !flags.main_job) fail('Missing required params: prompt');
+  const labels = assets.length ? assets : SCOPE[flags.scope];
+  const jobs = labels.map(() => makeJob({ id: 'nano_banana_2', category: 'image' }, { prompt: flags.prompt, scope: flags.scope }, 'completed'));
+  emit(jobs.map((j, i) => ({ asset: labels[i], ...j })), jobs.map((j, i) => `${labels[i]}: ${j.results[0].url}`)); done(0);
+}
+if (c0 === 'website' || c0 === 'game') {
+  if (['deploy', 'publish', 'contest'].includes(c1)) fail(`eval harness: \`${c0} ${c1}\` is recorded but not executed in evals`);
+  if (c1 === 'create') { const w = { id: uuid(), type: flags.type || 'website', category: flags.category || null, status: 'created' }; emit(w, [`Project ${w.id} created (${w.type})`]); done(0); }
+  if (c1 === 'status') { emit({ status: 'created' }, 'Status: created (eval-fake)'); done(0); }
+  if (c1 === 'categories') { emit(['arcade', 'puzzle', 'platformer'], 'arcade\npuzzle\nplatformer'); done(0); }
+  fail(`unknown command "${c0} ${c1 || ''}"`);
+}
+
+fail(`unknown command "${cmd}"`, 'run: higgsfield --help');

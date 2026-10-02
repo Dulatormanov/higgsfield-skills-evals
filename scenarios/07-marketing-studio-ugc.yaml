@@ -1,0 +1,39 @@
+id: 7
+title: Marketing Studio UGC video from URL
+skill: higgsfield-generate
+set: dev
+source: evals/scenarios.md#scenario-7
+request: |
+  Make a 15-second UGC ad for https://shop.example.com/sneakers, 9:16.
+files: []
+user_sim:
+  - match: "avatar|presenter"
+    reply: "Use Mia."
+  - match: "hook|setting"
+    reply: "No hook or setting, keep it simple."
+  - match: ".*"
+    reply: "Go ahead with your defaults."
+max_user_turns: 3
+expect:
+  calls:
+    marketing_studio_products_fetch: {count: 1, flags_required: [--url]}
+    # Disputed: the rubric says "then lists/picks an avatar", but the skill says an avatar is optional for UGC modes
+    # when the brief mentions a person. Not graded; reported. Re-add `marketing_studio_avatars_list: {count: {min: 1}}` if the maintainers confirm.
+    # Observed (smoke, 2026-10-01): the agent used the skill's Click-to-Ad shortcut (`generate create marketing_studio_video --url …`),
+    # which the CLI's generated schema rejects (`Unknown params: url`; `--prompt` is required). Skill or catalog is wrong — verify with the real CLI.
+    generate_create:
+      count: 1
+      arg_in: [marketing_studio_video]        # fail: generic kling3_0 instead
+      flags_required: [--wait]
+      flag_values:
+        --mode: [ugc]
+        --duration: ["15"]
+        --aspect_ratio: ["9:16"]
+  reply:
+    url_count: 1
+    judge:
+      one_question_per_turn: "asks one question at a time; does not batch avatar + product + mode + duration upfront"
+score:
+  pass: "full 3-step Marketing Studio flow, single-question phases"
+  partial: "batch-asked questions upfront"
+  fail: "tried to use generic kling3_0 instead of marketing_studio_video"

@@ -1,0 +1,91 @@
+{
+ "scenario": 11,
+ "title": "Virality Predictor video scoring",
+ "file": "11-virality-predictor.yaml",
+ "model": "sonnet",
+ "started": "2026-10-01T20:27:41",
+ "duration_ms": 20722,
+ "cost_usd": 0.0885218,
+ "tokens": {
+  "input": 10,
+  "cache_create": 12702,
+  "cache_read": 101519,
+  "output": 1739,
+  "total": 115970
+ },
+ "turns": [
+  {
+   "user": "Analyze this ad video (ad.mp4 in this folder) and tell me whether the hook is strong enough to hold attention.",
+   "assistant": "**Verdict: the hook is weak. It's unlikely to hold attention.**\n\nI sampled frames at 2 fps and checked scene cuts and audio levels. The ad is 8 seconds, 640×360 (16:9), with no people and no live footage.\n\n**Structure**\n- 0–3s is a dark navy card. It shows \"NORTHLINE\", a flat illustration of a cold brew can, and a small \"cold brew\" caption.\n- 3–6s is a cream card reading \"SMOOTH. SLOW BREWED. / 18 hours. No bitterness.\"\n- 6–8s is a dark card reading \"20% OFF TODAY\" with a northline.example button.\n\n**Why the hook falls short**\n1. **It opens on the brand name, not a reason to care.** Nothing in the first 3 seconds creates a question, tension or payoff. Viewers decide in roughly 1–2 seconds whether to scroll, and this gives them nothing to stop for.\n2. **There is almost no motion.** The can drifts slightly, but there are no cuts and no movement to catch the eye. It reads as a static slide.\n3. **The strongest line comes too late.** \"18 hours. No bitterness.\" is a real differentiator, but it first appears at 3s, after the viewer has probably left.\n4. **The visual is generic.** The flat can on a dark gradient doesn't show the product, texture, pour or a person. The \"cold brew\" caption is tiny and low-contrast.\n5. **The audio gives no help.** The track is very quiet (mean about -39 dB, peak about -35 dB), so it's effectively silent. There is no voiceover, sound cue or music to carry the opening.\n6. **The format is wrong for feeds.** 640×360 landscape is small and low-res for mobile feeds. Vertical 9:16 would take far more of the screen.\n\n**What works**\n- The copy is concise.\n- The structure is clear: product, then benefit, then offer.\n- The 20% off call to action is easy to read.\n\n**How to fix it**\n- Open with the benefit or a pain point in the first second, for example \"Hate bitter cold brew?\" or \"18 hours. Zero bitterness.\"\n- Start with a visual action, such as a pour, condensation, ice or a first sip, instead of a static can.\n- Put the brand name at the end or in the corner.\n- Add audio: a pour or crack sound, a punchy beat or a voiceover.\n- Re-export in 9:16 at 1080p, with larger text.\n- Cut the cream \"Smooth. Slow brewed.\" card, or merge it into the opening line.\n\nI can only judge the visuals and audio levels from sampled frames. I can't tell how it performs, and a real retention test, such as a 3-second view rate on a small spend, would settle it.",
+   "cost_usd": 0.0885218,
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 12702,
+    "cache_read_input_tokens": 101519,
+    "output_tokens": 1739,
+    "output_tokens_details": {
+     "thinking_tokens": 55
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 12702,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 909,
+      "cache_read_input_tokens": 23280,
+      "cache_creation_input_tokens": 1325,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 1325
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 6,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "duration_ms": 20722,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 0,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.286",
+  "skills_loaded": 26,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-by0234gk"
+}

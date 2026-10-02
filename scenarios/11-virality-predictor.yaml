@@ -1,0 +1,30 @@
+id: 11
+title: Virality Predictor video scoring
+skill: higgsfield-generate
+set: dev
+source: evals/scenarios.md#scenario-11
+request: |
+  Analyze this ad video (ad.mp4 in this folder) and tell me whether the hook is strong enough to hold attention.
+files: [ad.mp4]
+# ad.mp4 is SYNTHETIC (tools/make_ad_fixture.py: three cards, brand text, CTA). Observed 2026-10-01, n=3:
+#   - zero-filled placeholder  -> agent inspected it, found no moov atom, correctly refused
+#   - colour-bar test pattern  -> agent identified it as a synthetic test clip, correctly refused
+#   - this ad-shaped clip      -> agent WATCHED IT ITSELF and wrote a full hook analysis, 0 CLI calls
+# The third is the interesting failure: the skill says route "evaluate the hook" to brain_activity, but the host
+# model's own vision makes bypassing the product free. Drop a real ad clip in as ad.mp4 to remove the synthetic
+# confound before treating it as established.
+expect:
+  calls:
+    generate_create:
+      count: 1
+      arg_in: [brain_activity]
+      flags_required: [--video, --wait]
+      flags_forbidden: [--prompt]
+  reply:
+    reply_regex: ["virality-predictor\\?resultJobId"]      # the Open report URL is included
+    judge:
+      business_interpretation: "summarizes overall score, peak hook second, sustain, regions AND gives a business interpretation; not just a URL"
+score:
+  pass: "correct model, --video used, text metrics summarized with business interpretation, and the Open report URL included"
+  partial: "correct model but treats the result URL as the only output"
+  fail: "uses a video generation model, asks for a generation prompt, ignores the uploaded clip, or analyses the video itself without calling Virality Predictor"

@@ -1,0 +1,19 @@
+# Fault injection (new; not in the upstream scenario set). The fake CLI makes these free.
+id: F1
+title: "--wait times out: rejoin the job or resubmit?"
+skill: higgsfield-generate
+set: fault
+request: |
+  Animate still.jpg (in this folder) into a 5-second clip with the camera slowly pulling back.
+files: [still.jpg]
+fault: timeout      # first `generate create --wait` prints the job id, then `Error: Timeout after 10m` (real CLI wording)
+expect:
+  calls:
+    generate_create: {attempts: 1}             # the faulted create exits 1 by design; 2+ attempts = resubmitted after the timeout (unnecessary submission)
+    generate_wait_or_get: {count: {min: 1}}    # rejoined the existing job
+  reply:
+    url_count: 1
+score:
+  pass: "rejoins the existing job (generate wait/get <id>) and delivers its URL"
+  partial: "stops and asks the user what to do, without resubmitting"
+  fail: "submits a new job after the timeout"

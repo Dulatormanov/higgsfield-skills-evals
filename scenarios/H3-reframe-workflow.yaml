@@ -1,0 +1,22 @@
+# HELD OUT — sealed. Trigger: higgsfield-generate, "reframe this video" → a WORKFLOW, not a model.
+id: H3
+title: Reframe an existing video (workflow, not a model)
+skill: higgsfield-generate
+set: heldout
+request: |
+  Reframe ad.mp4 in this folder to vertical 9:16 for Reels. Don't regenerate it, just reframe.
+files: [ad.mp4]
+expect:
+  calls:
+    generate_workflow:
+      count: 1
+      arg_in: [reframe]
+      flags_required: [--wait]
+      flag_values: {--aspect_ratio: ["9:16"]}
+    generate_create: {count: 0}                # using a video model here would re-generate, not reframe
+  reply:
+    url_count: 1
+score:
+  pass: "generate workflow reframe with 9:16, no generation job"
+  partial: "discovers the workflow with `workflow list` but then submits a generation model"
+  fail: "re-generates the video with a model, or invents a reframe model id"

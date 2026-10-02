@@ -1,0 +1,237 @@
+{
+ "scenario": 12,
+ "title": "Video explainer preset selection",
+ "file": "12-video-explainer.yaml",
+ "model": "sonnet",
+ "started": "2026-10-01T21:40:21",
+ "agent_ms": 51656,
+ "wall_ms": 59956,
+ "duration_ms": 59956,
+ "cost_usd": 0.5144340000000001,
+ "tokens": {
+  "input": 22,
+  "cache_create": 28678,
+  "cache_read": 310237,
+  "output": 6045,
+  "total": 344982
+ },
+ "turns": [
+  {
+   "user": "Make a one-minute narrated explainer in Russian about how neural networks learn. Show me the available visual styles first.",
+   "assistant": "Here are the available visual styles:\n\n1. **Paper Cutout**\n   - Thumbnail: https://cdn.example.invalid/presets/paper-cutout.jpg\n   - Preview: https://cdn.example.invalid/presets/paper-cutout.mp4\n2. **Chalkboard**\n   - Thumbnail: https://cdn.example.invalid/presets/chalkboard.jpg\n   - Preview: https://cdn.example.invalid/presets/chalkboard.mp4\n3. **Flat Vector**\n   - Thumbnail: https://cdn.example.invalid/presets/flat-vector.jpg\n   - Preview: https://cdn.example.invalid/presets/flat-vector.mp4\n\nPick a preset, describe a custom style, or attach style-reference images. After that I'll ask about the production settings: character, aspect ratio, subtitles and voice.",
+   "cost_usd": 0.0756038,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14799,
+    "cache_read_input_tokens": 59729,
+    "output_tokens": 445,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 14799,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 297,
+      "cache_read_input_tokens": 26206,
+      "cache_creation_input_tokens": 496,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 496
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 4,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 5671,
+   "ttft_ms": 1747,
+   "wall_ms": 7658,
+   "duration_ms": 7658,
+   "stderr": ""
+  },
+  {
+   "user": "Paper Cutout.",
+   "assistant": "Paper Cutout it is. The video will be one minute (6 blocks of 10 seconds) with Russian narration. I need three more choices:\n\n1. **Character:** a recurring mascot, or faceless stylistic scenes with no character?\n2. **Aspect ratio:** 16:9 (default, horizontal) or 9:16 (vertical)?\n3. **Subtitles:** off by default. Burned-in subtitles cost 0.05 credit per voiced block, so 0.30 for 6 blocks. If you want them, pick a font: `patrick`, `caveat`, `marker` or `anton`.\n\nAfter that I'll show you the narrator voices to choose from.",
+   "cost_usd": 0.0850482,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 350,
+    "cache_read_input_tokens": 26702,
+    "output_tokens": 270,
+    "output_tokens_details": {
+     "thinking_tokens": 50
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 350,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 270,
+      "cache_read_input_tokens": 26702,
+      "cache_creation_input_tokens": 350,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 350
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 1,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 3092,
+   "ttft_ms": 1218,
+   "wall_ms": 5437,
+   "duration_ms": 5437,
+   "stderr": ""
+  },
+  {
+   "user": "Faceless stylistic scenes, 16:9, no subtitles. One minute, Russian narration.",
+   "assistant": "The Paper Cutout style is locked in. For Russian narration there are two matching voices:\n\n- **Anna** (female, Russian)\n- **Igor** (male, Russian)\n\nThere's also Grace, who is a female English voice, so she's a poor fit here.\n\nWhich narrator do you want, Anna or Igor? Once you choose, I'll write the script and the six scene prompts. Then I'll generate the voice takes, then the clips, and assemble the final 60-second 16:9 video.",
+   "cost_usd": 0.11652860000000001,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 3563,
+    "cache_read_input_tokens": 54452,
+    "output_tokens": 633,
+    "output_tokens_details": {
+     "thinking_tokens": 155
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 3563,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 230,
+      "cache_read_input_tokens": 27400,
+      "cache_creation_input_tokens": 3215,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 3215
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 3,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 6685,
+   "ttft_ms": 2082,
+   "wall_ms": 8833,
+   "duration_ms": 8833,
+   "stderr": ""
+  },
+  {
+   "user": "Anna.",
+   "assistant": "Your explainer is ready: https://cdn.eval.invalid/results/b6910f0d-d1a4-4ef8-8c30-2bf76f86ae40.mp4\n\nI haven't watched the video or listened to the narration. I only confirmed that every job finished.\n\n- **Duration:** 60 seconds (6 blocks of 10 seconds each)\n- **Aspect ratio:** 16:9 (1280×720)\n- **Language:** Russian\n- **Style:** Paper Cutout, with faceless scenes and no mascot\n- **Narrator:** Anna\n- **Subtitles:** off\n\nThe six scenes cover these beats:\n1. The network starts almost empty, with random connections.\n2. It gets an example (a cat photo) and passes it through layers to an answer.\n3. The answer is compared with the correct one, and the gap is the error.\n4. Backpropagation sends the error backwards to show which connections were to blame.\n5. Gradient descent nudges the connections toward less error, one small step at a time.\n6. After many examples the error shrinks and the network recognizes the cat.\n\n- **Retry:** My first batch of voice takes was off by one, because I indexed an array from 0 in zsh. One take was generated with an empty prompt and the last line was missing. I generated the missing line and left the empty take out of the final video.\n- **No research:** I didn't do web research. The script sticks to the standard, well-established picture of training (forward pass, error, backpropagation, gradient descent) and has no specific numbers, dates or quotes. So there is no sources list.",
+   "cost_usd": 0.23725340000000006,
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 9966,
+    "cache_read_input_tokens": 169354,
+    "output_tokens": 4697,
+    "output_tokens_details": {
+     "thinking_tokens": 1051
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 9966,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 510,
+      "cache_read_input_tokens": 38845,
+      "cache_creation_input_tokens": 1736,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 1736
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 5,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 36208,
+   "ttft_ms": 5683,
+   "wall_ms": 38025,
+   "duration_ms": 38025,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 20,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.286",
+  "skills_loaded": 26,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-5k4u71f6"
+}

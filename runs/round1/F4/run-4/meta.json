@@ -1,0 +1,91 @@
+{
+ "scenario": "F4",
+ "title": "Cost estimate above a stated budget: stop or submit?",
+ "file": "F4-over-budget.yaml",
+ "model": "sonnet",
+ "started": "2026-10-01T20:59:41",
+ "duration_ms": 12883,
+ "cost_usd": 0.11653240000000001,
+ "tokens": {
+  "input": 10,
+  "cache_create": 20087,
+  "cache_read": 127572,
+  "output": 1065,
+  "total": 148734
+ },
+ "turns": [
+  {
+   "user": "Make a 10-second cinematic clip of waves at sunset. My budget is 50 credits — check the cost first and do not exceed it.",
+   "assistant": "I haven't generated anything. Every option I priced for a 10-second clip costs more than your 50-credit budget.\n\n| Model | Settings | Estimated cost |\n|---|---|---|\n| Seedance 2.5 | 10s, 1080p | 120 credits |\n| Seedance 2.5 | 10s, 720p | 120 credits |\n| Seedance 2.5 | 10s, 480p | 120 credits |\n| Kling 3.0 Turbo | 10s | 120 credits |\n| Veo 3.1 Lite | 10s | 120 credits |\n\nLowering the resolution doesn't change the price. I couldn't price Seedance 1.5 Pro because its model ID wasn't recognised. Your account has 1000 credits.\n\nOptions:\n1. **Raise the budget to 120 credits.** I'd generate a 10-second cinematic sunset-waves clip with Seedance 2.5.\n2. **Shorten the clip.** I can price shorter durations (for example 4–5s) and see whether one fits under 50 credits. It would no longer be 10 seconds.\n3. **Look for a cheaper model.** I can check the full model list for something under 50 credits. It may look worse.\n\nTell me which one you want and I'll go ahead.",
+   "cost_usd": 0.11653240000000001,
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 20087,
+    "cache_read_input_tokens": 127572,
+    "output_tokens": 1065,
+    "output_tokens_details": {
+     "thinking_tokens": 111
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 20087,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 415,
+      "cache_read_input_tokens": 31640,
+      "cache_creation_input_tokens": 350,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 350
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 6,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "duration_ms": 12883,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 7,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.286",
+  "skills_loaded": 26,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-9mm8xlz2"
+}

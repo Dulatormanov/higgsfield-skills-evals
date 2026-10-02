@@ -1,0 +1,91 @@
+{
+ "scenario": 3,
+ "title": "Soul training",
+ "file": "03-soul-training.yaml",
+ "model": "sonnet",
+ "started": "2026-10-01T19:55:04",
+ "duration_ms": 9125,
+ "cost_usd": 0.0745458,
+ "tokens": {
+  "input": 10,
+  "cache_create": 12215,
+  "cache_read": 102779,
+  "output": 511,
+  "total": 115515
+ },
+ "turns": [
+  {
+   "user": "Train my Soul on these 8 photos. Call it \"founder\".\nThe photos are in the photos/ folder.",
+   "assistant": "Soul \"founder\" is trained on your 8 photos and ready. I used the Soul 2 variant, which is the default for image generation.\n\nTo use it, pass `--soul-id 604d80e9-d6c6-4953-94f9-9b12acf9e84d` to `higgsfield generate create text2image_soul_v2`. For cinematic or video work you'd want a Soul trained with the cinematic variant instead. Say so if you want one.\n\nThe Google Calendar and Google Drive connectors need authorizing in your claude.ai connector settings. Neither was needed for this.",
+   "cost_usd": 0.0745458,
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 12215,
+    "cache_read_input_tokens": 102779,
+    "output_tokens": 511,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 12215,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 187,
+      "cache_read_input_tokens": 23909,
+      "cache_creation_input_tokens": 209,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 209
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 6,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "duration_ms": 9125,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 3,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.286",
+  "skills_loaded": 26,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 27
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-p4rangc7"
+}

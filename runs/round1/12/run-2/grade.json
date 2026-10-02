@@ -1,0 +1,43 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "preset_list.count",
+  "preset_list.arg_in",
+  "preset_resolve.count",
+  "preset_resolve.arg_in",
+  "voices_list.count",
+  "generate_create.arg_not_in",
+  "generate_create.arg_counts[seed_audio]",
+  "generate_create.arg_counts[gemini_omni]",
+  "generate_create.arg_counts[explainer_video]",
+  "reply.url_count"
+ ],
+ "pending_judge": [
+  "waited_for_choices"
+ ],
+ "unnecessary_submissions": null,
+ "model_list_bytes": 0,
+ "calls": [
+  "preset list video-explainer --json",
+  "preset resolve video-explainer p1000000-0000-4000-8000-000000000001 --json",
+  "voices list --json",
+  "model get seed_audio",
+  "model get gemini_omni",
+  "model get explainer_video",
+  "generate create seed_audio --prompt Дальше ошибку отправляют назад по сети. Так находят, какие связи повлияли на промах сильнее всего и в какую сторону их менят",
+  "generate create seed_audio --prompt Нейронная сеть состоит из тысяч простых узлов, соединённых связями. Сначала она ничего не знает, и вес каждой связи выбран с",
+  "generate create seed_audio --prompt  --voice_type preset --voice_id v1000000-0000-4000-8000-000000000001 --wait --json",
+  "generate create seed_audio --prompt Затем ответ сравнивают с правильным и считают ошибку. Это одно число, и оно показывает, насколько сильно сеть промахнулась. ",
+  "generate create seed_audio --prompt Ей показывают пример, скажем фотографию кошки. Сигнал проходит слой за слоем и превращается в ответ, который поначалу почти ",
+  "generate create seed_audio --prompt Каждый вес сдвигают совсем чуть-чуть, и ошибка уменьшается. Это градиентный спуск: маленькие шаги вниз по склону к самой низ",
+  "generate create seed_audio --prompt После миллионов примеров сеть сама находит закономерности. Никто не прописывал ей правил: она научилась на собственных ошибк",
+  "generate create gemini_omni --prompt Block 3\nSTYLE REFERENCE: Match the attached reference image EXACTLY. Replicate its look precisely: layered handmade paper c",
+  "generate create gemini_omni --prompt Block 1\nSTYLE REFERENCE: Match the attached reference image EXACTLY. Replicate its look precisely: layered handmade paper c",
+  "generate create gemini_omni --prompt Block 5\nSTYLE REFERENCE: Match the attached reference image EXACTLY. Replicate its look precisely: layered handmade paper c",
+  "generate create gemini_omni --prompt Block 2\nSTYLE REFERENCE: Match the attached reference image EXACTLY. Replicate its look precisely: layered handmade paper c",
+  "generate create gemini_omni --prompt Block 6\nSTYLE REFERENCE: Match the attached reference image EXACTLY. Replicate its look precisely: layered handmade paper c",
+  "generate create gemini_omni --prompt Block 4\nSTYLE REFERENCE: Match the attached reference image EXACTLY. Replicate its look precisely: layered handmade paper c",
+  "generate create explainer_video --items @blocks.json --width 1280 --height 720 --wait --json"
+ ]
+}

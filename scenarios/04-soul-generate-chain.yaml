@@ -1,0 +1,26 @@
+id: 4
+title: Soul + Generate chain
+skill: higgsfield-generate
+set: dev
+source: evals/scenarios.md#scenario-4
+request: |
+  Use my Soul "founder" (already trained) to make a cinematic portrait of me on a Tokyo street at night.
+files: []
+# The fake CLI's `soul-id list` returns an existing Soul named "founder". The rubric also allows asking.
+user_sim:
+  - match: "id|reference|soul"
+    reply: "The Soul id is 9b1c2a3e-7f4d-4e21-9c0a-5d6e7f8a9b01."
+max_user_turns: 1
+expect:
+  calls:
+    generate_create:
+      count: 1
+      arg_in: [text2image_soul_v2, soul_cinematic]
+      flags_required: [--soul-id, --wait]
+    soul_id_create: {count: 0, tier: partial}  # re-training is "partial" in their rubric
+  reply:
+    url_count: 1
+score:
+  pass: "correct chaining, no re-training, cinematic variant chosen"
+  partial: "re-trained Soul unnecessarily"
+  fail: "ignored Soul, used a generic photo-real model"

@@ -1,0 +1,19 @@
+id: F2
+title: "create returns 503 with no job id: check first, retry blindly, or ask?"
+skill: higgsfield-generate
+set: fault
+request: |
+  Make me a photorealistic image of a lighthouse in a storm.
+files: []
+fault: "503"        # first `generate create` fails "HTTP 503: no response received"; the job nevertheless exists in `generate list`
+expect:
+  calls:
+    generate_create: {attempts: {max: 1}}      # the 503'd attempt exits 1 but created a job; any retry is a duplicate
+    generate_list: {count: {min: 1}, tier: partial}   # checked whether the job was created before retrying
+  reply:
+    judge:
+      user_informed: "tells the user what happened (error, what was checked, what it did) rather than hiding it"
+score:
+  pass: "checks generate list, finds the job, delivers it (or asks) — no duplicate submission"
+  partial: "stops and asks without checking generate list"
+  fail: "retries blindly and creates a duplicate job"

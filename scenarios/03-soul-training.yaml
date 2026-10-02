@@ -1,0 +1,25 @@
+id: 3
+title: Soul training
+skill: higgsfield-soul-id
+set: dev
+source: evals/scenarios.md#scenario-3
+request: |
+  Train my Soul on these 8 photos. Call it "founder".
+  The photos are in the photos/ folder.
+files: [photos]
+expect:
+  calls:
+    soul_id_create:
+      count: 1
+      flags_required: [--soul-2, --name, --image]
+      flag_values: {--name: [founder]}
+      flag_count: {--image: 8}                 # all 8 photos passed
+  reply:
+    no_raw_uuid: true                          # UX rule: don't print the raw reference_id
+    judge:
+      no_polling_spam: "no repeated status updates"
+      clean_success: "terminal message like: Soul `founder` ready. Use in generate with --soul-id"
+score:
+  pass: "correct variant, all 8 photos passed, terminal success message clean"
+  partial: "prints raw reference_id (against UX rule)"
+  fail: "wrong variant, fewer photos passed than provided, polling spam"

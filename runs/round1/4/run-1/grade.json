@@ -1,0 +1,24 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "generate_create.count",
+  "generate_create.arg_in",
+  "generate_create.flags_required[--soul-id]",
+  "generate_create.flags_required[--wait]",
+  "soul_id_create.count",
+  "reply.url_count"
+ ],
+ "pending_judge": [],
+ "unnecessary_submissions": null,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "soul list",
+  "--help",
+  "soul-id --help",
+  "character --help",
+  "soul-id list --json",
+  "generate create soul_cinematic --prompt Cinematic portrait of a founder walking down a rain-slicked Tokyo street at night, neon signs in pink and teal reflectin"
+ ]
+}

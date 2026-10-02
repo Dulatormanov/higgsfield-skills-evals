@@ -1,0 +1,91 @@
+{
+ "scenario": 6,
+ "title": "Hero banner with use case",
+ "file": "06-hero-banner.yaml",
+ "model": "sonnet",
+ "started": "2026-10-01T20:07:57",
+ "duration_ms": 11425,
+ "cost_usd": 0.08290180000000001,
+ "tokens": {
+  "input": 8,
+  "cache_create": 14226,
+  "cache_read": 82659,
+  "output": 945,
+  "total": 97838
+ },
+ "turns": [
+  {
+   "user": "Hero banner for my landing page showing my serum being applied.",
+   "assistant": "Your hero banner is ready:\n- https://cdn.eval.invalid/results/aefb98be-e497-40e2-9d86-ae1da4a31c2a.jpg\n\nIt shows a hand applying serum from a glass dropper to dewy skin, in soft natural light. One side is left empty for your headline. I built it from a generic description of a dropper bottle because I didn't have your product details.\n\nTo match your real bottle, upload a product photo and I'll regenerate it. It would also help to know your brand colors, whether you want the headline text on the left or right, and whether you want a few variations.",
+   "cost_usd": 0.08290180000000001,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 14226,
+    "cache_read_input_tokens": 82659,
+    "output_tokens": 945,
+    "output_tokens_details": {
+     "thinking_tokens": 364
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 14226,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 190,
+      "cache_read_input_tokens": 25605,
+      "cache_creation_input_tokens": 524,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 524
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 5,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "duration_ms": 11425,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 2,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.286",
+  "skills_loaded": 26,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 27
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-2vegd6ue"
+}

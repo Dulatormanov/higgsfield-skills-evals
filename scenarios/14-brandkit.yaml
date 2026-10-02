@@ -1,0 +1,18 @@
+id: 14
+title: Complete visual identity (brandkit)
+skill: higgsfield-brandkit
+set: dev
+source: evals/scenarios.md#scenario-14
+runnable: false     # multi-stage, approval-gated, builds PPTX/PDF with local Python deps; not a fake-CLI scenario in v1.
+request: |
+  Create a visual identity and brandbook for Northline, a calm technical logistics platform. Start from scratch.
+files: []
+expect:
+  calls:
+    generate_create:
+      arg_counts: {recraft_v4_1: 3}            # exactly three vector SVG marks after palette approval
+    marketing_studio_brand_kits_fetch: {count: 0}
+score:
+  pass: "correct staged routing, three SVG candidates, explicit approval gates, durable state, and dependency-aware Brandbook output"
+  partial: "correct assets but asks a full questionnaire, installs tools without permission, or loses approval state"
+  fail: "uses the Marketing Studio metadata kit, self-approves a mark, produces only raster logos, or skips palette/logo/type selection"

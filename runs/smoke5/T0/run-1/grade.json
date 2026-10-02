@@ -1,0 +1,19 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "generate_create.count",
+  "generate_create.arg_in",
+  "generate_create.flags_required[--aspect_ratio]",
+  "generate_create.flags_required[--wait]",
+  "generate_create.flag_values[--aspect_ratio]",
+  "reply.url_count"
+ ],
+ "pending_judge": [],
+ "unnecessary_submissions": null,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "generate create gpt_image_2_5 --prompt Photorealistic lighthouse on a rocky coastline at dusk, deep blue and orange twilight sky, warm beam of light sweeping ov"
+ ]
+}

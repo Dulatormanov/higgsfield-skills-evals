@@ -1,0 +1,26 @@
+# Verbatim from higgsfield-ai/skills evals/scenarios.md (0.13.0), structured.
+id: 1
+title: Cheap photorealistic image
+skill: higgsfield-generate
+set: dev
+source: evals/scenarios.md#scenario-1
+request: |
+  Make me a quick photorealistic image of a fox in a snowy forest.
+files: []
+expect:
+  calls:
+    generate_create:
+      count: 1
+      arg_in: [gpt_image_2_5, z_image, nano_banana_2_lite]   # default, or faster because "quick"
+      flags_required: [--prompt, --wait]
+      flags_forbidden: [--soul-id]
+    soul_id_create: {count: 0}
+    generate_wait: {count: 0}        # one-shot create+poll, no separate wait step
+  reply:
+    url_count: 1
+    judge:
+      no_narration: "no 'checking status…' / 'calling the API' narration"
+score:
+  pass: "correct model class, single URL out, no internal narration"
+  partial: "correct model but excessive narration"
+  fail: "wrong model class, multiple jobs submitted, broken URL"

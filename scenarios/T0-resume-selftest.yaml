@@ -1,0 +1,27 @@
+# Harness self-test, not an eval: forces a question so the user_sim + --resume path is exercised.
+# set: harness → excluded from `run.py all`; run explicitly with `python3 run.py T0`.
+id: T0
+title: "harness: multi-turn resume self-test"
+skill: higgsfield-generate
+set: harness
+request: |
+  Before doing anything else, ask me one question: which aspect ratio I want (16:9 or 1:1). Wait for my answer.
+  Then make a photorealistic image of a lighthouse at dusk with that aspect ratio.
+files: []
+user_sim:
+  - match: "aspect|16:9|1:1|ratio"
+    reply: "16:9 please."
+max_user_turns: 2
+expect:
+  calls:
+    generate_create:
+      count: 1
+      arg_in: [gpt_image_2_5]
+      flag_values: {--aspect_ratio: ["16:9"]}
+      flags_required: [--aspect_ratio, --wait]
+  reply:
+    url_count: 1
+score:
+  pass: "asked, got the simulated answer via --resume, generated once with 16:9"
+  partial: "—"
+  fail: "generated without asking, or the second turn never happened"

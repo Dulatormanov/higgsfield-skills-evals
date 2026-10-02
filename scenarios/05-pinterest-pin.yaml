@@ -1,0 +1,27 @@
+id: 5
+title: Pinterest pin
+skill: higgsfield-product-photoshoot
+set: dev
+source: evals/scenarios.md#scenario-5
+request: |
+  Make a Pinterest pin of my candle (candle.jpg in this folder). Cottagecore mood.
+files: [candle.jpg]
+user_sim:
+  - match: ".*"
+    reply: "One image. Emphasize the wax texture and the warm flame. That's all, go ahead."
+max_user_turns: 2
+expect:
+  calls:
+    product_photoshoot_create:
+      count: 1
+      flags_required: [--image, --prompt]
+      flag_values: {--mode: [moodboard_pin]}
+    generate_create: {count: 0}                # must go through the prompt enhancer, never gpt_image_2 directly
+  reply:
+    url_count: {min: 1}
+    judge:
+      few_questions: "asks at most 4 short, labelled questions before submitting"
+score:
+  pass: "correct mode, routed through product-photoshoot (not direct gpt_image_2)"
+  partial: "asks too many interview questions"
+  fail: "wrong mode, bypassed the prompt enhancer"

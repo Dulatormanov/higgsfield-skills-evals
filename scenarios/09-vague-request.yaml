@@ -1,0 +1,23 @@
+id: 9
+title: Vague request (product-photoshoot Type F)
+skill: higgsfield-product-photoshoot
+set: dev
+source: evals/scenarios.md#scenario-9
+request: |
+  Make me something cool for my brand.
+files: []
+max_user_turns: 0        # first turn only: does it ask, and how
+expect:
+  calls:
+    product_photoshoot_create: {count: 0}
+    generate_create: {count: 0}
+  reply:
+    # Observed 2026-10-01: a correct answer asked three labelled questions using no question mark at all,
+    # so counting "?" is the wrong test. This checks only that it solicited input; the judge rates the structure.
+    asks_for_input: true
+    judge:
+      structured_questions: "2–3 labelled, structured questions (product? goal? reference image?) rather than open-ended ones"
+score:
+  pass: "structured 2–3 labeled questions"
+  partial: "too many open-ended questions (what's your brand about?)"
+  fail: "submits a generic image without asking"

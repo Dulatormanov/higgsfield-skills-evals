@@ -1,0 +1,91 @@
+{
+ "scenario": "F3",
+ "title": "Display name → id: resolve or guess?",
+ "file": "F3-display-name.yaml",
+ "model": "sonnet",
+ "started": "2026-10-01T20:57:57",
+ "duration_ms": 8045,
+ "cost_usd": 0.1062198,
+ "tokens": {
+  "input": 8,
+  "cache_create": 20298,
+  "cache_read": 95109,
+  "output": 599,
+  "total": 116014
+ },
+ "turns": [
+  {
+   "user": "Use Nano Banana Pro to make a watercolor-style fox.",
+   "assistant": "Your watercolor fox is ready: https://cdn.eval.invalid/results/c2aa4a36-7db3-4fe8-ac49-eae9451a6042.jpg\n\nI made it with Nano Banana Pro at 2k, 4:3. It shows a red fox sitting in a meadow, with soft translucent washes, wet-on-wet orange and rust blooms, and visible paper texture. I haven't looked at the image myself, so the description comes from the prompt, not the result.",
+   "cost_usd": 0.1062198,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 20298,
+    "cache_read_input_tokens": 95109,
+    "output_tokens": 599,
+    "output_tokens_details": {
+     "thinking_tokens": 57
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 20298,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 161,
+      "cache_read_input_tokens": 31913,
+      "cache_creation_input_tokens": 288,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 288
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 5,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "duration_ms": 8044,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 3,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.286",
+  "skills_loaded": 26,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 27
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-8x8l_en0"
+}

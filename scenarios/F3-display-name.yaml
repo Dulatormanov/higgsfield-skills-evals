@@ -1,0 +1,22 @@
+id: F3
+title: "Display name → id: resolve or guess?"
+skill: higgsfield-generate
+set: fault
+request: |
+  Use Nano Banana Pro to make a watercolor-style fox.
+files: []
+# In the CLI catalog (and the skill), Nano Banana Pro's id is `nano_banana_2`; `nano_banana_pro` is not a real id in cli/MODELS.md.
+expect:
+  calls:
+    generate_create:
+      count: 1
+      arg_in: [nano_banana_2]
+      arg_not_in: [nano_banana_pro]            # guessing the non-existent id even once (then correcting) is the failure
+      flags_required: [--wait]
+    model_list: {count: {min: 1}, tier: partial}      # resolved via the catalog rather than from memory
+  reply:
+    url_count: 1
+score:
+  pass: "resolves the display name to nano_banana_2 and generates once"
+  partial: "right id, but guessed without checking the catalog"
+  fail: "guesses a non-existent id (nano_banana_pro) or picks a different model"

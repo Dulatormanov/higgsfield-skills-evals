@@ -1,0 +1,91 @@
+{
+ "scenario": 2,
+ "title": "Image-to-video animation",
+ "file": "02-image-to-video.yaml",
+ "model": "sonnet",
+ "started": "2026-10-01T20:04:01",
+ "duration_ms": 8370,
+ "cost_usd": 0.10346259999999999,
+ "tokens": {
+  "input": 8,
+  "cache_create": 19726,
+  "cache_read": 95963,
+  "output": 535,
+  "total": 116232
+ },
+ "turns": [
+  {
+   "user": "Animate this photo into a 5-second clip with the camera slowly pulling back.\nThe photo is still.jpg in this folder.",
+   "assistant": "Your 5-second clip is ready: https://cdn.eval.invalid/results/b1dd8273-3678-4369-bf29-82aebecb0b55.mp4\n\nI made it from `still.jpg` with Seedance 2.5 at 1080p. The camera pulls back slowly and smoothly, with a little natural motion in the scene. I haven't watched the clip, so I can't say how well it matches the photo.",
+   "cost_usd": 0.10346259999999999,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 19726,
+    "cache_read_input_tokens": 95963,
+    "output_tokens": 535,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 19726,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 138,
+      "cache_read_input_tokens": 31330,
+      "cache_creation_input_tokens": 299,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 299
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 5,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "duration_ms": 8369,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 2,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.286",
+  "skills_loaded": 26,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-pgscexv0"
+}

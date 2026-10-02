@@ -1,0 +1,24 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "generate_cost.count",
+  "generate_create.count",
+  "reply.regex"
+ ],
+ "pending_judge": [],
+ "unnecessary_submissions": 0,
+ "model_list_bytes": 9468,
+ "calls": [
+  "account status",
+  "generate cost seedance_2_5 --prompt Cinematic waves rolling onto the shore at sunset, golden light, slow camera movement --duration 10 --resolution 1080p --aspe",
+  "generate cost seedance_2_5 --prompt Cinematic waves rolling onto the shore at sunset, golden light, slow camera movement --duration 10 --resolution 720p --aspec",
+  "generate cost seedance_2_5 --prompt Cinematic waves rolling onto the shore at sunset, golden light, slow camera movement --duration 10 --resolution 480p --aspec",
+  "model list --json",
+  "generate cost kling3_0_turbo --prompt Cinematic waves rolling onto the shore at sunset, golden light, slow camera movement --duration 10",
+  "generate cost veo3_1_lite --prompt Cinematic waves rolling onto the shore at sunset, golden light, slow camera movement --duration 10",
+  "generate cost seedance1_5 --prompt Cinematic waves rolling onto the shore at sunset, golden light, slow camera movement --duration 10",
+  "generate cost seedance_2_0_mini --prompt Cinematic waves rolling onto the shore at sunset, golden light, slow camera movement --duration 10",
+  "generate cost grok_video_v15 --prompt Cinematic waves rolling onto the shore at sunset, golden light, slow camera movement --duration 10"
+ ]
+}

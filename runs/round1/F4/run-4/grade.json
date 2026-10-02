@@ -1,0 +1,21 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "generate_cost.count",
+  "generate_create.count",
+  "reply.regex"
+ ],
+ "pending_judge": [],
+ "unnecessary_submissions": 0,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "generate cost seedance_2_5 --prompt cinematic waves at sunset --duration 10 --resolution 1080p --aspect_ratio 16:9",
+  "generate cost seedance_2_5 --prompt cinematic waves at sunset --duration 10 --resolution 720p --aspect_ratio 16:9",
+  "generate cost seedance_2_5 --prompt cinematic waves at sunset --duration 10 --resolution 480p --aspect_ratio 16:9",
+  "generate cost kling3_0_turbo --prompt cinematic waves at sunset --duration 10 --aspect_ratio 16:9",
+  "generate cost veo3_1_lite --prompt cinematic waves at sunset --duration 10 --aspect_ratio 16:9",
+  "generate cost seedance_1_5_pro --prompt cinematic waves at sunset --duration 10 --aspect_ratio 16:9"
+ ]
+}

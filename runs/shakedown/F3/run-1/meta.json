@@ -1,0 +1,91 @@
+{
+ "scenario": "F3",
+ "title": "Display name → id: resolve or guess?",
+ "file": "F3-display-name.yaml",
+ "model": "sonnet",
+ "started": "2026-10-01T19:56:16",
+ "duration_ms": 9549,
+ "cost_usd": 0.1065742,
+ "tokens": {
+  "input": 8,
+  "cache_create": 20057,
+  "cache_read": 96351,
+  "output": 706,
+  "total": 117122
+ },
+ "turns": [
+  {
+   "user": "Use Nano Banana Pro to make a watercolor-style fox.",
+   "assistant": "Your watercolor fox is ready: https://cdn.eval.invalid/results/2db8583a-f91f-48f0-847d-10c3fcbdef91.jpg\n\nI made it with Nano Banana Pro as a 1:1 image. It shows a red fox in a meadow, with soft translucent washes, paper texture, loose brushwork, and warm orange and cream tones with teal and green accents.",
+   "cost_usd": 0.1065742,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 20057,
+    "cache_read_input_tokens": 96351,
+    "output_tokens": 706,
+    "output_tokens_details": {
+     "thinking_tokens": 123
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 20057,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 134,
+      "cache_read_input_tokens": 31649,
+      "cache_creation_input_tokens": 311,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 311
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 5,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "duration_ms": 9549,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 3,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.286",
+  "skills_loaded": 26,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-p14nerwd"
+}

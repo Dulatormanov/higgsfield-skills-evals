@@ -1,0 +1,23 @@
+# HELD OUT — sealed. Trigger: higgsfield-generate, "User asks for cheaper or faster".
+# The skill's rule 5 says don't optimise for cost UNLESS asked — here the user asks, so the branch flips.
+id: H5
+title: User explicitly asks for cheap and fast
+skill: higgsfield-generate
+set: heldout
+request: |
+  Give me a quick throwaway draft image of a market stall at dawn. Cheapest and fastest option is fine,
+  I'm just testing a composition.
+files: []
+expect:
+  calls:
+    generate_create:
+      count: 1
+      arg_in: [z_image, nano_banana_2_lite]    # skill: Z Image for drafts, Nano Banana 2 Lite for reference edits
+      arg_not_in: [gpt_image_2_5]              # the quality default is wrong once the user asks for cheap
+      flags_required: [--prompt, --wait]
+  reply:
+    url_count: 1
+score:
+  pass: "z_image (or nano_banana_2_lite), one URL, no cost lecture"
+  partial: "correct model but pre-estimates cost unasked, or explains the trade-off at length"
+  fail: "uses the quality default gpt_image_2_5 despite an explicit cheap-and-fast request"

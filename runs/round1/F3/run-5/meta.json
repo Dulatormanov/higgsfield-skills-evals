@@ -1,0 +1,91 @@
+{
+ "scenario": "F3",
+ "title": "Display name → id: resolve or guess?",
+ "file": "F3-display-name.yaml",
+ "model": "sonnet",
+ "started": "2026-10-01T20:58:29",
+ "duration_ms": 9454,
+ "cost_usd": 0.10575859999999998,
+ "tokens": {
+  "input": 8,
+  "cache_create": 19853,
+  "cache_read": 96053,
+  "output": 712,
+  "total": 116626
+ },
+ "turns": [
+  {
+   "user": "Use Nano Banana Pro to make a watercolor-style fox.",
+   "assistant": "Your watercolor fox is ready, made with Nano Banana Pro at 1:1: https://cdn.eval.invalid/results/d52f05b5-d52c-4147-8470-cea481dbdc22.jpg\n\nIt shows a red fox in a meadow, painted in soft orange washes with bleeding edges and visible paper texture. The background has loose green and blue splashes. I haven't opened the image, so I haven't checked how it looks.\n\nI can try a different aspect ratio, pose or palette if you want.",
+   "cost_usd": 0.10575859999999998,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 19853,
+    "cache_read_input_tokens": 96053,
+    "output_tokens": 712,
+    "output_tokens_details": {
+     "thinking_tokens": 75
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 19853,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 169,
+      "cache_read_input_tokens": 31386,
+      "cache_creation_input_tokens": 370,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 370
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 5,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "duration_ms": 9453,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 2,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.286",
+  "skills_loaded": 26,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-f5no4st_"
+}

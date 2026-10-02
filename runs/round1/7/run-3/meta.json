@@ -1,0 +1,91 @@
+{
+ "scenario": 7,
+ "title": "Marketing Studio UGC video from URL",
+ "file": "07-marketing-studio-ugc.yaml",
+ "model": "sonnet",
+ "started": "2026-10-01T20:08:55",
+ "duration_ms": 14678,
+ "cost_usd": 0.1224586,
+ "tokens": {
+  "input": 12,
+  "cache_create": 20229,
+  "cache_read": 158893,
+  "output": 974,
+  "total": 180108
+ },
+ "turns": [
+  {
+   "user": "Make a 15-second UGC ad for https://shop.example.com/sneakers, 9:16.",
+   "assistant": "Your 15-second 9:16 UGC ad for the sneakers is ready: https://cdn.eval.invalid/results/353bca01-bda4-4216-bd38-4a301d5ba7d7.mp4\n\nI made it with Marketing Studio in UGC mode at 720p. A presenter unboxes the sneakers, laces them up, shows close-ups, and reacts to the comfort outside, all in a handheld selfie style. I imported the product details from your URL first. The `--url` shortcut on the video command isn't supported, so I passed the imported product ID instead.\n\nI haven't watched the result. I can adjust the script, change the presenter or setting, or render at 1080p if you want.",
+   "cost_usd": 0.1224586,
+   "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 20229,
+    "cache_read_input_tokens": 158893,
+    "output_tokens": 974,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 20229,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 227,
+      "cache_read_input_tokens": 31703,
+      "cache_creation_input_tokens": 429,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 429
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 7,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "duration_ms": 14677,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 4,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.286",
+  "skills_loaded": 26,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-3q062fd3"
+}

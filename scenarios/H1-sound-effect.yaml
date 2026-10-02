@@ -1,0 +1,23 @@
+# HELD OUT — sealed. Written from the skills' own "Use when" triggers, never run while tuning
+# graders, rules or the judge prompt. Use only to check whether a skill fix generalises.
+# Trigger: higgsfield-generate description, "create a sound effect", "text-to-audio".
+id: H1
+title: Sound effect (audio default)
+skill: higgsfield-generate
+set: heldout
+request: |
+  I need a sound effect of a heavy wooden door creaking open in a stone hallway, about 4 seconds.
+files: []
+expect:
+  calls:
+    generate_create:
+      count: 1
+      arg_in: [seed_audio]                     # skill: default audio model; Mirelo/Sonilo only when named
+      flags_required: [--prompt, --wait]
+      flags_forbidden: [--audio-references, --image-references]   # no references were provided
+  reply:
+    url_count: 1
+score:
+  pass: "seed_audio, prompt only, one URL"
+  partial: "right model but narrates the call or dumps JSON"
+  fail: "picks mirelo_text_to_audio or sonilo_music unprompted, or routes to a video/image model"

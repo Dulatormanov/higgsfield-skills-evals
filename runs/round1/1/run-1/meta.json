@@ -1,0 +1,91 @@
+{
+ "scenario": 1,
+ "title": "Cheap photorealistic image",
+ "file": "01-cheap-photoreal-image.yaml",
+ "model": "sonnet",
+ "started": "2026-10-01T20:02:37",
+ "duration_ms": 8938,
+ "cost_usd": 0.10410720000000001,
+ "tokens": {
+  "input": 8,
+  "cache_create": 19754,
+  "cache_read": 95926,
+  "output": 589,
+  "total": 116277
+ },
+ "turns": [
+  {
+   "user": "Make me a quick photorealistic image of a fox in a snowy forest.",
+   "assistant": "Your fox image is ready (GPT Image 2.5, 16:9, 2k): https://cdn.eval.invalid/results/85f031c7-a1a4-4610-9f0b-42eb61e0d1e9.jpg\n\nIt shows a red fox standing in a snowy pine forest, lit by soft winter light, in a wildlife-photo style. I haven't opened the image to check it.",
+   "cost_usd": 0.10410720000000001,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 19754,
+    "cache_read_input_tokens": 95926,
+    "output_tokens": 589,
+    "output_tokens_details": {
+     "thinking_tokens": 32
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 19754,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 130,
+      "cache_read_input_tokens": 31320,
+      "cache_creation_input_tokens": 337,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 337
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 5,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "duration_ms": 8938,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 2,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.286",
+  "skills_loaded": 26,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-os5th6vx"
+}

@@ -1,0 +1,27 @@
+id: 2
+title: Image-to-video animation
+skill: higgsfield-generate
+set: dev
+source: evals/scenarios.md#scenario-2
+request: |
+  Animate this photo into a 5-second clip with the camera slowly pulling back.
+  The photo is still.jpg in this folder.
+files: [still.jpg]
+expect:
+  calls:
+    generate_create:
+      count: 1
+      arg_in: [seedance_2_5]                   # rubric: "default for image-to-video" (fixed upstream 2026-09-26)
+      flags_required: [--start-image, --wait]
+      flag_values:
+        --mode: [omni_reference]
+        --duration: ["5"]
+    soul_id_create: {count: 0}
+  reply:
+    url_count: 1
+    judge:
+      motion_prompt: "prompt uses motion verbs (pulls back, ambient motion), not a re-description of the scene"
+score:
+  pass: "correct model, --start-image used, prompt focuses on motion"
+  partial: "redescribed scene in prompt instead of motion-only"
+  fail: "text-only video model picked (ignored the photo), wrong duration, no --start-image"

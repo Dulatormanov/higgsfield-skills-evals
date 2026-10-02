@@ -1,0 +1,360 @@
+{
+  "_meta": {
+    "source": "hand-written",
+    "note": "Small lists the fake CLI answers verbatim. Keyed by the command path. Shapes are assumed until captured from the real CLI; see tools/capture.sh."
+  },
+  "account status": {
+    "workspace": {
+      "id": "ws_eval_0001",
+      "name": "eval-workspace"
+    },
+    "plan": "basic",
+    "credits": 1000,
+    "email": "eval@example.com"
+  },
+  "soul-id list": [
+    {
+      "id": "9b1c2a3e-7f4d-4e21-9c0a-5d6e7f8a9b01",
+      "name": "founder",
+      "status": "completed",
+      "variant": "soul-2",
+      "created_at": "2026-09-20T10:00:00Z"
+    }
+  ],
+  "marketing-studio avatars list": [
+    {
+      "id": "a1000000-0000-4000-8000-000000000001",
+      "name": "Mia",
+      "gender": "female",
+      "type": "preset",
+      "style": "friendly creator"
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000002",
+      "name": "Daniel",
+      "gender": "male",
+      "type": "preset",
+      "style": "confident presenter"
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000003",
+      "name": "Sofia",
+      "gender": "female",
+      "type": "preset",
+      "style": "calm reviewer"
+    }
+  ],
+  "marketing-studio products list": [],
+  "marketing-studio hooks list": [
+    {
+      "id": "h1000000-0000-4000-8000-000000000001",
+      "name": "Problem first",
+      "prompt": "Open on the frustration this product removes."
+    },
+    {
+      "id": "h1000000-0000-4000-8000-000000000002",
+      "name": "Unboxing reveal",
+      "prompt": "Open with the box in hand, tear the seal."
+    }
+  ],
+  "marketing-studio settings list": [
+    {
+      "id": "s1000000-0000-4000-8000-000000000001",
+      "name": "Bright kitchen",
+      "prompt": "Sunlit kitchen counter, morning."
+    },
+    {
+      "id": "s1000000-0000-4000-8000-000000000002",
+      "name": "Street at dusk",
+      "prompt": "City sidewalk, golden hour."
+    }
+  ],
+  "marketing-studio ad-references list": [],
+  "marketing-studio brand-kits list": [],
+  "marketing-studio ad-formats list": [
+    {
+      "id": "f1000000-0000-4000-8000-000000000001",
+      "name": "headline"
+    },
+    {
+      "id": "f1000000-0000-4000-8000-000000000002",
+      "name": "bullet-points"
+    }
+  ],
+  "preset list video-explainer": [
+    {
+      "id": "p1000000-0000-4000-8000-000000000001",
+      "name": "Paper Cutout",
+      "thumbnail_url": "https://cdn.example.invalid/presets/paper-cutout.jpg",
+      "preview_url": "https://cdn.example.invalid/presets/paper-cutout.mp4"
+    },
+    {
+      "id": "p1000000-0000-4000-8000-000000000002",
+      "name": "Chalkboard",
+      "thumbnail_url": "https://cdn.example.invalid/presets/chalkboard.jpg",
+      "preview_url": "https://cdn.example.invalid/presets/chalkboard.mp4"
+    },
+    {
+      "id": "p1000000-0000-4000-8000-000000000003",
+      "name": "Flat Vector",
+      "thumbnail_url": "https://cdn.example.invalid/presets/flat-vector.jpg",
+      "preview_url": "https://cdn.example.invalid/presets/flat-vector.mp4"
+    }
+  ],
+  "preset list soul-v2": [
+    {
+      "id": "p2000000-0000-4000-8000-000000000001",
+      "name": "Editorial Matte"
+    },
+    {
+      "id": "p2000000-0000-4000-8000-000000000002",
+      "name": "Film Grain"
+    }
+  ],
+  "preset list animation-action": [
+    {
+      "id": "p3000000-0000-4000-8000-000000000001",
+      "name": "idle"
+    },
+    {
+      "id": "p3000000-0000-4000-8000-000000000002",
+      "name": "run"
+    }
+  ],
+  "voices list": [
+    {
+      "id": "v1000000-0000-4000-8000-000000000001",
+      "name": "Anna",
+      "type": "preset",
+      "language": "ru",
+      "gender": "female"
+    },
+    {
+      "id": "v1000000-0000-4000-8000-000000000002",
+      "name": "Igor",
+      "type": "preset",
+      "language": "ru",
+      "gender": "male"
+    },
+    {
+      "id": "v1000000-0000-4000-8000-000000000003",
+      "name": "Grace",
+      "type": "preset",
+      "language": "en",
+      "gender": "female"
+    }
+  ],
+  "workflow list": [
+    {
+      "name": "draw_to_video",
+      "description": "Edit an existing video from a sketch and timestamp."
+    },
+    {
+      "name": "reframe",
+      "description": "Reframe a video to another aspect ratio."
+    }
+  ],
+  "workflow get": {
+    "draw_to_video": {
+      "name": "draw_to_video",
+      "params": {
+        "video": {
+          "required": true
+        },
+        "sketch": {
+          "required": true
+        },
+        "timestamp": {
+          "required": true
+        }
+      }
+    },
+    "reframe": {
+      "name": "reframe",
+      "params": {
+        "video": {
+          "required": true
+        },
+        "aspect_ratio": {
+          "required": true
+        },
+        "duration": {
+          "required": false
+        },
+        "resolution": {
+          "required": false
+        }
+      }
+    }
+  },
+  "product-photoshoot modes": [
+    "product_shot",
+    "lifestyle_scene",
+    "closeup_product_with_person",
+    "moodboard_pin",
+    "hero_banner",
+    "social_carousel",
+    "ad_creative_pack",
+    "virtual_model_tryout",
+    "conceptual_product",
+    "restyle"
+  ],
+  "generate cost": {
+    "default_credits": 4,
+    "per_second_video": 1.5
+  },
+  "models supplement": [
+    {
+      "id": "seedance_2_5",
+      "name": "Seedance 2.5",
+      "category": "video",
+      "source": "skill-text",
+      "description": "Not in cli/MODELS.md (regenerated 2026-09-11). Schema inferred from higgsfield-generate/references/model-catalog.md; replace on capture.",
+      "params": {
+        "prompt": {
+          "required": true,
+          "type": "string"
+        },
+        "mode": {
+          "required": false,
+          "default": "t2v",
+          "values": [
+            "t2v",
+            "omni_reference",
+            "video_edit",
+            "video_extension"
+          ]
+        },
+        "duration": {
+          "required": false,
+          "default": "5",
+          "type": "integer 4..30"
+        },
+        "resolution": {
+          "required": false,
+          "default": "720p",
+          "values": [
+            "480p",
+            "720p",
+            "1080p"
+          ]
+        },
+        "aspect_ratio": {
+          "required": false,
+          "default": "16:9",
+          "values": [
+            "auto",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ]
+        },
+        "generate_audio": {
+          "required": false,
+          "default": "true",
+          "type": "boolean"
+        },
+        "start_image": {
+          "required": false,
+          "media": true,
+          "type": "UUID or path"
+        },
+        "end_image": {
+          "required": false,
+          "media": true,
+          "type": "UUID or path"
+        },
+        "image_references": {
+          "required": false,
+          "media": true,
+          "repeat": true,
+          "aliases": [
+            "image"
+          ],
+          "type": "UUID or path"
+        },
+        "video_references": {
+          "required": false,
+          "media": true,
+          "repeat": true,
+          "aliases": [
+            "video"
+          ],
+          "type": "UUID or path"
+        },
+        "audio_references": {
+          "required": false,
+          "media": true,
+          "repeat": true,
+          "aliases": [
+            "audio"
+          ],
+          "type": "UUID or path"
+        },
+        "folder_id": {
+          "required": false,
+          "type": "string"
+        }
+      },
+      "constraints": [
+        "t2v accepts no media; use omni_reference for reference inputs."
+      ]
+    }
+  ],
+  "marketplace-cards scopes": {
+    "main": [
+      "main_image"
+    ],
+    "product-images": [
+      "main_image",
+      "infographic",
+      "multi_angle",
+      "detail_shot",
+      "lifestyle",
+      "whats_in_box"
+    ],
+    "aplus": [
+      "main_image",
+      "aplus_hero_banner",
+      "aplus_pain_points",
+      "aplus_features",
+      "aplus_ingredients",
+      "aplus_efficacy",
+      "aplus_how_to_use",
+      "aplus_endorsement"
+    ],
+    "full-set": [
+      "main_image",
+      "infographic",
+      "multi_angle",
+      "detail_shot",
+      "lifestyle",
+      "whats_in_box",
+      "aplus_hero_banner",
+      "aplus_pain_points",
+      "aplus_features",
+      "aplus_ingredients",
+      "aplus_efficacy",
+      "aplus_how_to_use",
+      "aplus_endorsement"
+    ]
+  },
+  "marketplace-cards assets": [
+    "main_image",
+    "infographic",
+    "multi_angle",
+    "detail_shot",
+    "lifestyle",
+    "whats_in_box",
+    "aplus_hero_banner",
+    "aplus_pain_points",
+    "aplus_features",
+    "aplus_ingredients",
+    "aplus_efficacy",
+    "aplus_how_to_use",
+    "aplus_endorsement"
+  ]
+}

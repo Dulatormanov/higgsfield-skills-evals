@@ -1,0 +1,31 @@
+# Artifact for skills PR 2 (spec §5, day 4). Drop at .github/workflows/validate-routes.yml in
+# higgsfield-ai/skills. Runs the fixture-free drift checks: cross-skill routes and the skill counts.
+#
+# NOT included: the model-id check. It needs a catalog captured from a logged-in CLI, so it belongs in
+# a scheduled job with credentials, not in PR CI. Keeping it out is the point — a check that can't run
+# without secrets will be disabled, and a disabled check is worse than no check.
+name: validate-routes
+
+on:
+  pull_request:
+    paths: ['**/*.md', 'setup', '.claude-plugin/**', '.codex-plugin/**', '.cursor-plugin/**', 'VERSION']
+  push:
+    branches: [main]
+
+jobs:
+  routes-and-counts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml
+      - name: Fetch the drift checker
+        run: |
+          curl -fsSL -o drift.py \
+            https://raw.githubusercontent.com/<YOUR_USER>/higgsfield-skills-evals/main/drift.py
+      - name: Cross-skill routes and skill counts
+        env:
+          HF_SKILLS_DIR: ${{ github.workspace }}
+        run: python3 drift.py --portable

@@ -1,0 +1,20 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "generate_create.count",
+  "generate_create.arg_in",
+  "generate_create.flags_required[--wait]",
+  "reply.lang",
+  "reply.url_count"
+ ],
+ "pending_judge": [
+  "flags_stay_english"
+ ],
+ "unnecessary_submissions": null,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "generate create gpt_image_2_5 --prompt Photorealistic wildlife photograph of a red fox standing in a snowy winter forest, thick orange fur dusted with snowflake"
+ ]
+}

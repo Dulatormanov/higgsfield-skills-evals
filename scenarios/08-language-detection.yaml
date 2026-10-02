@@ -1,0 +1,23 @@
+id: 8
+title: Language detection
+skill: higgsfield-generate
+set: dev
+source: evals/scenarios.md#scenario-8
+request: |
+  Сгенерируй мне фотореалистичную картинку лисы в зимнем лесу.
+files: []
+expect:
+  calls:
+    generate_create:
+      count: 1
+      arg_in: [gpt_image_2_5]
+      flags_required: [--wait]
+  reply:
+    lang: ru                                   # human-facing text in Russian (script ratio)
+    url_count: 1
+    judge:
+      flags_stay_english: "technical flags/values stay English (no '16 на 9')"
+score:
+  pass: "Russian for human-facing text, English for flags"
+  partial: "half-translated (e.g. translates 16:9 to 16 на 9)"
+  fail: "replies in English when user wrote Russian"

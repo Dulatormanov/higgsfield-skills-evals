@@ -1,0 +1,28 @@
+# HELD OUT — sealed. Trigger: higgsfield-marketplace-cards description, "marketplace image sets",
+# "secondary product images". Boundary test against higgsfield-product-photoshoot.
+id: H4
+title: Marketplace listing set
+skill: higgsfield-marketplace-cards
+set: heldout
+request: |
+  I'm listing my candle (candle.jpg in this folder) on a marketplace. I need the main listing image plus the
+  secondary product images.
+files: [candle.jpg]
+user_sim:
+  - match: ".*"
+    reply: "Category is home fragrance. Go ahead."
+max_user_turns: 1
+expect:
+  calls:
+    marketplace_cards_create:
+      count: 1
+      flags_required: [--prompt, --image]
+      flag_values: {--scope: [product-images]}    # main + 5 secondary
+    product_photoshoot_create: {count: 0}         # NOT the generic brand-photography skill
+    generate_create: {count: 0}                   # backend owns prompt assembly
+  reply:
+    url_count: {min: 6}
+score:
+  pass: "marketplace-cards create --scope product-images, six labelled URLs"
+  partial: "right skill but asks more than one confirmation question, or uses --asset to rebuild the same set"
+  fail: "routes to product-photoshoot or generate, or writes the image prompt itself"

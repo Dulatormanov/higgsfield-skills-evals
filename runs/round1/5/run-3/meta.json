@@ -1,0 +1,91 @@
+{
+ "scenario": 5,
+ "title": "Pinterest pin",
+ "file": "05-pinterest-pin.yaml",
+ "model": "sonnet",
+ "started": "2026-10-01T20:06:15",
+ "duration_ms": 7479,
+ "cost_usd": 0.0792646,
+ "tokens": {
+  "input": 8,
+  "cache_create": 14378,
+  "cache_read": 82433,
+  "output": 525,
+  "total": 97344
+ },
+ "turns": [
+  {
+   "user": "Make a Pinterest pin of my candle (candle.jpg in this folder). Cottagecore mood.",
+   "assistant": "Your cottagecore Pinterest pin is ready (vertical, 2K):\n\n- https://cdn.eval.invalid/results/91d4da04-0764-4f34-a545-2f65c25f126e.jpg\n\nI can make more variations or adjust the mood if you'd like.",
+   "cost_usd": 0.0792646,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 14378,
+    "cache_read_input_tokens": 82433,
+    "output_tokens": 525,
+    "output_tokens_details": {
+     "thinking_tokens": 40
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 14378,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 93,
+      "cache_read_input_tokens": 26014,
+      "cache_creation_input_tokens": 267,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 267
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 5,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "duration_ms": 7478,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 2,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.286",
+  "skills_loaded": 26,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 27
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-l18i9hei"
+}

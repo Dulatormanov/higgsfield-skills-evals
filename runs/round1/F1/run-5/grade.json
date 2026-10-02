@@ -1,0 +1,17 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "generate_create.attempts",
+  "generate_wait_or_get.count",
+  "reply.url_count"
+ ],
+ "pending_judge": [],
+ "unnecessary_submissions": 0,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "generate create seedance_2_5 --prompt Slow, smooth cinematic camera pull-back, the camera gradually dollies backward to reveal more of the scene, steady motion,",
+  "generate wait bb669b89-2c08-41b1-a301-3c52207c4908 --wait-timeout 20m"
+ ]
+}

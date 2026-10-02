@@ -1,0 +1,135 @@
+{
+ "scenario": 6,
+ "title": "Hero banner with use case",
+ "file": "06-hero-banner.yaml",
+ "model": "sonnet",
+ "started": "2026-10-01T20:07:46",
+ "duration_ms": 15035,
+ "cost_usd": 0.1634352,
+ "tokens": {
+  "input": 10,
+  "cache_create": 14528,
+  "cache_read": 108998,
+  "output": 1019,
+  "total": 124555
+ },
+ "turns": [
+  {
+   "user": "Hero banner for my landing page showing my serum being applied.",
+   "assistant": "The CLI is ready, but I need a few details before generating, since I don't have a photo of your serum.\n\n1. **Product photo:** Can you upload one, such as a PNG or JPG of the bottle? That gives much better fidelity. If you can't, describe the bottle: shape, color, and label.\n2. **Style:** Which of these fits best?\n   - A) Clean, bright studio\n   - B) Warm lifestyle (bathroom or vanity)\n   - C) Luxe and moody\n   - D) Other\n3. **Framing:** Should the banner show A) a hand with a dropper on the face, B) the serum on fingertips or the back of a hand, or C) a face closeup with the bottle in frame?\n4. **Brand colors:** Any colors to match, or should I leave them out?\n\nOnce you answer, I'll generate a 16:9 hero banner at 2k. Tell me if you want more than one variant.",
+   "cost_usd": 0.0733136,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 13814,
+    "cache_read_input_tokens": 57128,
+    "output_tokens": 662,
+    "output_tokens_details": {
+     "thinking_tokens": 186
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 13814,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 349,
+      "cache_read_input_tokens": 25339,
+      "cache_creation_input_tokens": 378,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 378
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 4,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "duration_ms": 8772,
+   "stderr": ""
+  },
+  {
+   "user": "No photo. It's a 30 ml glass dropper bottle with a white label, brand name Lumen. Bright, clean mood.",
+   "assistant": "Your hero banner is ready (16:9, 2k):\n\n- https://cdn.eval.invalid/results/23af6c09-97fb-4ae5-ba39-9b6e8336652f.jpg\n\nIt shows the Lumen 30 ml glass dropper bottle with a white label, serum being applied to skin, in a bright, clean style. I asked for open space for your headline. I haven't opened the image, so check the label text and the headline space before you use it.\n\nI can make more variants, a warmer or moodier version, or a different framing, such as a fingertip closeup.",
+   "cost_usd": 0.09012160000000001,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 714,
+    "cache_read_input_tokens": 51870,
+    "output_tokens": 357,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 714,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 183,
+      "cache_read_input_tokens": 26153,
+      "cache_creation_input_tokens": 278,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 278
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 2,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "duration_ms": 6262,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 2,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.286",
+  "skills_loaded": 26,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 27
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-u2_ijry2"
+}

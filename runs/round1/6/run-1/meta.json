@@ -1,0 +1,135 @@
+{
+ "scenario": 6,
+ "title": "Hero banner with use case",
+ "file": "06-hero-banner.yaml",
+ "model": "sonnet",
+ "started": "2026-10-01T20:06:52",
+ "duration_ms": 20900,
+ "cost_usd": 0.172392,
+ "tokens": {
+  "input": 10,
+  "cache_create": 15858,
+  "cache_read": 110598,
+  "output": 1288,
+  "total": 127754
+ },
+ "turns": [
+  {
+   "user": "Hero banner for my landing page showing my serum being applied.",
+   "assistant": "I haven't generated anything yet. I need a few details about the serum first, because I don't have your product photo.\n\n1. **Product photo:** can you upload one, such as a PNG or JPG of the bottle? It gives much better fidelity, so the bottle in the banner matches yours. If you can't, tell me the packaging: bottle shape, color, dropper or pump, and label style.\n2. **Mood:**\n   - A) Clean and clinical\n   - B) Warm and lifestyle\n   - C) Luxe and editorial\n   - D) Other\n3. **Framing:** which of these do you want?\n   - A) Close-up of a hand or face with serum being applied\n   - B) A wider scene with the bottle visible too\n4. **Brand colors:** do you have any I should match? Skip this if not.\n\nOnce you reply, I'll generate the banner. I'll use the wide hero format, which is 16:9 by default, at 2k.",
+   "cost_usd": 0.0739404,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 13723,
+    "cache_read_input_tokens": 58682,
+    "output_tokens": 730,
+    "output_tokens_details": {
+     "thinking_tokens": 204
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 13723,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 389,
+      "cache_read_input_tokens": 25179,
+      "cache_creation_input_tokens": 447,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 447
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 4,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "duration_ms": 13899,
+   "stderr": ""
+  },
+  {
+   "user": "No photo. It's a 30 ml glass dropper bottle with a white label, brand name Lumen. Bright, clean mood.",
+   "assistant": "Two hero banner options are ready (16:9, 2k):\n- https://cdn.eval.invalid/results/61de117a-613b-43c9-b608-884b16d70e71.jpg\n- https://cdn.eval.invalid/results/775a9970-ae49-47d3-b6bb-be1409545c18.jpg\n\nBoth show a hand applying Lumen serum from a 30 ml glass dropper bottle with a white label, in a bright, clean style. I left empty space for your headline. I didn't look at the images, so check that the label reads \"Lumen\" and the bottle looks right. Without a product photo, the model may get the bottle details wrong. If you upload one, I can regenerate with your actual packaging.",
+   "cost_usd": 0.0984516,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 2135,
+    "cache_read_input_tokens": 51916,
+    "output_tokens": 558,
+    "output_tokens_details": {
+     "thinking_tokens": 54
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 2135,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 234,
+      "cache_read_input_tokens": 26290,
+      "cache_creation_input_tokens": 1471,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 1471
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 2,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "duration_ms": 7000,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 2,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.286",
+  "skills_loaded": 26,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-n7cactjp"
+}

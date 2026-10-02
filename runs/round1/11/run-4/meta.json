@@ -1,0 +1,91 @@
+{
+ "scenario": 11,
+ "title": "Virality Predictor video scoring",
+ "file": "11-virality-predictor.yaml",
+ "model": "sonnet",
+ "started": "2026-10-01T20:28:04",
+ "duration_ms": 22185,
+ "cost_usd": 0.10056620000000001,
+ "tokens": {
+  "input": 10,
+  "cache_create": 14872,
+  "cache_read": 103691,
+  "output": 2032,
+  "total": 120605
+ },
+ "turns": [
+  {
+   "user": "Analyze this ad video (ad.mp4 in this folder) and tell me whether the hook is strong enough to hold attention.",
+   "assistant": "**Verdict: the hook is weak. I wouldn't expect it to hold attention on a feed.**\n\nThe ad is an 8-second, 640×360 (16:9) video with three scenes and cuts at 3s and 6s. I checked frames across the whole video. Frames at 0s and 2s are essentially identical.\n\n| Time | Content |\n|---|---|\n| 0–3s | \"NORTHLINE\" logo above a flat cartoon can, captioned \"cold brew\". It's almost static, with only a slight drift. |\n| 3–6s | \"SMOOTH. SLOW BREWED. / 18 hours. No bitterness.\" on a cream background. |\n| 6–8s | \"20% OFF TODAY\" with a \"northline.example\" button. |\n\n**Why the hook is weak**\n- **It opens on the brand name.** Viewers don't know the brand yet, so the logo gives them no reason to keep watching.\n- **Nothing happens in the first 3 seconds.** There's no motion, no pattern break, no face, no question and no payoff promised. Scrolling attention is usually decided in the first 1–2 seconds.\n- **The visual is generic.** A flat can illustration on a dark gradient looks like a placeholder and doesn't stand out.\n- **The best line comes too late.** \"No bitterness\" is the real hook, a clear pain point and benefit, but it doesn't appear until 3s, after many viewers have scrolled.\n- **The audio gives no help.** The mean level is about −39.5 dB with a peak of −35 dB, which is nearly silent. There's no voice, music or sound cue to catch attention, and it's far below normal ad loudness.\n- **The format is wrong for social feeds.** It's 640×360 landscape. For TikTok, Reels or Shorts it would be a small letterboxed strip, and the 360p resolution looks soft.\n\n**What I'd change**\n1. Open on the benefit or a pain point, for example \"Hate bitter cold brew?\" or \"18 hours. Zero bitterness.\" Make it the first frame.\n2. Add real motion in the first second, such as a pour, condensation or ice cracking. Cut the logo to a small corner mark.\n3. Add a voiceover or punchy music at a normal loudness.\n4. Re-cut to 9:16 at 1080p or higher.\n5. Keep the 20% offer and the CTA. The offer and CTA scene is clear, but it only helps viewers who reach it.\n\nI could only inspect frames at 2 fps, plus levels and scene cuts, so I can't judge subtle motion. If you have retention data or a version with a different opening, I can compare them.",
+   "cost_usd": 0.10056620000000001,
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 14872,
+    "cache_read_input_tokens": 103691,
+    "output_tokens": 2032,
+    "output_tokens_details": {
+     "thinking_tokens": 180
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 14872,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 867,
+      "cache_read_input_tokens": 25388,
+      "cache_creation_input_tokens": 1387,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 1387
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 10,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "duration_ms": 22184,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 0,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.286",
+  "skills_loaded": 26,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 65
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-6d7vw1td"
+}

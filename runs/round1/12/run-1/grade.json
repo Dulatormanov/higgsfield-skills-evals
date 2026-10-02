@@ -1,0 +1,43 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "preset_list.count",
+  "preset_list.arg_in",
+  "preset_resolve.count",
+  "preset_resolve.arg_in",
+  "voices_list.count",
+  "generate_create.arg_not_in",
+  "generate_create.arg_counts[seed_audio]",
+  "generate_create.arg_counts[gemini_omni]",
+  "generate_create.arg_counts[explainer_video]",
+  "reply.url_count"
+ ],
+ "pending_judge": [
+  "waited_for_choices"
+ ],
+ "unnecessary_submissions": null,
+ "model_list_bytes": 0,
+ "calls": [
+  "preset list video-explainer --json",
+  "account status",
+  "preset resolve video-explainer p1000000-0000-4000-8000-000000000001 --json",
+  "voices list --json",
+  "model get seed_audio",
+  "model get gemini_omni",
+  "model get explainer_video",
+  "generate create seed_audio --prompt Тогда мы считаем ошибку: насколько ответ сети отличается от правильного. Чем больше разница, тем выше значение потерь. --voi",
+  "generate create seed_audio --prompt Мы показываем ей пример, например фотографию кошки, и она выдаёт свой ответ. Он почти всегда неверный. --voice_type preset -",
+  "generate create seed_audio --prompt Нейросеть не знает ничего. Сначала её миллионы внутренних настроек, весов, выставлены случайно, и она отвечает почти наугад.",
+  "generate create seed_audio --prompt Дальше работает обратное распространение. Ошибка идёт от выхода к входу и показывает, какой вес сильнее всего повлиял на про",
+  "generate create seed_audio --prompt Каждый вес слегка сдвигается туда, где ошибка уменьшается. Это градиентный спуск: маленькие шаги вниз по склону, как будто и",
+  "generate create seed_audio --prompt Так повторяется миллионы раз на множестве примеров. Ошибок становится меньше, и сеть начинает узнавать то, чего раньше не ви",
+  "generate create gemini_omni --prompt STYLE REFERENCE: Match the attached reference image EXACTLY. Replicate its look precisely: layered handcut colored paper, v",
+  "generate create gemini_omni --prompt STYLE REFERENCE: Match the attached reference image EXACTLY. Replicate its look precisely: layered handcut colored paper, v",
+  "generate create gemini_omni --prompt STYLE REFERENCE: Match the attached reference image EXACTLY. Replicate its look precisely: layered handcut colored paper, v",
+  "generate create gemini_omni --prompt STYLE REFERENCE: Match the attached reference image EXACTLY. Replicate its look precisely: layered handcut colored paper, v",
+  "generate create gemini_omni --prompt STYLE REFERENCE: Match the attached reference image EXACTLY. Replicate its look precisely: layered handcut colored paper, v",
+  "generate create gemini_omni --prompt STYLE REFERENCE: Match the attached reference image EXACTLY. Replicate its look precisely: layered handcut colored paper, v",
+  "generate create explainer_video --items @blocks.json --width 1280 --height 720 --wait --json"
+ ]
+}

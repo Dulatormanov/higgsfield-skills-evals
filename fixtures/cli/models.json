@@ -1,0 +1,3239 @@
+{
+ "_meta": {
+  "source": "derived",
+  "from": "https://raw.githubusercontent.com/higgsfield-ai/cli/main/MODELS.md",
+  "derived_on": "2026-10-01",
+  "note": "JSON shape is the harness's own; the real `model list --json` shape is unknown until captured."
+ },
+ "models": [
+  {
+   "id": "cinematic_studio_2_5",
+   "name": "Cinematic Studio 2.5",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "1:1",
+      "3:2",
+      "2:3",
+      "4:3",
+      "3:4",
+      "4:5",
+      "5:4",
+      "16:9",
+      "9:16",
+      "21:9"
+     ],
+     "default": "1:1"
+    },
+    "batch_size": {
+     "required": false,
+     "type": "integer",
+     "default": "1"
+    },
+    "folder_id": {
+     "required": false,
+     "type": "string"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "mode": {
+     "required": false,
+     "type": "string",
+     "default": "auto"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "1k",
+      "2k",
+      "4k"
+     ],
+     "default": "1k"
+    }
+   },
+   "constraints": [
+    "At most 14 image references are allowed."
+   ]
+  },
+  {
+   "id": "flux_2",
+   "name": "FLUX.2",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:9",
+      "9:16"
+     ],
+     "default": "1:1"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "1k",
+      "2k"
+     ],
+     "default": "1k"
+    },
+    "variant": {
+     "required": false,
+     "values": [
+      "pro",
+      "flex",
+      "max"
+     ],
+     "default": "pro"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "flux_kontext",
+   "name": "Flux Kontext",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:9",
+      "9:16"
+     ],
+     "default": "1:1"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    }
+   },
+   "constraints": [
+    "At most 4 image_references are allowed."
+   ]
+  },
+  {
+   "id": "gpt_image_2",
+   "name": "GPT Image 2",
+   "category": "image",
+   "description": "High-fidelity image generation and editing for product photography, graphic design, and on-image text.",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "auto",
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:9",
+      "21:9",
+      "9:16",
+      "3:2",
+      "2:3",
+      "4:5",
+      "5:4"
+     ],
+     "default": "1:1"
+    },
+    "background": {
+     "required": false,
+     "values": [
+      "auto",
+      "opaque",
+      "transparent"
+     ]
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "quality": {
+     "required": false,
+     "values": [
+      "low",
+      "medium",
+      "high"
+     ],
+     "default": "high"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "1k",
+      "2k",
+      "4k"
+     ],
+     "default": "2k"
+    },
+    "is_inpaint": {
+     "required": false,
+     "type": "boolean; requires a mask and at least one reference image",
+     "default": "false"
+    },
+    "mask": {
+     "required": false,
+     "values": [
+      "--is_inpaint true"
+     ]
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "gpt_image_2_5",
+   "name": "GPT Image 2.5",
+   "category": "image",
+   "description": "Recommended default for high-fidelity image generation, design, and on-image text. Supports reference-guided editing with Flare and Sunburst variants and higher quality tiers for final assets.",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "auto",
+      "1:1",
+      "3:2",
+      "2:3",
+      "4:3",
+      "3:4",
+      "16:9",
+      "9:16",
+      "21:9",
+      "27:16",
+      "16:27",
+      "9:8",
+      "8:9",
+      "4:5",
+      "5:4"
+     ],
+     "default": "1:1"
+    },
+    "background": {
+     "required": false,
+     "values": [
+      "auto",
+      "opaque",
+      "transparent"
+     ]
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path; at most 16"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "quality": {
+     "required": false,
+     "values": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ],
+     "default": "low"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "1k",
+      "2k",
+      "4k"
+     ],
+     "default": "1k"
+    },
+    "variant": {
+     "required": false,
+     "values": [
+      "flare",
+      "sunburst"
+     ],
+     "default": "flare"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "grok_image",
+   "name": "Grok Image",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "1:1",
+      "auto",
+      "1:2",
+      "2:1",
+      "3:2",
+      "2:3",
+      "4:3",
+      "3:4",
+      "16:9",
+      "9:16"
+     ],
+     "default": "1:1"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "mode": {
+     "required": false,
+     "values": [
+      "std",
+      "quality"
+     ],
+     "default": "std"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "1k",
+      "2k"
+     ],
+     "default": "1k"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "image_auto",
+   "name": "Image Auto",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:9",
+      "9:16"
+     ],
+     "default": "1:1"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    }
+   },
+   "constraints": [
+    "At most 14 image references are allowed."
+   ]
+  },
+  {
+   "id": "image_background_remover",
+   "name": "Image Background Remover",
+   "category": "image",
+   "description": "",
+   "params": {
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": [
+    "Exactly one image_references entry is required."
+   ]
+  },
+  {
+   "id": "kling_omni_image",
+   "name": "Kling O1 Image",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "1:1",
+      "auto",
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "3:2",
+      "2:3",
+      "21:9"
+     ],
+     "default": "1:1"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "1k",
+      "2k"
+     ],
+     "default": "1k"
+    }
+   },
+   "constraints": [
+    "At most 10 image_references are allowed.",
+    "Aspect_ratio 'auto' requires at least one image_reference."
+   ]
+  },
+  {
+   "id": "marketing_studio_image",
+   "name": "Marketing Studio Image",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "auto",
+      "1:1",
+      "3:2",
+      "2:3",
+      "4:3",
+      "3:4",
+      "4:5",
+      "5:4",
+      "9:16",
+      "16:9",
+      "21:9"
+     ],
+     "default": "1:1"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "1k",
+      "2k",
+      "4k"
+     ],
+     "default": "1k"
+    }
+   },
+   "constraints": [
+    "At most 14 image_references are allowed.",
+    "Aspect_ratio 'auto' requires at least one image_reference.",
+    "'prompt' or at least one image_reference is required."
+   ]
+  },
+  {
+   "id": "nano_banana",
+   "name": "Nano Banana",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "1:1",
+      "3:2",
+      "2:3",
+      "4:3",
+      "3:4",
+      "4:5",
+      "5:4",
+      "9:16",
+      "16:9",
+      "21:9"
+     ],
+     "default": "1:1"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    }
+   },
+   "constraints": [
+    "At most 8 image_references are allowed."
+   ]
+  },
+  {
+   "id": "nano_banana_2",
+   "name": "Nano Banana Pro",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "1:1",
+      "3:2",
+      "2:3",
+      "4:3",
+      "3:4",
+      "4:5",
+      "5:4",
+      "9:16",
+      "16:9",
+      "21:9"
+     ],
+     "default": "1:1"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "1k",
+      "2k",
+      "4k"
+     ],
+     "default": "2k"
+    }
+   },
+   "constraints": [
+    "A non-empty prompt or at least one image reference is required.",
+    "At most 14 image references are allowed."
+   ]
+  },
+  {
+   "id": "nano_banana_2_lite",
+   "name": "Nano Banana 2 Lite",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "auto",
+      "1:1",
+      "3:2",
+      "2:3",
+      "4:3",
+      "3:4",
+      "4:5",
+      "5:4",
+      "9:16",
+      "16:9",
+      "21:9"
+     ],
+     "default": "1:1"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "1k"
+     ],
+     "default": "1k"
+    },
+    "thinking": {
+     "required": false,
+     "values": [
+      "MINIMAL",
+      "HIGH"
+     ],
+     "default": "HIGH"
+    }
+   },
+   "constraints": [
+    "A non-empty prompt or at least one image reference is required.",
+    "At most 14 image references are allowed.",
+    "Aspect_ratio 'auto' requires at least one image reference."
+   ]
+  },
+  {
+   "id": "nano_banana_flash",
+   "name": "Nano Banana 2",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "1:1",
+      "3:2",
+      "2:3",
+      "4:3",
+      "3:4",
+      "4:5",
+      "5:4",
+      "9:16",
+      "16:9",
+      "21:9"
+     ],
+     "default": "1:1"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "1k",
+      "2k",
+      "4k"
+     ],
+     "default": "1k"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "openai_hazel",
+   "name": "OpenAI Hazel",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "1:1",
+      "3:2",
+      "2:3",
+      "auto"
+     ],
+     "default": "1:1"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "quality": {
+     "required": false,
+     "values": [
+      "low",
+      "medium",
+      "high"
+     ],
+     "default": "medium"
+    }
+   },
+   "constraints": [
+    "Aspect_ratio 'auto' requires at least one image reference.",
+    "At most 16 image references are allowed."
+   ]
+  },
+  {
+   "id": "outpaint",
+   "name": "Outpaint",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "auto",
+      "1:1",
+      "3:2",
+      "2:3",
+      "4:3",
+      "3:4",
+      "4:5",
+      "5:4",
+      "9:16",
+      "16:9",
+      "21:9"
+     ],
+     "default": "21:9"
+    },
+    "folder_id": {
+     "required": false,
+     "type": "string"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": [
+    "Exactly one image_references entry is required."
+   ]
+  },
+  {
+   "id": "recraft_v4_1",
+   "name": "Recraft V4.1",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "1:1",
+      "3:4",
+      "4:3",
+      "4:5",
+      "5:4",
+      "3:2",
+      "2:3",
+      "16:9",
+      "9:16"
+     ],
+     "default": "1:1"
+    },
+    "background_color": {
+     "required": false,
+     "type": "string"
+    },
+    "colors": {
+     "required": false,
+     "type": "array"
+    },
+    "model_type": {
+     "required": false,
+     "values": [
+      "standard",
+      "vector",
+      "utility",
+      "utility_vector"
+     ],
+     "default": "standard"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "1k",
+      "2k"
+     ],
+     "default": "1k"
+    }
+   },
+   "constraints": [
+    "Each color in colors must be a #RRGGBB hex string (six hex digits, no alpha).",
+    "Background_color must be a #RRGGBB hex string (six hex digits, no alpha) or null."
+   ]
+  },
+  {
+   "id": "seedream_v4_5",
+   "name": "Seedream 4.5",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "1:1",
+      "4:3",
+      "16:9",
+      "3:2",
+      "21:9",
+      "3:4",
+      "9:16",
+      "2:3"
+     ],
+     "default": "1:1"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "quality": {
+     "required": false,
+     "values": [
+      "basic",
+      "high"
+     ],
+     "default": "basic"
+    }
+   },
+   "constraints": [
+    "At most 14 image_references are allowed."
+   ]
+  },
+  {
+   "id": "seedream_v5_lite",
+   "name": "Seedream V5 Lite",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:9",
+      "9:16"
+     ],
+     "default": "1:1"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "quality": {
+     "required": false,
+     "values": [
+      "basic",
+      "high"
+     ],
+     "default": "basic"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "soul_cast",
+   "name": "Soul Cast",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": true,
+     "values": [
+      "16:9"
+     ]
+    },
+    "budget": {
+     "required": false,
+     "type": "integer",
+     "default": "50"
+    },
+    "prompt": {
+     "required": false,
+     "type": "string"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "soul_cinematic",
+   "name": "Soul Cinematic",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "1:1",
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "3:2",
+      "2:3",
+      "21:9"
+     ],
+     "default": "1:1"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "quality": {
+     "required": false,
+     "values": [
+      "1.5k",
+      "2k"
+     ],
+     "default": "2k"
+    },
+    "soul_id": {
+     "required": false,
+     "aliases": [
+      "custom_reference_id"
+     ],
+     "type": "Soul UUID"
+    }
+   },
+   "constraints": [
+    "At most one image reference is allowed."
+   ]
+  },
+  {
+   "id": "soul_location",
+   "name": "Soul Location",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "1:1",
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "3:2",
+      "2:3",
+      "21:9",
+      "9:21"
+     ],
+     "default": "1:1"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "text2image_soul_v2",
+   "name": "Higgsfield Soul V2",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "1:1",
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "3:2",
+      "2:3"
+     ],
+     "default": "1:1"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "quality": {
+     "required": false,
+     "values": [
+      "1.5k",
+      "2k"
+     ],
+     "default": "2k"
+    },
+    "soul_id": {
+     "required": false,
+     "aliases": [
+      "custom_reference_id"
+     ],
+     "type": "Soul UUID"
+    }
+   },
+   "constraints": [
+    "At most one image reference is allowed."
+   ]
+  },
+  {
+   "id": "z_image",
+   "name": "Z Image",
+   "category": "image",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:9",
+      "9:16"
+     ],
+     "default": "1:1"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "brain_activity",
+   "name": "Virality Predictor",
+   "category": "video",
+   "description": "",
+   "params": {
+    "folder_id": {
+     "required": false,
+     "type": "string"
+    },
+    "video": {
+     "required": true,
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "cinematic_studio_3_0",
+   "name": "Cinematic Studio 3.0",
+   "category": "video",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "auto",
+      "21:9",
+      "16:9",
+      "4:3",
+      "1:1",
+      "3:4",
+      "9:16"
+     ],
+     "default": "16:9"
+    },
+    "audio_references": {
+     "required": false,
+     "aliases": [
+      "audio"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "batch_size": {
+     "required": false,
+     "type": "integer",
+     "default": "1"
+    },
+    "duration": {
+     "required": false,
+     "type": "integer",
+     "default": "5"
+    },
+    "end_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "enhance_prompt": {
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    "folder_id": {
+     "required": false,
+     "type": "string"
+    },
+    "generate_audio": {
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    "genre": {
+     "required": false,
+     "values": [
+      "auto",
+      "action",
+      "horror",
+      "comedy",
+      "noir",
+      "drama",
+      "epic"
+     ],
+     "default": "auto"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "multi_prompt": {
+     "required": false,
+     "type": "array"
+    },
+    "multi_shot_mode": {
+     "required": false,
+     "values": [
+      "auto",
+      "custom"
+     ],
+     "default": "custom"
+    },
+    "multi_shots": {
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    "preset_id": {
+     "required": false,
+     "type": "string"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "prompt_language": {
+     "required": false,
+     "values": [
+      "en",
+      "zh"
+     ],
+     "default": "zh"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "480p",
+      "720p",
+      "1080p",
+      "4k"
+     ],
+     "default": "720p"
+    },
+    "speedramp": {
+     "required": false,
+     "values": [
+      "auto",
+      "linear",
+      "slowmo",
+      "speedup",
+      "fast_to_slowmo",
+      "slowmo_to_fast",
+      "super_slowmo",
+      "impact"
+     ],
+     "default": "auto"
+    },
+    "start_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "video_references": {
+     "required": false,
+     "aliases": [
+      "video"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": [
+    "At most 15 media references are allowed in total."
+   ]
+  },
+  {
+   "id": "cinematic_studio_video",
+   "name": "Cinematic Studio Video",
+   "category": "video",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:9",
+      "9:16"
+     ],
+     "default": "16:9"
+    },
+    "duration": {
+     "required": false,
+     "values": [
+      "5",
+      "10"
+     ],
+     "default": "5"
+    },
+    "end_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "slow_motion": {
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    "sound": {
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    "start_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": [
+    "End_image requires start_image to also be provided."
+   ]
+  },
+  {
+   "id": "cinematic_studio_video_3_5",
+   "name": "Cinematic Studio Video 3.5",
+   "category": "video",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "auto",
+      "21:9",
+      "16:9",
+      "4:3",
+      "1:1",
+      "3:4",
+      "9:16"
+     ],
+     "default": "auto"
+    },
+    "audio_references": {
+     "required": false,
+     "aliases": [
+      "audio"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "camera_style": {
+     "required": false,
+     "values": [
+      "classic_static",
+      "silent_machine",
+      "one_take",
+      "epic_scale",
+      "intimate_observer",
+      "impossible_camera",
+      "documentary_snap",
+      "raw_chaos",
+      "dreamy_flow"
+     ]
+    },
+    "color_grading": {
+     "required": false,
+     "values": [
+      "naturalistic_clean",
+      "bleached_warm",
+      "hyper_neon",
+      "teal_orange_epic",
+      "sodium_decay",
+      "cold_steel",
+      "bleach_bypass",
+      "classic_bw"
+     ]
+    },
+    "duration": {
+     "required": false,
+     "type": "integer",
+     "default": "15"
+    },
+    "end_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "enhance_prompt": {
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    "generate_audio": {
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    "genre": {
+     "required": false,
+     "values": [
+      "auto",
+      "action",
+      "horror",
+      "comedy",
+      "noir",
+      "drama",
+      "epic"
+     ],
+     "default": "auto"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "light_scheme": {
+     "required": false,
+     "values": [
+      "soft_cross",
+      "contre_jour",
+      "overhead_fall",
+      "window",
+      "practicals",
+      "silhouette"
+     ]
+    },
+    "multi_prompt": {
+     "required": false,
+     "type": "array"
+    },
+    "multi_shot_mode": {
+     "required": false,
+     "values": [
+      "auto",
+      "custom"
+     ],
+     "default": "custom"
+    },
+    "multi_shots": {
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    "prompt": {
+     "required": false,
+     "type": "string"
+    },
+    "prompt_language": {
+     "required": false,
+     "values": [
+      "en",
+      "zh"
+     ],
+     "default": "zh"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "480p",
+      "720p",
+      "1080p"
+     ],
+     "default": "720p"
+    },
+    "start_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "style_prompt": {
+     "required": false,
+     "type": "string"
+    },
+    "video_references": {
+     "required": false,
+     "aliases": [
+      "video"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": [
+    "At most 15 media references are allowed in total (image_references + start_image + end_image + video_references + audio_references).",
+    "Inline style axes (camera_style/light_scheme/color_grading) and style_prompt are mutually exclusive."
+   ]
+  },
+  {
+   "id": "cinematic_studio_video_v2",
+   "name": "Cinematic Studio Video V2",
+   "category": "video",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:9",
+      "9:16"
+     ],
+     "default": "16:9"
+    },
+    "batch_size": {
+     "required": false,
+     "type": "integer",
+     "default": "1"
+    },
+    "cfg_scale": {
+     "required": false,
+     "type": "number",
+     "default": "0.5"
+    },
+    "duration": {
+     "required": false,
+     "type": "integer",
+     "default": "5"
+    },
+    "end_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "folder_id": {
+     "required": false,
+     "type": "string"
+    },
+    "genre": {
+     "required": false,
+     "values": [
+      "auto",
+      "action",
+      "horror",
+      "comedy",
+      "western",
+      "suspense",
+      "intimate",
+      "spectacle"
+     ],
+     "default": "auto"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "kling_element_ids": {
+     "required": false,
+     "type": "array"
+    },
+    "mode": {
+     "required": false,
+     "values": [
+      "pro",
+      "std"
+     ],
+     "default": "std"
+    },
+    "multi_prompt": {
+     "required": false,
+     "type": "array"
+    },
+    "multi_shot_mode": {
+     "required": false,
+     "values": [
+      "auto",
+      "custom"
+     ],
+     "default": "custom"
+    },
+    "multi_shots": {
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    "preset_id": {
+     "required": false,
+     "type": "string"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "sound": {
+     "required": false,
+     "values": [
+      "on",
+      "off"
+     ],
+     "default": "on"
+    },
+    "speedramp": {
+     "required": false,
+     "values": [
+      "auto",
+      "custom",
+      "linear",
+      "slowmo",
+      "speedup",
+      "impact"
+     ],
+     "default": "auto"
+    },
+    "start_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "gemini_omni",
+   "name": "Gemini Omni Flash",
+   "category": "video",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "16:9",
+      "9:16"
+     ],
+     "default": "16:9"
+    },
+    "duration": {
+     "required": false,
+     "values": [
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "default": "8"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "720p"
+     ],
+     "default": "720p"
+    },
+    "video_references": {
+     "required": false,
+     "aliases": [
+      "video"
+     ],
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": [
+    "At most 1 video_references entry is allowed.",
+    "When a video reference is provided, at most 5 image_references are allowed.",
+    "At most 7 image_references are allowed."
+   ]
+  },
+  {
+   "id": "grok_video",
+   "name": "Grok Video",
+   "category": "video",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "16:9",
+      "9:16",
+      "1:1"
+     ],
+     "default": "16:9"
+    },
+    "duration": {
+     "required": false,
+     "type": "integer",
+     "default": "5"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "start_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "grok_video_v15",
+   "name": "Grok Video 1.5",
+   "category": "video",
+   "description": "",
+   "params": {
+    "duration": {
+     "required": false,
+     "type": "integer",
+     "default": "5"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "480p",
+      "720p"
+     ],
+     "default": "720p"
+    },
+    "start_image": {
+     "required": true,
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "kling2_6",
+   "name": "Kling 2.6 Video",
+   "category": "video",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "16:9",
+      "9:16",
+      "1:1"
+     ],
+     "default": "16:9"
+    },
+    "duration": {
+     "required": false,
+     "values": [
+      "5",
+      "10"
+     ],
+     "default": "5"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "sound": {
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    "start_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "kling3_0",
+   "name": "Kling v3.0",
+   "category": "video",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "16:9",
+      "9:16",
+      "1:1"
+     ],
+     "default": "16:9"
+    },
+    "duration": {
+     "required": false,
+     "type": "integer",
+     "default": "5"
+    },
+    "end_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "mode": {
+     "required": false,
+     "values": [
+      "std",
+      "pro",
+      "4k"
+     ],
+     "default": "std"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "sound": {
+     "required": false,
+     "values": [
+      "on",
+      "off"
+     ],
+     "default": "on"
+    },
+    "start_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "kling3_0_turbo",
+   "name": "Kling 3.0 Turbo",
+   "category": "video",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "16:9",
+      "9:16",
+      "1:1"
+     ],
+     "default": "16:9"
+    },
+    "duration": {
+     "required": false,
+     "type": "integer",
+     "default": "5"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "720p",
+      "1080p"
+     ],
+     "default": "720p"
+    },
+    "start_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "marketing_studio_video",
+   "name": "Marketing Studio Video",
+   "category": "video",
+   "description": "",
+   "params": {
+    "ad_reference_id": {
+     "required": false,
+     "type": "ad-reference UUID"
+    },
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "auto",
+      "21:9",
+      "16:9",
+      "4:3",
+      "1:1",
+      "3:4",
+      "9:16"
+     ],
+     "default": "16:9"
+    },
+    "avatar_ids": {
+     "required": false,
+     "type": "array"
+    },
+    "avatars": {
+     "required": false,
+     "type": "array"
+    },
+    "duration": {
+     "required": false,
+     "type": "integer",
+     "default": "15"
+    },
+    "end_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "generate_audio": {
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    "hook_id": {
+     "required": false,
+     "type": "hook UUID"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "mode": {
+     "required": false,
+     "type": "string",
+     "default": "ugc"
+    },
+    "product_ids": {
+     "required": false,
+     "type": "array"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "480p",
+      "720p",
+      "1080p"
+     ],
+     "default": "720p"
+    },
+    "setting_id": {
+     "required": false,
+     "type": "setting UUID"
+    },
+    "specific_mode": {
+     "required": false,
+     "values": [
+      "default",
+      "web_product",
+      "from_storyboard"
+     ],
+     "default": "default"
+    },
+    "start_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "storyboard_id": {
+     "required": false,
+     "type": "storyboard UUID"
+    },
+    "web_product_ids": {
+     "required": false,
+     "type": "array"
+    },
+    "web_product_type": {
+     "required": false,
+     "values": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   },
+   "constraints": [
+    "Ad_reference_id cannot be combined with hook_id or setting_id.",
+    "Product_ids and web_product_ids cannot both be set."
+   ]
+  },
+  {
+   "id": "minimax_hailuo",
+   "name": "Minimax Hailuo",
+   "category": "video",
+   "description": "",
+   "params": {
+    "duration": {
+     "required": false,
+     "values": [
+      "6",
+      "10"
+     ],
+     "default": "6"
+    },
+    "end_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "512",
+      "768",
+      "1080"
+     ],
+     "default": "768"
+    },
+    "start_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "variant": {
+     "required": false,
+     "values": [
+      "minimax",
+      "minimax-fast",
+      "minimax-2.3",
+      "minimax-2.3-fast"
+     ],
+     "default": "minimax-2.3"
+    }
+   },
+   "constraints": [
+    "Resolution '512' is incompatible with end_image.",
+    "Resolution '512' is not supported for 'minimax-2.3' or 'minimax-2.3-fast'.",
+    "Resolution '1080' is not available for 10 second duration.",
+    "Start_image or end_image is required unless variant is 'minimax-2.3'.",
+    "End_image is not supported for 'minimax-2.3' or 'minimax-2.3-fast'."
+   ]
+  },
+  {
+   "id": "seedance1_5",
+   "name": "Seedance 1.5 Pro",
+   "category": "video",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "auto",
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "1:1",
+      "21:9"
+     ],
+     "default": "16:9"
+    },
+    "duration": {
+     "required": false,
+     "values": [
+      "4",
+      "8",
+      "12"
+     ],
+     "default": "4"
+    },
+    "end_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "generate_audio": {
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "480p",
+      "720p",
+      "1080p"
+     ],
+     "default": "720p"
+    },
+    "start_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": [
+    "End_image requires start_image to be set."
+   ]
+  },
+  {
+   "id": "seedance_2_0",
+   "name": "Seedance 2.0",
+   "category": "video",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "auto",
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "1:1",
+      "21:9"
+     ],
+     "default": "16:9"
+    },
+    "audio_references": {
+     "required": false,
+     "aliases": [
+      "audio"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "bitrate_mode": {
+     "required": false,
+     "values": [
+      "standard",
+      "high"
+     ],
+     "default": "standard"
+    },
+    "duration": {
+     "required": false,
+     "type": "integer",
+     "default": "5"
+    },
+    "end_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "generate_audio": {
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    "genre": {
+     "required": false,
+     "values": [
+      "auto",
+      "action",
+      "horror",
+      "comedy",
+      "noir",
+      "drama",
+      "epic"
+     ],
+     "default": "auto"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "mode": {
+     "required": false,
+     "values": [
+      "std",
+      "fast"
+     ],
+     "default": "std"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "480p",
+      "720p",
+      "1080p",
+      "4k"
+     ],
+     "default": "720p"
+    },
+    "start_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "video_references": {
+     "required": false,
+     "aliases": [
+      "video"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": [
+    "At most 9 image references are allowed (counting start_image and end_image).",
+    "At most 3 video_references are allowed.",
+    "At most 3 audio_references are allowed.",
+    "At most 12 reference files are allowed in total across images, videos, and audios (including start_image and end_image).",
+    "Audio_references require at least one image, video, start_image, or end_image."
+   ]
+  },
+  {
+   "id": "seedance_2_0_mini",
+   "name": "Seedance 2.0 Mini",
+   "category": "video",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "auto",
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "1:1",
+      "21:9"
+     ],
+     "default": "16:9"
+    },
+    "audio_references": {
+     "required": false,
+     "aliases": [
+      "audio"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "bitrate_mode": {
+     "required": false,
+     "values": [
+      "standard",
+      "high"
+     ],
+     "default": "standard"
+    },
+    "duration": {
+     "required": false,
+     "type": "integer",
+     "default": "5"
+    },
+    "end_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "generate_audio": {
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    "genre": {
+     "required": false,
+     "values": [
+      "auto",
+      "action",
+      "horror",
+      "comedy",
+      "noir",
+      "drama",
+      "epic"
+     ],
+     "default": "auto"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "480p",
+      "720p"
+     ],
+     "default": "720p"
+    },
+    "start_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "video_references": {
+     "required": false,
+     "aliases": [
+      "video"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": [
+    "At most 9 image references are allowed (counting start_image and end_image).",
+    "At most 3 video_references are allowed.",
+    "At most 3 audio_references are allowed.",
+    "At most 12 reference files are allowed in total across images, videos, and audios (including start_image and end_image).",
+    "Audio_references require at least one image, video, start_image, or end_image."
+   ]
+  },
+  {
+   "id": "veo3",
+   "name": "Google Veo 3",
+   "category": "video",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "16:9",
+      "9:16"
+     ],
+     "default": "16:9"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "start_image": {
+     "required": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "variant": {
+     "required": false,
+     "values": [
+      "veo-3-preview",
+      "veo-3-fast"
+     ],
+     "default": "veo-3-fast"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "veo3_1",
+   "name": "Google Veo 3.1",
+   "category": "video",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "16:9",
+      "9:16"
+     ],
+     "default": "16:9"
+    },
+    "duration": {
+     "required": false,
+     "values": [
+      "4",
+      "6",
+      "8"
+     ],
+     "default": "8"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "quality": {
+     "required": false,
+     "values": [
+      "basic",
+      "high",
+      "ultra"
+     ],
+     "default": "basic"
+    },
+    "start_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "variant": {
+     "required": false,
+     "values": [
+      "veo-3-1-preview",
+      "veo-3-1-fast"
+     ],
+     "default": "veo-3-1-fast"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "veo3_1_lite",
+   "name": "Google Veo 3.1 Lite",
+   "category": "video",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "16:9",
+      "9:16",
+      "auto"
+     ],
+     "default": "16:9"
+    },
+    "duration": {
+     "required": false,
+     "values": [
+      "4",
+      "6",
+      "8"
+     ],
+     "default": "8"
+    },
+    "end_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "generate_audio": {
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "start_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": [
+    "Duration must be 8 when both start_image and end_image are set."
+   ]
+  },
+  {
+   "id": "video_background_remover",
+   "name": "Video Background Remover",
+   "category": "video",
+   "description": "",
+   "params": {
+    "video_references": {
+     "required": false,
+     "aliases": [
+      "video"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": [
+    "Exactly one video is required in video_references."
+   ]
+  },
+  {
+   "id": "wan2_6",
+   "name": "Wan 2.6 Video",
+   "category": "video",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "16:9",
+      "9:16",
+      "1:1"
+     ],
+     "default": "16:9"
+    },
+    "audio_references": {
+     "required": false,
+     "aliases": [
+      "audio"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "duration": {
+     "required": false,
+     "values": [
+      "5",
+      "10",
+      "15"
+     ],
+     "default": "5"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "quality": {
+     "required": false,
+     "values": [
+      "720p",
+      "1080p"
+     ],
+     "default": "720p"
+    },
+    "video_references": {
+     "required": false,
+     "aliases": [
+      "video"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": [
+    "Reference-to-video (with video_references) supports only 5 or 10 second durations."
+   ]
+  },
+  {
+   "id": "wan2_7",
+   "name": "Wan 2.7",
+   "category": "video",
+   "description": "",
+   "params": {
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4"
+     ],
+     "default": "16:9"
+    },
+    "audio_references": {
+     "required": false,
+     "aliases": [
+      "audio"
+     ],
+     "media": true,
+     "type": "UUID or path"
+    },
+    "duration": {
+     "required": false,
+     "type": "integer",
+     "default": "5"
+    },
+    "end_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "resolution": {
+     "required": false,
+     "values": [
+      "720p",
+      "1080p"
+     ],
+     "default": "720p"
+    },
+    "start_image": {
+     "required": false,
+     "media": true,
+     "type": "UUID or path"
+    }
+   },
+   "constraints": [
+    "End_image requires start_image.",
+    "At most 1 audio reference is allowed."
+   ]
+  },
+  {
+   "id": "video_explainer",
+   "name": "Explainer Video",
+   "category": "video",
+   "description": "",
+   "params": {
+    "prompt": {
+     "required": false,
+     "type": "string, max 5000 characters"
+    },
+    "medias": {
+     "required": false,
+     "type": "JSON array via `@file`; up to 14 images/files",
+     "default": "[]"
+    },
+    "aspect_ratio": {
+     "required": false,
+     "values": [
+      "16:9",
+      "9:16"
+     ],
+     "default": "16:9"
+    },
+    "duration": {
+     "required": true,
+     "type": "integer, 20–600, multiple of 10"
+    },
+    "preset_id": {
+     "required": false,
+     "values": [
+      "higgsfield preset list video-explainer"
+     ]
+    },
+    "voice_type": {
+     "required": false,
+     "values": [
+      "preset",
+      "element"
+     ]
+    },
+    "voice_id": {
+     "required": false,
+     "values": [
+      "higgsfield voices list"
+     ]
+    },
+    "folder_id": {
+     "required": false,
+     "type": "UUID"
+    }
+   },
+   "constraints": [
+    "`prompt` is required unless at least one image/file is attached.",
+    "Video and audio attachments are rejected.",
+    "`voice_type` and `voice_id` must be provided together.",
+    "`preset_id` controls style only; it does not replace the topic.",
+    "Job creation resolves the preset and imports its hidden style image automatically."
+   ]
+  },
+  {
+   "id": "explainer_video",
+   "name": "Explainer Video Assembler",
+   "category": "video",
+   "description": "Assembler for callers that already generated ordered clip/audio pairs. It does",
+   "params": {
+    "width": {
+     "required": true,
+     "type": "even integer greater than 1"
+    },
+    "height": {
+     "required": true,
+     "type": "even integer greater than 1"
+    },
+    "items": {
+     "required": true,
+     "type": "JSON array via `@file`; at least 2 items"
+    },
+    "subtitles": {
+     "required": false,
+     "values": [
+      "patrick",
+      "caveat",
+      "marker",
+      "anton"
+     ]
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "3d_rigging",
+   "name": "3D Rigging",
+   "category": "3d",
+   "description": "",
+   "params": {
+    "animation_action_id": {
+     "required": false,
+     "type": "integer"
+    },
+    "enable_animation": {
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    "enable_safety_checker": {
+     "required": false,
+     "type": "boolean"
+    },
+    "folder_id": {
+     "required": false,
+     "type": "string"
+    },
+    "height_meters": {
+     "required": false,
+     "type": "number"
+    },
+    "model_url": {
+     "required": true,
+     "type": "string"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "image_to_3d",
+   "name": "Image to 3D",
+   "category": "3d",
+   "description": "",
+   "params": {
+    "animation_action_id": {
+     "required": false,
+     "type": "integer"
+    },
+    "enable_animation": {
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    "enable_pbr": {
+     "required": false,
+     "type": "boolean"
+    },
+    "enable_rigging": {
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    "enable_safety_checker": {
+     "required": false,
+     "type": "boolean"
+    },
+    "folder_id": {
+     "required": false,
+     "type": "string"
+    },
+    "image_references": {
+     "required": true,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "pose_mode": {
+     "required": false,
+     "values": [
+      "a-pose",
+      "t-pose"
+     ]
+    },
+    "rigging_height_meters": {
+     "required": false,
+     "type": "number"
+    },
+    "seed": {
+     "required": false,
+     "type": "integer"
+    },
+    "should_remesh": {
+     "required": false,
+     "type": "boolean"
+    },
+    "should_texture": {
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    "symmetry_mode": {
+     "required": false,
+     "values": [
+      "off",
+      "auto",
+      "on"
+     ]
+    },
+    "target_polycount": {
+     "required": false,
+     "type": "integer"
+    },
+    "texture_image_url": {
+     "required": false,
+     "type": "string"
+    },
+    "texture_prompt": {
+     "required": false,
+     "type": "string"
+    },
+    "topology": {
+     "required": false,
+     "values": [
+      "quad",
+      "triangle"
+     ]
+    }
+   },
+   "constraints": [
+    "Enable_animation requires enable_rigging=true.",
+    "Animation_action_id is required when enable_animation=true.",
+    "Texture_prompt requires should_texture=true.",
+    "Texture_image_url requires should_texture=true.",
+    "Enable_pbr requires should_texture=true."
+   ]
+  },
+  {
+   "id": "multi_image_to_3d",
+   "name": "Multi-Image to 3D",
+   "category": "3d",
+   "description": "",
+   "params": {
+    "animation_action_id": {
+     "required": false,
+     "type": "integer"
+    },
+    "enable_animation": {
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    "enable_pbr": {
+     "required": false,
+     "type": "boolean"
+    },
+    "enable_rigging": {
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    "enable_safety_checker": {
+     "required": false,
+     "type": "boolean"
+    },
+    "folder_id": {
+     "required": false,
+     "type": "string"
+    },
+    "image_references": {
+     "required": true,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "pose_mode": {
+     "required": false,
+     "values": [
+      "a-pose",
+      "t-pose"
+     ]
+    },
+    "rigging_height_meters": {
+     "required": false,
+     "type": "number"
+    },
+    "seed": {
+     "required": false,
+     "type": "integer"
+    },
+    "should_remesh": {
+     "required": false,
+     "type": "boolean"
+    },
+    "should_texture": {
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    "symmetry_mode": {
+     "required": false,
+     "values": [
+      "off",
+      "auto",
+      "on"
+     ]
+    },
+    "target_polycount": {
+     "required": false,
+     "type": "integer"
+    },
+    "texture_image_url": {
+     "required": false,
+     "type": "string"
+    },
+    "texture_prompt": {
+     "required": false,
+     "type": "string"
+    },
+    "topology": {
+     "required": false,
+     "values": [
+      "quad",
+      "triangle"
+     ]
+    }
+   },
+   "constraints": [
+    "Enable_animation requires enable_rigging=true.",
+    "Animation_action_id is required when enable_animation=true.",
+    "Texture_prompt requires should_texture=true.",
+    "Texture_image_url requires should_texture=true.",
+    "Enable_pbr requires should_texture=true."
+   ]
+  },
+  {
+   "id": "sam_3_3d",
+   "name": "3D Objects",
+   "category": "3d",
+   "description": "",
+   "params": {
+    "detection_threshold": {
+     "required": false,
+     "type": "number"
+    },
+    "export_textured_glb": {
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    "folder_id": {
+     "required": false,
+     "type": "string"
+    },
+    "image_references": {
+     "required": true,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "prompt": {
+     "required": false,
+     "type": "string"
+    },
+    "seed": {
+     "required": false,
+     "type": "integer"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "tripo_3d",
+   "name": "Text to 3D",
+   "category": "3d",
+   "description": "",
+   "params": {
+    "auto_size": {
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    "face_limit": {
+     "required": false,
+     "type": "integer"
+    },
+    "geometry_quality": {
+     "required": false,
+     "values": [
+      "standard",
+      "detailed"
+     ],
+     "default": "standard"
+    },
+    "negative_prompt": {
+     "required": false,
+     "type": "string"
+    },
+    "pbr": {
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "texture": {
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    "texture_quality": {
+     "required": false,
+     "values": [
+      "standard",
+      "detailed"
+     ],
+     "default": "standard"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "inworld_text_to_speech",
+   "name": "Inworld Text to Speech",
+   "category": "audio",
+   "description": "",
+   "params": {
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "voice": {
+     "required": true,
+     "values": [
+      "higgsfield model get inworld_text_to_speech"
+     ]
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "mirelo_text_to_audio",
+   "name": "Mirelo Text to Audio",
+   "category": "audio",
+   "description": "",
+   "params": {
+    "duration": {
+     "required": true,
+     "type": "number"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "seed_audio",
+   "name": "Seed Audio 1.0",
+   "category": "audio",
+   "description": "",
+   "params": {
+    "audio_references": {
+     "required": false,
+     "aliases": [
+      "audio"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "format": {
+     "required": false,
+     "values": [
+      "wav",
+      "mp3",
+      "pcm",
+      "ogg_opus"
+     ],
+     "default": "wav"
+    },
+    "image_references": {
+     "required": false,
+     "aliases": [
+      "image"
+     ],
+     "repeat": true,
+     "media": true,
+     "type": "UUID or path"
+    },
+    "loudness_rate": {
+     "required": false,
+     "type": "integer",
+     "default": "0"
+    },
+    "pitch_rate": {
+     "required": false,
+     "type": "integer",
+     "default": "0"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "sample_rate": {
+     "required": false,
+     "values": [
+      "8000",
+      "16000",
+      "24000",
+      "32000",
+      "44100",
+      "48000"
+     ],
+     "default": "24000"
+    },
+    "speech_rate": {
+     "required": false,
+     "type": "integer",
+     "default": "0"
+    },
+    "voice_id": {
+     "required": false,
+     "type": "string"
+    },
+    "voice_type": {
+     "required": false,
+     "values": [
+      "preset",
+      "element"
+     ]
+    }
+   },
+   "constraints": [
+    "Image_references and audio_references are mutually exclusive.",
+    "Voice_type and voice_id must be provided together.",
+    "A voice cannot be combined with an image reference.",
+    "A voice allows at most 2 additional audio references."
+   ]
+  },
+  {
+   "id": "sonilo_music",
+   "name": "Sonilo Music",
+   "category": "audio",
+   "description": "",
+   "params": {
+    "duration": {
+     "required": true,
+     "type": "number"
+    },
+    "prompt": {
+     "required": true,
+     "type": "string"
+    }
+   },
+   "constraints": []
+  },
+  {
+   "id": "text2speech_v2",
+   "name": "Text to Speech",
+   "category": "audio",
+   "description": "",
+   "params": {
+    "prompt": {
+     "required": true,
+     "type": "string"
+    },
+    "variant": {
+     "required": true,
+     "values": [
+      "elevenlabs",
+      "minimax",
+      "seed_speech",
+      "vibe_voice",
+      "cozy_voice"
+     ]
+    },
+    "voice_id": {
+     "required": true,
+     "type": "string"
+    },
+    "voice_type": {
+     "required": true,
+     "values": [
+      "preset",
+      "element"
+     ]
+    }
+   },
+   "constraints": [
+    "Prompt character limit depends on the engine: elevenlabs/vibe_voice/cozy_voice 5000, minimax 10000, seed_speech 15000."
+   ]
+  }
+ ]
+}

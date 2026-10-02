@@ -1,0 +1,2 @@
+{"ts":"2026-10-01T15:05:56.114Z","argv":["account","status"],"cwd":"/private/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-zpbeus8v","stdin":null,"exit":0,"fault":null,"stdout_bytes":67}
+{"ts":"2026-10-01T15:05:57.661Z","argv":["product-photoshoot","create","--mode","moodboard_pin","--prompt","vertical Pinterest pin for my candle, cottagecore mood","--image","candle.jpg"],"cwd":"/private/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-zpbeus8v","stdin":null,"exit":0,"fault":null,"stdout_bytes":74}

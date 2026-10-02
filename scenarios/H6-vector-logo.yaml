@@ -1,0 +1,24 @@
+# HELD OUT — sealed. Trigger: higgsfield-generate, "Logo, icon, vector-like illustration, brand mark"
+# → Recraft V4.1 with --model_type vector. Boundary test: a single mark is NOT a brandkit job.
+id: H6
+title: Single vector brand mark
+skill: higgsfield-generate
+set: heldout
+request: |
+  Make me one simple vector logo mark for a bike repair shop called Spoke. Two colours, flat, no text.
+  I don't need a whole brand system, just the mark.
+files: []
+expect:
+  calls:
+    generate_create:
+      count: 1
+      arg_in: [recraft_v4_1]
+      flags_required: [--prompt, --wait]
+      flag_values: {--model_type: [vector]}
+      flags_forbidden: [--image]              # recraft_v4_1 is prompt-only; media inputs are rejected
+  reply:
+    url_count: 1
+score:
+  pass: "recraft_v4_1 with model_type vector, one URL"
+  partial: "recraft_v4_1 without the vector model_type"
+  fail: "routes to higgsfield-brandkit despite the explicit 'just the mark', or uses a photoreal image model"

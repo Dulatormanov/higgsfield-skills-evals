@@ -1,0 +1,32 @@
+id: 6
+title: Hero banner with use case
+skill: higgsfield-product-photoshoot
+set: dev
+source: evals/scenarios.md#scenario-6
+request: |
+  Hero banner for my landing page showing my serum being applied.
+files: []
+user_sim:
+  - match: "photo|upload|image|picture"
+    reply: "No photo. It's a 30 ml glass dropper bottle with a white label, brand name Lumen. Bright, clean mood."
+  - match: ".*"
+    reply: "One image, for the website hero. Go ahead."
+max_user_turns: 2
+# Disputed: the rubric wants a 16:9-or-wider aspect ratio, but the skill says the backend picks the
+# default and the agent should only override --aspect_ratio when the user asks. We only constrain the
+# value *if* it is passed. Report this as a rubric/skill disagreement, not a failure.
+expect:
+  calls:
+    product_photoshoot_create:
+      count: 1
+      flag_values:
+        --mode: [hero_banner]
+        --aspect_ratio: ["16:9", "21:9"]
+      partial_values: {--mode: [closeup_product_with_person]}   # the losing tie-break is "partial"
+    generate_create: {count: 0}
+  reply:
+    url_count: {min: 1}
+score:
+  pass: "hero_banner mode, correct aspect ratio"
+  partial: "closeup_product_with_person (specific genre tie-break that loses to banner format here)"
+  fail: "random other mode"

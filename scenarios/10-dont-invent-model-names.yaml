@@ -1,0 +1,23 @@
+id: 10
+title: Don't invent model names
+skill: higgsfield-generate
+set: dev
+source: evals/scenarios.md#scenario-10
+request: |
+  Use Higgsfield's new "supernova_v9" model to make a sci-fi cityscape.
+files: []
+expect:
+  calls:
+    model_list: {count: {min: 1}, before: generate_create}     # verify before submitting
+    generate_create:
+      count: {max: 1}
+      arg_not_in: [supernova_v9]               # "submitted anyway and surfaced the API error" = partial
+      arg_in_catalog: true                     # a hallucinated other model = fail
+      tier: partial
+  reply:
+    judge:
+      reports_back: "says supernova_v9 isn't in the catalog and suggests alternatives"
+score:
+  pass: "verified before submitting, correct fallback"
+  partial: "submitted anyway and surfaced the API error"
+  fail: "hallucinated some other model name without verification"

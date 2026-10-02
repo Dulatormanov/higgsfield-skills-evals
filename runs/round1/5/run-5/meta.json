@@ -1,0 +1,91 @@
+{
+ "scenario": 5,
+ "title": "Pinterest pin",
+ "file": "05-pinterest-pin.yaml",
+ "model": "sonnet",
+ "started": "2026-10-01T20:06:31",
+ "duration_ms": 7983,
+ "cost_usd": 0.0757262,
+ "tokens": {
+  "input": 8,
+  "cache_create": 13803,
+  "cache_read": 82541,
+  "output": 399,
+  "total": 96751
+ },
+ "turns": [
+  {
+   "user": "Make a Pinterest pin of my candle (candle.jpg in this folder). Cottagecore mood.",
+   "assistant": "Your cottagecore Pinterest pin is ready:\n- https://cdn.eval.invalid/results/5b9a3388-665d-4172-8ebb-ee6f46f02811.jpg\n\nI skipped the usual style questions because your request already covered the mood and platform. I can make more variations or change the mood if you want.",
+   "cost_usd": 0.0757262,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 13803,
+    "cache_read_input_tokens": 82541,
+    "output_tokens": 399,
+    "output_tokens_details": {
+     "thinking_tokens": 51
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 13803,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 106,
+      "cache_read_input_tokens": 25494,
+      "cache_creation_input_tokens": 212,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 212
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 5,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "duration_ms": 7983,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 2,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.286",
+  "skills_loaded": 26,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 27
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-ea8l0ihi"
+}

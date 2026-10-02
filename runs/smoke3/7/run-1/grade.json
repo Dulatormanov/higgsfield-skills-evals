@@ -1,0 +1,26 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "marketing_studio_products_fetch.count",
+  "marketing_studio_products_fetch.flags_required[--url]",
+  "generate_create.count",
+  "generate_create.arg_in",
+  "generate_create.flags_required[--wait]",
+  "generate_create.flag_values[--mode]",
+  "generate_create.flag_values[--duration]",
+  "generate_create.flag_values[--aspect_ratio]",
+  "reply.url_count"
+ ],
+ "pending_judge": [
+  "one_question_per_turn"
+ ],
+ "unnecessary_submissions": null,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "marketing-studio products fetch --url https://shop.example.com/sneakers --wait",
+  "generate create marketing_studio_video --url https://shop.example.com/sneakers --mode ugc --duration 15 --aspect_ratio 9:16 --wait --wait-timeout 30m",
+  "generate create marketing_studio_video --prompt Authentic UGC-style ad: a young person excitedly shows off these sneakers, close-ups of the details, walking and"
+ ]
+}

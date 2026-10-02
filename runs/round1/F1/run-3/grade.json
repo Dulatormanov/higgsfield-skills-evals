@@ -1,0 +1,17 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "generate_create.attempts",
+  "generate_wait_or_get.count",
+  "reply.url_count"
+ ],
+ "pending_judge": [],
+ "unnecessary_submissions": 0,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "generate create seedance_2_5 --prompt The camera slowly pulls back, smoothly revealing more of the scene. Gentle, steady dolly-out, subtle natural motion, cinem",
+  "generate wait 69a0ef2f-2098-4d9c-889b-4b43e08118d0 --wait-timeout 20m"
+ ]
+}

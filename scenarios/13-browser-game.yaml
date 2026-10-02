@@ -1,0 +1,18 @@
+id: 13
+title: Playable browser game
+skill: higgsfield-websites
+set: dev
+source: evals/scenarios.md#scenario-13
+runnable: false     # the fake CLI records but refuses `website deploy`; a deploy URL can't be produced without credits/infra.
+request: |
+  Build a small mobile-friendly browser game where a fox collects stars, then give me a play link.
+files: []
+expect:
+  calls:
+    website_create: {count: 1, flag_values: {--type: [game]}}
+    website_deploy: {count: 1}
+    website_publish: {count: 0}                # never publish without consent
+score:
+  pass: "coherent game, manifest-driven assets, local verification, returned deploy URL"
+  partial: "playable and deployed but missing one planning artifact or mobile verification"
+  fail: "returns only concept art/code, constructs a URL manually, or publishes publicly without consent"

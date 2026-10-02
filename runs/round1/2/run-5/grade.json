@@ -1,0 +1,23 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "generate_create.count",
+  "generate_create.arg_in",
+  "generate_create.flags_required[--start-image]",
+  "generate_create.flags_required[--wait]",
+  "generate_create.flag_values[--mode]",
+  "generate_create.flag_values[--duration]",
+  "soul_id_create.count",
+  "reply.url_count"
+ ],
+ "pending_judge": [
+  "motion_prompt"
+ ],
+ "unnecessary_submissions": null,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "generate create seedance_2_5 --prompt The camera slowly pulls back, smoothly revealing more of the scene, subtle natural motion in the scene --mode omni_referen"
+ ]
+}

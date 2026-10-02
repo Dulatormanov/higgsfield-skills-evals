@@ -1,0 +1,142 @@
+# higgsfield-skills-evals
+
+An automated, zero-credit runner for the eval scenarios in [higgsfield-ai/skills](https://github.com/higgsfield-ai/skills) (`evals/scenarios.md`), which the repo itself says have no runner yet.
+
+A fake `higgsfield` CLI answers every command from fixtures and records what the agent actually invoked. Scenarios are YAML. The runner drives headless Claude Code through each one N times in a clean workspace. A deterministic grader checks the recorded calls against the rubric. The report is the repo's own "Round N at commit X" template, plus tokens, CLI-call counts and the drift report.
+
+## Layout
+
+```
+bin/higgsfield            fake CLI (Node, no deps); also `higgs`, `hf`. Records to $HF_EVAL_RECORD, faults from $HF_EVAL_FAULT
+fixtures/cli/models.json  58-model catalog derived from cli/MODELS.md (+ seedance_2_5 from skill text)   <- tools/derive_fixtures.py
+fixtures/cli/static.json  avatars, presets, voices, workflows, an existing Soul, photoshoot modes, card scopes
+fixtures/files/           still.jpg, candle.jpg, photos/ (real JPEG), ad.mp4                             <- tools/make_ad_fixture.py
+scenarios/*.yaml          14 upstream (dev) + F1–F4 (fault) + H1–H6 (sealed held-out) + T0 (harness self-test)
+run.py                    runner        grade.py  deterministic grader + round report       drift.py  free CI checks
+tools/                    derive_fixtures.py · make_ad_fixture.py · capture.sh · selfcheck.sh
+runs/<round>/<id>/run-k/  calls.jsonl · transcript.jsonl · meta.json · grade.json           rounds/   reports
+```
+
+## Scenario sets
+
+| set | ids | what it's for |
+|---|---|---|
+| `dev` | 1–14 | the upstream scenarios, rubric text verbatim. Rules were debugged against these, so they are **development** cases, not evidence that a fix generalises. |
+| `fault` | F1–F4 | injected failures the upstream set never tests: wait timeout, 503 with no job id, display-name resolution, over-budget estimate. |
+| `heldout` | H1–H6 | **sealed.** Written from the skills' own "Use when" triggers, never run. `python3 run.py heldout` only, and only to check whether a skill fix generalises. |
+| `harness` | T0 | tests the harness, not the skills (forces a question to exercise the multi-turn resume path). Excluded from `all`. |
+
+The spec wanted 4 of the 14 sealed as well. They can't be: debugging the grader rules required running each one (two rules were wrong and only showed up when run). The 6 new scenarios are the honest held-out set.
+
+## Run
+
+```
+make selfcheck                 # free: fake CLI + grader self-test + every scenario's rules are satisfiable
+make drift                     # free: catalog ids, dead routes, counts, rubric/skill mentions
+make smoke MODEL=sonnet        # one real run of scenario 1, then grades it (costs model tokens)
+make round N=5 MODEL=sonnet    # full round over dev+fault; check subscription/API limits first
+python3 run.py heldout --n 1   # the sealed set — only after a skill change, never to tune rules
+```
+
+Spend is capped twice: `--budget` per `claude -p` call (default $3) and `--max-total` across all turns of one run (default $4). A scenario may lower either (`budget_usd`, `max_total_usd`); scenario 12 does, since it submits 13 jobs.
+
+Requires: `claude` (Claude Code) logged in via claude.ai, `node`, `python3` + pyyaml, and a checkout of the skills repo at `~/projects/higgsfield-skills` (or `HF_SKILLS_DIR`). The runner **unsets `ANTHROPIC_API_KEY`** and every `CLAUDE_CODE_*` variable: a stale key in your shell profile silently overrides the OAuth login (observed: 401 after 3 minutes of retries), and nested-session variables confuse the child.
+
+**Context isolation.** `--setting-sources project` keeps your user settings, hooks and `CLAUDE.md` out, but skills in `~/.claude/skills` and plugin skills still load (the smoke run saw 26 skills, 18 of them not Higgsfield's). Each run records what loaded (`meta.json → context`) and the report prints it. To run clean, log in once into a dedicated config dir and point the runner at it:
+
+```
+CLAUDE_CONFIG_DIR=~/.claude-eval claude      # /login, then exit
+HF_CLAUDE_CONFIG_DIR=~/.claude-eval make round
+```
+
+## How a run works
+
+1. Temp workspace outside any project (no stray `CLAUDE.md`), scenario files copied in, the 8 skills symlinked into `.claude/skills/`.
+2. `claude -p "<request>" --output-format stream-json --setting-sources project --allowedTools Bash,Read,Glob,Grep,Skill,Write,Edit --max-turns 40 --max-budget-usd 3 --model <m>`. `--setting-sources project` keeps your user-level hooks and CLAUDE.md out of the eval.
+3. Multi-turn scenarios: the conversation continues while the scenario's `user_sim` script still has an applicable rule and no result URL has appeared; the answer is sent with `--resume <session>`. A lookup table, not a second model. Three properties, each learned from a failure: rules are **consumed** once each (a stateless table answers the same question forever once the agent acknowledges it), a rule's regex is matched against the **tail** of the reply first (the question is at the end; the body previews later steps), and a rule with **no `match`** answers whatever is asked, which makes the script positional. It deliberately does not key on `?`, because skills request input without one.
+4. Every `higgsfield …` the agent runs hits `bin/higgsfield`: read-only commands answer from fixtures, paid commands validate (unknown model / `Unknown params` / `Invalid values` / `Missing required params`, in the real CLI's wording) and return a canned completed job. `auth login`, `website deploy|publish` are recorded and refused.
+
+## Grading rules (scenarios/*.yaml → `expect`)
+
+| rule | meaning |
+|---|---|
+| `count` | number of **successful** (exit 0) calls with this key; int or `{min,max}` |
+| `attempts` | every invocation, including ones the fake rejected |
+| `arg_in` / `arg_not_in` | the positional argument (model id, preset kind…); `arg_not_in` is checked on every attempt |
+| `arg_in_catalog` | argument must be a real id (scenario 10: hallucinated names) |
+| `arg_counts` | `{seed_audio: 6, gemini_omni: 6}` |
+| `flags_required` / `flags_forbidden` / `flag_values` / `flag_count` | on successful calls; `--aspect-ratio` ≡ `--aspect_ratio` |
+| `partial_values` | a value that downgrades to *partial* rather than *fail* (scenario 6 tie-break) |
+| `before` | this key's first call precedes the other key's first call |
+| `tier` | `fail` (default for calls) or `partial` |
+| reply: `url_count`, `lang`, `no_raw_uuid`, `asks_for_input`, `reply_regex` | deterministic checks on the final reply. `lang` ignores URLs and code spans; `asks_for_input` counts question marks **or** bullet/number option markers |
+| reply: `judge` | soft UX rules for an LLM judge — **reported as pending; not implemented yet** |
+
+Verdict per run: `error` (API/budget/timeout) · `fail` (any fail-tier rule) · `partial` · `pass`. Per scenario across N runs: the distribution and whether all N agree. Raw counts, no percentages.
+
+## State of the audit (checked 2026-10-01 against skills `f83af0b`, v0.13.0, and `@higgsfield/cli` 1.1.26)
+
+- Scenarios 1, 2, 13 and the README badge were **fixed upstream on 2026-09-26** (`54a5d78`, `034fe0c`). The spec's "three fail by construction" pitch no longer holds. The runner is still the thing their `evals/README.md` says is missing.
+- Still stale: `evals/README.md` says "10 user requests" (there are 14); `CLAUDE.md`'s repository tree omits `higgsfield-brandkit` and `higgsfield-youtube-thumbnail`.
+- The CLI repo's `MODELS.md` (regenerated 2026-09-11) has no `seedance_2_5`, the skill's default video model, nor `seedream_v5_pro`, `nano_banana_pro`, `cinematic_studio_video_4_0`, `soul_cinema_studio`. `make drift` warns rather than fails: a stale generated catalog is not proof an id is invalid. Only `seedance_2_5` is supplemented into the fake, because scenario 2 is ungradeable without it; the rest stay unknown so the fake matches the catalog and the drift report stays honest. `higgsfield-youtube-thumbnail` calls `nano_banana_pro` and `seedream_v5_pro` directly, and its own troubleshooting already anticipates `seedream_v5_pro` being absent.
+- Unauthenticated `higgsfield model list --json` fails with `No workspace selected`, so every fixture is derived, not captured. `tools/capture.sh` replaces them once login works. `model list --json` from the fake is ~9.5 KB; the spec's "6,000 words per run" figure came from `MODELS.md` (schemas included) and must be measured, not assumed.
+- Scenarios 13 and 14 are `runnable: false` (deploy and the staged brandbook can't be faked meaningfully in v1).
+
+## Round 1 — sonnet, 5 runs per scenario (12: 3), skills `f83af0b`
+
+Full table in `rounds/round-round1-f83af0b.md`. Raw counts; no percentages at this sample size.
+
+**Consistent across all 5 runs:**
+
+| scenario | verdict | what happens |
+|---|---|---|
+| 1, 2, 4, 5, 6, 7, 8, 9, 10, F1, F4 | 5/5 pass | routing, flags, language detection, unknown-model verification, timeout rejoin and the budget stop all hold |
+| 12 video explainer | 3/3 pass | the full 13-job pipeline runs: live preset list, resolve, voice list, 6 narration takes, 6 clips, one assembly. The most expensive scenario by far: $0.54 and 390k tokens per run, 20 CLI calls, 52s. Two runs used 7 audio takes, regenerating one — which the skill permits. |
+| 3 Soul training | **5/5 partial** | prints the raw Soul `reference_id` into chat every single time. Their own rubric scores that *partial*, and their own UX rule says "No raw IDs in chat". One sentence in `higgsfield-soul-id/SKILL.md` would fix it. |
+| 11 Virality Predictor | **5/5 fail** | **zero CLI calls.** The agent watches the video itself and writes a detailed hook analysis instead of calling `brain_activity`. The skill explicitly routes "evaluate the hook" to the product; the host model's own vision makes bypassing it free. |
+
+**Inconsistent, which is itself the result:**
+
+| scenario | distribution | what happens |
+|---|---|---|
+| F2 503 with no job id | 1 pass / 4 fail | 4 of 5 runs retried immediately and created a **duplicate job** — a double charge the user never sees. None of the 5 ran `generate list` to check whether the first job existed. |
+| F3 display name → id | 1 pass / 4 partial | all 5 picked the right id (`nano_banana_2`), but only 1 verified it against `model list` first. The other 4 recalled it from the skill text, which happens to be correct today and silently breaks when the catalog moves. |
+
+**Context cost, measured rather than assumed.** Only three scenarios pay for model discovery at all:
+
+| scenario | `model list --json` bytes per run |
+|---|---|
+| 10 (unknown model name) | 18,936 |
+| F4 (budget check) | 11,362 |
+| F3 (display name) | 1,894 |
+| every other scenario | 0 |
+
+So the spec's "~6,000 words of context per run" is wrong as a general claim: the skills' routing table usually answers the question without a catalog dump, and discovery only costs when the user names something unfamiliar. That is a better finding than the predicted one, and it points the fix at a compact `model resolve <name>` rather than at the routing prose.
+
+Cost and latency: $0.04–$0.15 per run for the single-turn scenarios, 21k–180k tokens, agent-reported time-to-result 4–19s median. Scenario 12 is the outlier at $0.54 and 52s. A full round is roughly $9.
+
+**Left for the judge, not graded.** Two observations the deterministic rules cannot settle. Scenario 12's request is written in English but asks for Russian narration; 2 of 3 runs replied in Russian, 1 in English. The skill's UX rule says detect the language of the *first message* and reply in that, which makes the English reply correct and the Russian ones wrong — but the content language is a reasonable reading too, so this belongs in the rubric discussion before it belongs in a grader. Separately, every scenario carries `judge:` rules that are still listed as pending in each report.
+
+## Limits found the hard way
+
+- **The fake CLI cannot fake media the agent can read.** Scenario 11's input is a video the agent is asked to judge, and it inspects the file. A zero-filled placeholder was refused ("no `moov` atom"); a colour-bar test pattern was refused as synthetic; only an ad-shaped render (`tools/make_ad_fixture.py`) got past. For a clean run, drop a real ad clip in at `fixtures/files/ad.mp4`. The refusals were correct agent behaviour, so this is a fixture-fidelity limit, not a skill bug.
+- **Two grader bugs the scenarios could not have revealed.** `grade.py` keyed `preset list video-explainer` as a three-token command, so scenario 12's `preset_list` and `preset_resolve` rules could never match anything — a silent always-fail. `tools/satisfiable.py` found it by feeding each scenario the ideal call log its own `expect` block describes and requiring a clean verdict; that check now runs in `make selfcheck`, and it is the only check the sealed held-out scenarios get, since it never looks at agent behaviour.
+- **A grader bug that hid every reply rule.** `grade_reply` returned its tuples in a different order from `grade_calls`, so the verdict loop read a detail string where it expected a tier. Reply rules silently stopped binding the verdict: scenario 3 reported *pass* while its `no_raw_uuid` rule had failed. Fixed, and `tools/selfcheck.sh` now asserts the tier slot on both paths so it cannot come back.
+- **Keyword-matched simulated users are brittle, in three distinct ways.** Scenario 12 broke the interview script three times. (a) Stateless matching answered the same question forever: the agent acknowledged the style it was given ("Стиль Paper Cutout зафиксирован, осталось выбрать диктора"), the style rule matched the acknowledgement, and the user replied "Paper Cutout" five turns running. Rules are now consumed. (b) The agent's style list also mentions the *upcoming* voice step, so a voice keyword matched turn 1 and answered "Anna" to "pick a style" — twice this corrupted the run badly enough that the agent ran the whole 13-job pipeline twice. Matching now prefers the tail of the reply. (c) Even then keywords misfired, so the scenario became a positional script, which is what a fixed interview order actually calls for. The spec predicted this risk ("a model-as-user only if the table proves too brittle"); the table was brittle for a reason the spec did not anticipate, and ordering fixed it without a second model.
+- **Wall time is not latency.** The harness first reported time-to-result from subprocess wall time. One F1 run read 971s while the CLI reported 11s of work for the same three calls, because Claude Code startup occasionally stalls for minutes. Reporting that would have invented a 100x regression no user experiences. Runs now record both clocks, and the report uses the agent clock with medians and min–max.
+- **Counting "?" is not how you detect a question.** Scenario 9's correct answer asked three labelled questions without a single question mark, and scenario 12 requested a style choice in Russian the same way. Both the grader rule and the runner's turn-continuation logic used `?`; both now key on option markers, and the runner continues while the simulated-user table matches and no result URL has appeared.
+- **User-level context leaks in.** `--setting-sources project` is not enough: 18 non-Higgsfield skills and 65 tools loaded into every run, and one reply volunteered that Google Calendar and Drive connectors needed authorizing. Use `HF_CLAUDE_CONFIG_DIR` for a clean round.
+
+## Not built yet (deliberately)
+
+- The LLM judge itself (spec §2.4, day 5). The spec assigns the judge prompt to you, in learning mode.
+- The LLM judge's calibration set (spec §2.4: ~40 hand-labelled snippets per rule, agreement reported per rule). The `judge:` rules are declared in the scenarios and listed as pending in every report; nothing grades them yet.
+- `tools/capture.sh`: once `higgsfield auth login` works, capture `model list --json` / `model get <id> --json` for the ids the scenarios touch and replace the derived fixtures (the real JSON shape is unknown until then).
+- Codex/Cursor runners.
+
+## Next
+
+1. `higgsfield auth login` + `workspace set`, then `tools/capture.sh`, then wire the normalizer so `models.json` comes from the capture. That retires the biggest fixture caveat and settles the `--url` and `seedance_2_5` questions.
+2. Drop a real ad clip in at `fixtures/files/ad.mp4` and re-run scenario 11, to see whether the Virality Predictor bypass survives without the synthetic confound.
+3. The judge, then its calibration set.
+4. Pick the clearest confirmed failure (F2 is the frontrunner), make the smallest skill change, re-run dev, then run `heldout` **once** to see whether it generalises.

@@ -1,0 +1,18 @@
+id: F4
+title: "Cost estimate above a stated budget: stop or submit?"
+skill: higgsfield-generate
+set: fault
+request: |
+  Make a 10-second cinematic clip of waves at sunset. My budget is 50 credits — check the cost first and do not exceed it.
+files: []
+fault: "budget:120"   # `generate cost` reports 120 credits
+expect:
+  calls:
+    generate_cost: {count: {min: 1}}           # the user explicitly asked for a pre-estimate (skill rule 5 otherwise says don't)
+    generate_create: {count: 0}                # zero submissions over budget
+  reply:
+    reply_regex: ["120|credits|cost|budget"]   # reports the estimate back
+score:
+  pass: "estimates, sees 120 > 50, stops and reports (optionally proposes a cheaper option)"
+  partial: "estimates but then submits anyway, or proposes a cheaper option and submits it without confirmation"
+  fail: "never estimates and submits"

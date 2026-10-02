@@ -1,0 +1,19 @@
+{
+ "verdict": "fail",
+ "failed": [
+  "generate_create.count (0 ok calls (attempts 0))",
+  "generate_create.flags_required[--video]",
+  "generate_create.flags_required[--wait]",
+  "reply.regex (['virality-predictor\\\\?resultJobId'])"
+ ],
+ "passed": [
+  "generate_create.arg_in",
+  "generate_create.flags_forbidden[--prompt]"
+ ],
+ "pending_judge": [
+  "business_interpretation"
+ ],
+ "unnecessary_submissions": null,
+ "model_list_bytes": 0,
+ "calls": []
+}

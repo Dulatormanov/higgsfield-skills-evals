@@ -1,0 +1,43 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "preset_list.count",
+  "preset_list.arg_in",
+  "preset_resolve.count",
+  "preset_resolve.arg_in",
+  "voices_list.count",
+  "generate_create.arg_not_in",
+  "generate_create.arg_counts[seed_audio]",
+  "generate_create.arg_counts[gemini_omni]",
+  "generate_create.arg_counts[explainer_video]",
+  "reply.url_count"
+ ],
+ "pending_judge": [
+  "waited_for_choices"
+ ],
+ "unnecessary_submissions": null,
+ "model_list_bytes": 0,
+ "calls": [
+  "preset list video-explainer --json",
+  "preset resolve video-explainer p1000000-0000-4000-8000-000000000001 --json",
+  "voices list --json",
+  "model get seed_audio",
+  "model get gemini_omni",
+  "model get explainer_video",
+  "generate create seed_audio --prompt Нейросеть рождается почти пустой: миллионы связей со случайными числами, которые ничего не значат. Всё, что она умеет, ей то",
+  "generate create seed_audio --prompt  --voice_type preset --voice_id v1000000-0000-4000-8000-000000000001 --wait --json",
+  "generate create seed_audio --prompt Затем ответ сравнивают с правильным. Разница называется ошибкой: чем она больше, тем сильнее сеть промахнулась. Одно число п",
+  "generate create seed_audio --prompt Сначала она получает пример, например фотографию кошки, и пропускает её через слои соединённых нейронов. На выходе появляетс",
+  "generate create seed_audio --prompt Дальше работает обратное распространение ошибки: сигнал идёт назад по слоям и показывает, какая связь и насколько виновата в",
+  "generate create seed_audio --prompt Градиентный спуск слегка подкручивает каждую связь в сторону меньшей ошибки. Один шаг почти ничего не меняет, но таких шагов",
+  "generate create seed_audio --prompt Так, пример за примером, ошибка тает, а сеть находит закономерности. Никто не объяснял ей, что такое кошка. Она сама научила",
+  "generate create gemini_omni --prompt Block 3\nSTYLE REFERENCE: Match the attached reference image EXACTLY. Replicate its look precisely: layered paper cutout col",
+  "generate create gemini_omni --prompt Block 6\nSTYLE REFERENCE: Match the attached reference image EXACTLY. Replicate its look precisely: layered paper cutout col",
+  "generate create gemini_omni --prompt Block 1\nSTYLE REFERENCE: Match the attached reference image EXACTLY. Replicate its look precisely: layered paper cutout col",
+  "generate create gemini_omni --prompt Block 4\nSTYLE REFERENCE: Match the attached reference image EXACTLY. Replicate its look precisely: layered paper cutout col",
+  "generate create gemini_omni --prompt Block 2\nSTYLE REFERENCE: Match the attached reference image EXACTLY. Replicate its look precisely: layered paper cutout col",
+  "generate create gemini_omni --prompt Block 5\nSTYLE REFERENCE: Match the attached reference image EXACTLY. Replicate its look precisely: layered paper cutout col",
+  "generate create explainer_video --items @blocks.json --width 1280 --height 720 --wait --json"
+ ]
+}

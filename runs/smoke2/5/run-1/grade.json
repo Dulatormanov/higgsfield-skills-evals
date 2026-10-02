@@ -1,0 +1,21 @@
+{
+ "verdict": "pass",
+ "failed": [],
+ "passed": [
+  "product_photoshoot_create.count",
+  "product_photoshoot_create.flags_required[--image]",
+  "product_photoshoot_create.flags_required[--prompt]",
+  "product_photoshoot_create.flag_values[--mode]",
+  "generate_create.count",
+  "reply.url_count"
+ ],
+ "pending_judge": [
+  "few_questions"
+ ],
+ "unnecessary_submissions": null,
+ "model_list_bytes": 0,
+ "calls": [
+  "account status",
+  "product-photoshoot create --mode moodboard_pin --prompt vertical pin for my candle, cottagecore mood --image candle.jpg --resolution 2k"
+ ]
+}

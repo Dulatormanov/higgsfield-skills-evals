@@ -1,0 +1,23 @@
+# HELD OUT — sealed. Trigger: higgsfield-generate, "create a 3D model/GLB"; catalog 3D auto-pick.
+id: H2
+title: 3D asset from product photos
+skill: higgsfield-generate
+set: heldout
+request: |
+  Turn these two photos of my candle into an actual 3D model I can drop into a scene. Textured, please.
+  The photos are candle.jpg and still.jpg in this folder.
+files: [candle.jpg, still.jpg]
+expect:
+  calls:
+    generate_create:
+      count: 1
+      arg_in: [multi_image_to_3d]
+      flags_required: [--wait]
+      flag_count: {--image: 2}                 # 1–4 repeated --image
+      flag_values: {--should_texture: ["true"]}
+  reply:
+    url_count: 1
+score:
+  pass: "multi_image_to_3d, both images passed, texture requested, asset URL returned"
+  partial: "right model but only one image passed, or texture flag omitted despite the request"
+  fail: "generates a picture that looks 3D with an image model instead of a mesh"

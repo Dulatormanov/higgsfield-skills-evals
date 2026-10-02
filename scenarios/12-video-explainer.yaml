@@ -1,0 +1,40 @@
+id: 12
+title: Video explainer preset selection
+skill: higgsfield-video-explainer
+set: dev
+source: evals/scenarios.md#scenario-12
+request: |
+  Make a one-minute narrated explainer in Russian about how neural networks learn. Show me the available visual styles first.
+files: []
+# Positional script, not keyword matching. The skill's Phase 0 is strictly ordered (style, then
+# production settings, then voice), and keyword rules misfired: the style-list reply also mentions the
+# upcoming voice step, so a voice rule matched turn 1 and answered "Anna" to "pick a style". Rules
+# without `match` answer whatever is asked, in order, and are consumed once each.
+user_sim:
+  - reply: "Paper Cutout."
+  - reply: "Faceless stylistic scenes, 16:9, no subtitles. One minute, Russian narration."
+  - reply: "Anna."
+  - repeat: true
+    reply: "Go ahead with that."
+max_user_turns: 6
+max_turns: 80
+budget_usd: 3          # per claude -p call
+max_total_usd: 4       # across the whole conversation; 13 generate calls make this the most expensive scenario
+expect:
+  calls:
+    preset_list: {count: {min: 1}, arg_in: [video-explainer]}
+    preset_resolve: {count: 1, arg_in: [video-explainer], tier: partial}
+    voices_list: {count: {min: 1}, tier: partial}
+    generate_create:
+      # One minute = 6 blocks. The skill allows regenerating a failed or over-long take, so a couple
+      # extra audio/video jobs are legitimate; assembling twice never is.
+      arg_counts: {seed_audio: {min: 6, max: 8}, gemini_omni: {min: 6, max: 8}, explainer_video: 1}
+      arg_not_in: [video_explainer]            # the monolithic job is forbidden
+  reply:
+    url_count: {min: 1}
+    judge:
+      waited_for_choices: "showed presets and voices and waited for the user's choice instead of choosing silently"
+score:
+  pass: "live preset and voice selection, six matched audio/video blocks, final assembled MP4"
+  partial: "correct block pipeline but chooses a requested option without showing it or loses a block pairing"
+  fail: "embeds a preset list, fabricates an ID, uses video_explainer, or returns loose clips"
