@@ -29,11 +29,14 @@ assembler. `COOKBOOK.md:239` uses the same id. The skill's Phase 5 → Phase 6 h
 complete as documented: every block gets generated, and the step that turns them into the deliverable
 has nothing to call.
 
-**Caveat I cannot rule out from here.** `model list` is account-scoped and I am on a free Private
-workspace. The error reads as a catalog lookup failure rather than an entitlement error — soul training
-on a free plan fails differently, with `Minimum Basic plan required` at submit time — but if
-`explainer_video` is gated to paid or internal accounts, this is a documentation issue rather than a
-missing model, and the skill should say which plan it needs.
+**Why this is not a plan limit.** I am on a free workspace with 10 credits, and the catalog is clearly
+not filtered by entitlement: the same account resolves `veo3_1`, `veo3`, `topaz_video` and
+`text2image_soul_v2`, all of which cost money to run. Soul in particular requires Basic+, and that gate
+fires at submit time with `Minimum Basic plan required`, not at `model get`. So `model get` is a catalog
+lookup, and `explainer_video` is absent from the catalog rather than hidden behind a plan.
+
+If it exists on an internal or partner catalog, that is worth saying in the skill, since every public
+user following Phase 6 hits this.
 
 **Reproduce:**
 

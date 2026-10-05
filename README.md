@@ -225,8 +225,9 @@ against real schemas instead of the CLI repo's generated `MODELS.md`. Nothing he
    assembler. `higgsfield-video-explainer` makes Phase 6 mandatory — "Assemble automatically in the same
    run. Returning loose clips is a failure" — and that phase calls `generate create explainer_video`.
    The skill's documented pipeline cannot complete. Scenario 12 is marked `blocked:` for this reason.
-   *Caveat before filing:* the catalog is account-scoped and this is a free Private workspace. The error
-   reads as a catalog miss rather than a plan limit, but re-check on a paid account.
+   Not a plan limit: the same free account resolves `veo3_1`, `veo3`, `topaz_video` and
+   `text2image_soul_v2`, all of which cost money to run, and Soul's gate fires at submit time with
+   `Minimum Basic plan required` rather than at `model get`. The catalog is not entitlement-filtered.
 
 2. **`--url` on `marketing_studio_video` does not exist.** The live schema has 19 params and no `url`.
    The generate skill's "Click-to-Ad shortcut" documents `generate create marketing_studio_video --url

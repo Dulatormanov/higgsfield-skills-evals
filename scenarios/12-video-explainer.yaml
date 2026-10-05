@@ -6,9 +6,9 @@ set: dev
 # not exist. `model get` rejects it, and `video_explainer` and `explainer_video_assembler` too, and no
 # model among the 100 the account resolves is an explainer or an assembler. The skill's Phase 6 is
 # mandatory ("Assemble automatically in the same run. Returning loose clips is a failure"), so the
-# documented pipeline cannot complete. Caveat: the catalog is account-scoped and this is a free Private
-# workspace, so it may be entitlement-gated rather than withdrawn — the error reads as a catalog miss,
-# not a plan limit. Re-check on a paid account before filing.
+# documented pipeline cannot complete. Not a plan limit: the same free account resolves veo3_1, veo3,
+# topaz_video and text2image_soul_v2, all paid to run, and Soul's gate fires at submit time with
+# "Minimum Basic plan required", not at model get. The catalog is not entitlement-filtered.
 blocked: "explainer_video absent from the live catalog; the skill's required assembly step cannot run"
 source: evals/scenarios.md#scenario-12
 request: |

@@ -11,16 +11,15 @@ Verified against `higgsfield-ai/skills` at `f83af0b` (v0.13.0) and `@higgsfield/
 |---|---|---|---|
 | 1 | `pr-1-stale-eval-counts.md` | PR | Smallest, uncontroversial, and it carries the question: *is there already an internal runner?* Their answer changes how the harness gets pitched, so ask early. |
 | 2 | `issue-2-marketing-studio-url-param.md` | issue | A documented command that cannot run, provable in one `model get`. Easy to confirm, no judgement call. |
-| 3 | `issue-1-explainer-video-missing.md` | issue | The bigger finding, but it carries an account caveat. **Re-check on a paid account first** — see below. |
+| 3 | `issue-1-explainer-video-missing.md` | issue | The bigger finding. No longer blocked on anything: the plan-gating hypothesis is ruled out below. |
 | 4 | `pr-2-validate-routes-ci.md` + `validate_routes.py` + `validate-routes.yml` | PR | Send after PR 1, so the count check is already green on merge. |
 
 ## Before sending
 
-**Issue 1 needs one more check.** `model list` is account-scoped and the capture came from a free
-Private workspace. The error reads as a catalog miss rather than an entitlement limit — soul training on
-a free plan fails differently, with `Minimum Basic plan required` at submit time — but confirm on a paid
-account before claiming the model is gone. If it is gated, the issue becomes "the skill should say which
-plan Phase 6 needs", which is still worth filing and is a friendlier first contact.
+**Issue 1 is ready to send.** The obvious objection is "you are on a free plan", and it does not hold:
+the same free account resolves `veo3_1`, `veo3`, `topaz_video` and `text2image_soul_v2`, all paid to
+run. Soul requires Basic+ and that gate fires at submit time with `Minimum Basic plan required`, not at
+`model get`. So the catalog is not entitlement-filtered and the issue states that pre-emptively.
 
 **PR 2 ships two files.** `validate_routes.py` goes to `scripts/`, the workflow to `.github/workflows/`.
 Vendor the script rather than fetching it from a raw URL; a reviewer will flag that as a supply-chain
