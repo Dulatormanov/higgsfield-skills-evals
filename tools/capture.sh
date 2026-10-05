@@ -12,9 +12,15 @@ echo "capturing from $REAL -> $OUT"
 cap() { local name="$1"; shift; if "$REAL" "$@" --json > "$OUT/$name.json" 2> "$OUT/$name.err"; then echo "  ok   $name"; else echo "  FAIL $name ($(head -c 120 "$OUT/$name.err"))"; fi; }
 cap account-status account status
 cap model-list model list
-for id in gpt_image_2_5 z_image nano_banana_2_lite nano_banana_2 nano_banana_flash seedance_2_5 seedance_2_0 kling3_0 text2image_soul_v2 soul_cinematic \
-          brain_activity marketing_studio_video marketing_studio_image seed_audio gemini_omni explainer_video recraft_v4_1 multi_image_to_3d; do
+# Every id in the live list, plus ids the skills invoke that `model list` does not return.
+# `model get` resolves more than `model list` shows (aliases like nano_banana_2 -> nano_banana_pro,
+# and unlisted ids like marketing_studio_video), so the list alone is not a complete catalog.
+EXTRA="nano_banana_2 marketing_studio_video marketing_studio_image soul_cinema_studio cinematic_studio_video_4_0 cinematic_studio_3_0"
+IDS=$(python3 -c "import json;print(' '.join(m['job_type'] for m in json.load(open('$OUT/model-list.json'))))")
+for id in $IDS $EXTRA; do
+  [ -f "$OUT/model-get-$id.json" ] && continue        # resumable: skip what we already have
   cap "model-get-$id" model get "$id"
+  sleep 0.2
 done
 cap workflow-list workflow list
 for wf in draw_to_video reframe; do cap "workflow-get-$wf" workflow get "$wf"; done

@@ -3,10 +3,14 @@ N ?= 5
 ROUND ?= $(shell date +%Y%m%d)
 export HF_SKILLS_DIR ?= $(HOME)/projects/higgsfield-skills
 
-.PHONY: fixtures selfcheck satisfiable smoke round heldout grade drift clean
+.PHONY: capture fixtures selfcheck satisfiable smoke round heldout grade drift clean
 
-fixtures:              ## regenerate the derived catalog and the ad video fixture
-	python3 tools/derive_fixtures.py
+capture:               ## capture the real catalog (needs `higgsfield auth login` + `workspace set`); no credits
+	bash tools/capture.sh
+	python3 tools/normalize_capture.py
+
+fixtures:              ## rebuild fixtures from the existing capture, and the ad video
+	python3 tools/normalize_capture.py
 	python3 tools/make_ad_fixture.py
 
 selfcheck:             ## exercise the fake CLI + grader + every scenario's rules (free, no model)

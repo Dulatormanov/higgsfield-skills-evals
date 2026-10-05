@@ -1,0 +1,32 @@
+{
+  "display_name": "3D Body",
+  "job_type": "sam_3_3d_body",
+  "params": [
+    {
+      "name": "export_meshes",
+      "type": "boolean",
+      "default": true,
+      "required": false
+    },
+    {
+      "name": "image_references",
+      "type": "array",
+      "default": null,
+      "required": true
+    },
+    {
+      "name": "include_3d_keypoints",
+      "type": "boolean",
+      "default": true,
+      "required": false
+    },
+    {
+      "name": "include_mhr_params",
+      "type": "boolean",
+      "default": true,
+      "required": false
+    }
+  ],
+  "rules": [],
+  "type": "3d"
+}

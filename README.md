@@ -8,12 +8,13 @@ A fake `higgsfield` CLI answers every command from fixtures and records what the
 
 ```
 bin/higgsfield            fake CLI (Node, no deps); also `higgs`, `hf`. Records to $HF_EVAL_RECORD, faults from $HF_EVAL_FAULT
-fixtures/cli/models.json  58-model catalog derived from cli/MODELS.md (+ seedance_2_5 from skill text)   <- tools/derive_fixtures.py
+fixtures/cli/models.json  106 models CAPTURED from the live CLI (100 listed + 6 only model-get resolves) <- tools/normalize_capture.py
 fixtures/cli/static.json  avatars, presets, voices, workflows, an existing Soul, photoshoot modes, card scopes
 fixtures/files/           still.jpg, candle.jpg, photos/ (real JPEG), ad.mp4                             <- tools/make_ad_fixture.py
 scenarios/*.yaml          14 upstream (dev) + F1–F4 (fault) + H1–H6 (sealed held-out) + T0 (harness self-test)
 run.py                    runner        grade.py  deterministic grader + round report       drift.py  free CI checks
-tools/                    derive_fixtures.py · make_ad_fixture.py · capture.sh · selfcheck.sh
+tools/                    capture.sh · normalize_capture.py · make_ad_fixture.py · satisfiable.py · selfcheck.sh
+fixtures/captured/        raw `--json` output from the real CLI: model-list, 107 model-get, workflows, presets, voices
 runs/<round>/<id>/run-k/  calls.jsonl · transcript.jsonl · meta.json · grade.json           rounds/   reports
 ```
 
@@ -151,6 +152,51 @@ One create per run, no duplicates. So the behaviour tracks the added sentence ra
 
 1. **Scenario 7 reads as 5/5 → 4/5, and it is not a regression.** The agent returned one result URL; the run also mentioned the product page `https://shop.example.com/sneakers` in prose, and `reply.url_count` counts every URL in the reply including the user's own input. It is a grader flaw. Fixing it now would mean editing the verifier between the two rounds being compared, so it is logged here and fixed in the next freeze instead: `url_count` should exclude URLs that appeared in the request.
 2. **Claude Code updated itself between rounds**, 2.1.286 → 2.1.287, and the loaded-skill count went 26 → 27. So strictly two things changed, not one, which is a violation of the one-variable rule the roadmap insists on. The F2 attribution survives it because the added sentence names `generate list` and the measured change is precisely that `generate list` went from 0/5 to 5/5 — a patch release does not teach an agent a command it was not told about. Pin the CLI version before the next round.
+
+## What the real catalog settled (captured 2026-10-05, authenticated CLI 1.1.26, free Private workspace)
+
+`tools/capture.sh` swept the live catalog: `model list`, `model get` for all 100 listed ids plus 6 the
+skills invoke that the list omits, workflows, presets, voices and every Marketing Studio collection.
+`tools/normalize_capture.py` turns that into `fixtures/cli/models.json`, so the fake now validates
+against real schemas instead of the CLI repo's generated `MODELS.md`. Nothing here spent a credit.
+
+**Two hard findings the derived fixtures could not have produced:**
+
+1. **`explainer_video` does not exist.** `model get` rejects it, and so do `video_explainer` and
+   `explainer_video_assembler`. None of the 100 models this account resolves is an explainer or an
+   assembler. `higgsfield-video-explainer` makes Phase 6 mandatory — "Assemble automatically in the same
+   run. Returning loose clips is a failure" — and that phase calls `generate create explainer_video`.
+   The skill's documented pipeline cannot complete. Scenario 12 is marked `blocked:` for this reason.
+   *Caveat before filing:* the catalog is account-scoped and this is a free Private workspace. The error
+   reads as a catalog miss rather than a plan limit, but re-check on a paid account.
+
+2. **`--url` on `marketing_studio_video` does not exist.** The live schema has 19 params and no `url`.
+   The generate skill's "Click-to-Ad shortcut" documents `generate create marketing_studio_video --url
+   https://… --mode ugc --wait` as a one-shot. It cannot work. Round 1 already showed agents trying it
+   and recovering after `Unknown params: url`; the capture confirms the skill is wrong, not the fake.
+
+**One wrong instruction, now demonstrable.** `CLAUDE.md` says: "Source of truth: never invent model or
+workflow names. Run `higgsfield model list` for the live model catalog." But `model get` resolves 106 ids
+while `model list` returns 100. The six it hides are `marketing_studio_video`, `marketing_studio_image`,
+`nano_banana_2`, `soul_cinema_studio`, `cinematic_studio_video_4_0` and `cinematic_studio_3_0` — all
+invoked by the skills themselves. An agent following that instruction literally would reject six of its
+own commands. Scenario 10 ("don't invent model names") trains exactly that behaviour.
+
+**The display-name collision is real.** `nano_banana_2` resolves to `nano_banana_pro`, display name
+"Nano Banana Pro". Meanwhile `nano_banana_flash` has display name "Nano Banana 2". So the id
+`nano_banana_2` and the name "Nano Banana 2" point at different models. The generate skill already warns
+about this in one line; the catalog confirms it. Separately, `brain_activity` has display name "Brain
+Activity", so an agent searching the catalog for "Virality Predictor" finds nothing — which is what the
+skill's own "Discovery guardrail" section exists to patch.
+
+**Caveats retired.** Their generated `MODELS.md` documents 58 models against 100+ live, so the earlier
+drift warnings for `seedance_2_5`, `seedream_v5_pro`, `nano_banana_pro`, `cinematic_studio_video_4_0` and
+`soul_cinema_studio` were false alarms: every one is live. `autosprite` is genuinely dead. The
+`seedance_2_5` supplement is gone, since the capture has the real thing.
+
+**Effect on the rounds.** Rounds 1 and 2 ran against the derived fixtures and remain a valid pair,
+because both used identical ones. The captured catalog is a new baseline: the next round is not
+comparable to them, and should be labelled Round 3 rather than folded in.
 
 ## Limits found the hard way
 

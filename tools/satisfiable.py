@@ -182,6 +182,9 @@ def main():
     for p in sorted((ROOT / "scenarios").glob("*.yaml")):
         sc = yaml.safe_load(p.read_text())
         if sel and str(sc["id"]) not in sel: continue
+        if sc.get("blocked"):
+            print(f"  BLOCKED {str(sc['id']):>3} [{sc['set']}] {sc['blocked']}")
+            continue
         bad, calls = check(sc)
         cli = fake_accepts(calls) if sc.get("runnable", True) else []
         tag = f"{str(sc['id']):>3} [{sc['set']}]"

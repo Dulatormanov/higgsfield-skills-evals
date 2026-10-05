@@ -1,0 +1,56 @@
+{
+  "display_name": "Hunyuan3D v3 Image to 3D",
+  "job_type": "hunyuan3d_v3_image_to_3d",
+  "params": [
+    {
+      "name": "enable_pbr",
+      "type": "boolean",
+      "default": false,
+      "required": false
+    },
+    {
+      "name": "face_count",
+      "type": "integer",
+      "default": 500000,
+      "required": false
+    },
+    {
+      "name": "generate_type",
+      "type": "string",
+      "default": "Normal",
+      "required": false,
+      "enum": [
+        "Normal",
+        "LowPoly",
+        "Geometry"
+      ]
+    },
+    {
+      "name": "image_references",
+      "type": "array",
+      "default": null,
+      "required": true
+    },
+    {
+      "name": "polygon_type",
+      "type": "string",
+      "default": "triangle",
+      "required": false,
+      "enum": [
+        "triangle",
+        "quadrilateral"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "cel": "params.generate_type != \"Geometry\" || !params.enable_pbr",
+      "message": "enable_pbr is not supported when generate_type=Geometry"
+    },
+    {
+      "cel": "params.polygon_type != \"quadrilateral\" || params.generate_type == \"LowPoly\"",
+      "message": "polygon_type=quadrilateral requires generate_type=LowPoly"
+    }
+  ],
+  "type": "3d"
+}

@@ -1,0 +1,46 @@
+{
+  "display_name": "Meshy 5 Remesh",
+  "job_type": "meshy_v5_remesh",
+  "params": [
+    {
+      "name": "model_url",
+      "type": "string",
+      "default": null,
+      "required": true
+    },
+    {
+      "name": "origin_at",
+      "type": "string|null",
+      "default": null,
+      "required": false,
+      "enum": [
+        "bottom",
+        "center"
+      ]
+    },
+    {
+      "name": "resize_height",
+      "type": "number|null",
+      "default": null,
+      "required": false
+    },
+    {
+      "name": "target_polycount",
+      "type": "integer|null",
+      "default": null,
+      "required": false
+    },
+    {
+      "name": "topology",
+      "type": "string|null",
+      "default": null,
+      "required": false,
+      "enum": [
+        "triangle",
+        "quad"
+      ]
+    }
+  ],
+  "rules": [],
+  "type": "3d"
+}

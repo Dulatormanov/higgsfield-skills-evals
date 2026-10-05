@@ -1,0 +1,1 @@
+higgsfield 1.1.26 (69f3a33c3325d8fdde3a1ecb0b8e7cc5ebc7e8a3) built 2026-09-18T23:35:26Z
