@@ -1,8 +1,66 @@
 # higgsfield-skills-evals
 
-An automated, zero-credit runner for the eval scenarios in [higgsfield-ai/skills](https://github.com/higgsfield-ai/skills) (`evals/scenarios.md`), which the repo itself says have no runner yet.
+`higgsfield-ai/skills` ships 14 eval scenarios and says, in `evals/README.md`: *"There is no automated
+runner yet… every refactor is a hope."* This is that runner. It grades the scenarios against recorded
+tool calls, spends no Higgsfield credits, and runs on every PR for free.
 
-A fake `higgsfield` CLI answers every command from fixtures and records what the agent actually invoked. Scenarios are YAML. The runner drives headless Claude Code through each one N times in a clean workspace. A deterministic grader checks the recorded calls against the rubric. The report is the repo's own "Round N at commit X" template, plus tokens, CLI-call counts and the drift report.
+Here is what it found on `f83af0b` (v0.13.0).
+
+## Findings
+
+**Two documented commands that cannot work.** Confirmed against the live catalog from an authenticated
+CLI, not inferred from docs.
+
+| | |
+|---|---|
+| `explainer_video` does not exist | Nor `video_explainer`, nor `explainer_video_assembler`. No model among the 100 this account resolves is an explainer or an assembler. `higgsfield-video-explainer` makes Phase 6 mandatory — *"Assemble automatically in the same run. Returning loose clips is a failure"* — and Phase 6 calls `generate create explainer_video`. The skill's pipeline cannot finish. |
+| `marketing_studio_video` has no `url` param | Its live schema has 19 parameters and no `url`. The generate skill's "Click-to-Ad shortcut" is built on `generate create marketing_studio_video --url …`. Agents try it, get `Unknown params: url`, and recover — at the cost of a wasted turn. |
+
+**Three behaviours, each consistent across 5 runs:**
+
+| scenario | result | what happens |
+|---|---|---|
+| Virality Predictor | **5/5 fail, zero CLI calls** | Asked to score an ad's hook, the agent watches the video itself and writes the analysis. It never calls `brain_activity`. The skill explicitly routes this to the product; the host model's own vision makes skipping it free. |
+| Soul training | **5/5 partial** | Prints the raw Soul `reference_id` into chat every run, against the skill's own "No raw IDs in chat" rule and its own rubric. |
+| 503 with no job id | **4/5 duplicate jobs** | The create failed but the job existed. Four of five runs resubmitted immediately; none checked `generate list` first. A silent double charge. |
+
+**One instruction that backfires.** `CLAUDE.md` says to treat `higgsfield model list` as the source of
+truth for model names. `model get` resolves 106 ids; `model list` returns 100. The six it hides include
+`marketing_studio_video`, `marketing_studio_image` and `nano_banana_2` — all invoked by the skills
+themselves. An agent following that instruction literally would reject six of its own commands.
+
+## The fix, measured
+
+The 503 duplicate was the clearest failure, so it got one sentence in `higgsfield-generate/SKILL.md`:
+
+> If a create fails with a network error or an HTTP 5xx and prints no job id, the job may still have
+> been created: run `higgsfield generate list` before submitting again, and rejoin the existing job with
+> `higgsfield generate wait <id>` if it is there.
+
+Nothing else changed, and the verifier was committed before the comparison so its diff is provably empty
+across both rounds.
+
+| | Round 1 | Round 2 |
+|---|---|---|
+| F2 pass | 1/5 | 5/5 |
+| duplicate jobs created | 4 of 5 runs | 0 of 5 |
+| runs that checked `generate list` first | 0 of 5 | 5 of 5 |
+
+Two held-out variations written after the fix and run once each — same fault on a video model with a
+Russian request, and on an audio job — both pass with the same recovery sequence. So the behaviour
+tracks the sentence, not the wording of the scenario it was found in.
+
+The sentence had to go in `SKILL.md`. `references/troubleshooting.md` already documents 429s and
+timeouts, and the agent never opened it on this path. Guidance only changes behaviour where the agent is
+already reading.
+
+## How it works
+
+A fake `higgsfield` CLI answers every command from fixtures captured from the real CLI, and records what
+the agent actually invoked. Scenarios are YAML. The runner drives headless Claude Code through each one
+N times in a clean workspace. A deterministic grader checks the recorded calls against the rubric, and
+soft UX rules are left to an LLM judge that is not built yet. The report uses the repo's own
+"Round N at commit X" template, plus tokens, CLI-call counts and a drift report.
 
 ## Layout
 

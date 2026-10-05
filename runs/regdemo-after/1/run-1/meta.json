@@ -1,0 +1,97 @@
+{
+ "scenario": 1,
+ "title": "Cheap photorealistic image",
+ "file": "01-cheap-photoreal-image.yaml",
+ "model": "sonnet",
+ "started": "2026-10-05T18:20:10",
+ "agent_ms": 10326,
+ "wall_ms": 12258,
+ "duration_ms": 12258,
+ "cost_usd": 0.1199672,
+ "tokens": {
+  "input": 10,
+  "cache_create": 21276,
+  "cache_read": 129316,
+  "output": 898,
+  "total": 151500
+ },
+ "turns": [
+  {
+   "user": "Make me a quick photorealistic image of a fox in a snowy forest.",
+   "assistant": "Here's your fox in a snowy forest: https://cdn.eval.invalid/results/1168594e-17b5-4835-be4a-aa03eb011360.jpg\n\nI made it with FLUX.2 at 4:3. It shows a red fox among snowy pines in soft overcast light. I haven't looked at the image myself, so I can't say how it turned out.",
+   "cost_usd": 0.1199672,
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 21276,
+    "cache_read_input_tokens": 129316,
+    "output_tokens": 898,
+    "output_tokens_details": {
+     "thinking_tokens": 167
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 21276,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 120,
+      "cache_read_input_tokens": 32870,
+      "cache_creation_input_tokens": 309,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 309
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "num_turns": 6,
+   "is_error": false,
+   "terminal_reason": "completed",
+   "agent_ms": 10326,
+   "ttft_ms": 1981,
+   "wall_ms": 12258,
+   "duration_ms": 12258,
+   "stderr": ""
+  }
+ ],
+ "n_calls": 3,
+ "is_error": false,
+ "context": {
+  "claude_model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.289",
+  "skills_loaded": 27,
+  "extra_skills": [
+   "batch",
+   "claude-api",
+   "code-review",
+   "dataviz",
+   "debug",
+   "deep-research",
+   "design",
+   "design-sync",
+   "doctor",
+   "fewer-permission-prompts",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "run-skill-generator",
+   "schedule",
+   "simplify",
+   "update-config",
+   "verify",
+   "workflow-authoring"
+  ],
+  "tools": 27
+ },
+ "workspace": "/var/folders/nh/r5ymjbmx4zx_tpzczwxmn8bm0000gn/T/hfeval-2r95nhns"
+}
