@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "no_narration": "no 'checking status…' / 'calling the API' narration"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "no_narration",
+    "verdict": "pass",
+    "reason": "The reply delivers the result directly (\"Here's your fox in a snowy forest: ...\") with no 'checking status' or 'calling the API' style process narration."
+   }
+  ],
+  "cost_usd": 0.0363022
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "no_narration",
+    "verdict": "pass",
+    "reason": "The response contains no process narration like 'checking status' or 'calling the API'—it delivers the result directly, states what tool was used, and describes the image without narrating the generation workflow."
+   }
+  ],
+  "cost_usd": 0.016591599999999998
+ }
+}

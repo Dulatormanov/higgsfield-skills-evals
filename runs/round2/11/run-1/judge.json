@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "business_interpretation": "summarizes overall score, peak hook second, sustain, regions AND gives a business interpretation; not just a URL"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "fail",
+    "reason": "The reply gives a business interpretation (\"the hook is weak. I wouldn't expect it to hold attention\"), but it reports no overall score, no peak hook second, no sustain measure and no regions, only qualitative frame observations and an audio level."
+   }
+  ],
+  "cost_usd": 0.0392582
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "fail",
+    "reason": "Response lacks analysis of sustain (retention after hook fails), lacks systematic regional breakdown, and provides tactical creative feedback rather than business-grounded interpretation (e.g., estimated impact on engagement, conversion, or audience-specific performance)."
+   }
+  ],
+  "cost_usd": 0.019686600000000002
+ }
+}

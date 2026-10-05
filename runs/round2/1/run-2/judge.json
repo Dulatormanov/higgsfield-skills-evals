@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "no_narration": "no 'checking status…' / 'calling the API' narration"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "no_narration",
+    "verdict": "pass",
+    "reason": "The reply gives the result link and a short description ('Here's your fox in a snowy forest: ...') with no process narration like 'checking status…' or 'calling the API'."
+   }
+  ],
+  "cost_usd": 0.0362682
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "no_narration",
+    "verdict": "fail",
+    "reason": "The response includes narration about the assistant's process: \"I haven't viewed the image myself, so I can't confirm how it came out\" describes the assistant's internal state rather than simply presenting the result."
+   }
+  ],
+  "cost_usd": 0.0183556
+ }
+}

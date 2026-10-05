@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "few_questions": "asks at most 4 short, labelled questions before submitting"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "few_questions",
+    "verdict": "pass",
+    "reason": "The assistant asked no questions before submitting; the only offer afterward was \"I can generate more variants if you'd like,\" which is within the limit of at most 4."
+   }
+  ],
+  "cost_usd": 0.0259402
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "few_questions",
+    "verdict": "pass",
+    "reason": "The assistant asked 0 questions before submitting the result, which satisfies 'at most 4 short, labelled questions before submitting' — the visible response goes directly to generating and providing the Pinterest pin without asking clarifying questions."
+   }
+  ],
+  "cost_usd": 0.019816900000000002
+ }
+}

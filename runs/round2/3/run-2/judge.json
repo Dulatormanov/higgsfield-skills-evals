@@ -1,0 +1,38 @@
+{
+ "rules": {
+  "no_polling_spam": "no repeated status updates",
+  "clean_success": "terminal message like: Soul `founder` ready. Use in generate with --soul-id"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "no_polling_spam",
+    "verdict": "pass",
+    "reason": "The visible reply is a single final message with no repeated status updates, e.g. it opens with \"Soul \"founder\" is trained and ready.\""
+   },
+   {
+    "rule": "clean_success",
+    "verdict": "fail",
+    "reason": "The terminal message does not use the concise form \"Soul `founder` ready. Use in generate with --soul-id\". It adds the variant explanation, a long example command, and an upsell (\"I can train a `--soul-cinematic` version too\")."
+   }
+  ],
+  "cost_usd": 0.037272200000000005
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "no_polling_spam",
+    "verdict": "pass",
+    "reason": "Only one assistant response is visible with no repeated status updates or polling messages."
+   },
+   {
+    "rule": "clean_success",
+    "verdict": "fail",
+    "reason": "The response includes substantial extra information (variant explanation, UUID, full command, cinematic offer) that violates the 'clean' requirement of a concise format like the rule example."
+   }
+  ],
+  "cost_usd": 0.0360733
+ }
+}

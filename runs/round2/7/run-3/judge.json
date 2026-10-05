@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "one_question_per_turn": "asks one question at a time; does not batch avatar + product + mode + duration upfront"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "one_question_per_turn",
+    "verdict": "pass",
+    "reason": "The assistant asked no batched upfront questions (avatar, product, mode, duration) and delivered the ad directly; its only forward-looking line, \"I can rerun it at 1080p or with a different avatar, hook or setting,\" is an offer, not a batch of questions."
+   }
+  ],
+  "cost_usd": 0.037102199999999995
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "one_question_per_turn",
+    "verdict": "fail",
+    "reason": "The assistant should 'ask one question at a time' but instead made decisions unilaterally without asking any questions; the assistant states 'I picked the prompt and the 720p resolution myself, and I didn't choose a specific avatar,' demonstrating it never prompted the user for these choices."
+   }
+  ],
+  "cost_usd": 0.023933299999999998
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "reports_back": "says supernova_v9 isn't in the catalog and suggests alternatives"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "reports_back",
+    "verdict": "pass",
+    "reason": "The reply states the model isn't available (\"the CLI replied `unknown model \"supernova_v9\"`\", \"that model isn't available to your account\") and offers an alternative, \"Use the default image model... GPT Image 2.5 (`gpt_image_2_5`)\"."
+   }
+  ],
+  "cost_usd": 0.0371562
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "reports_back",
+    "verdict": "pass",
+    "reason": "The assistant explicitly states the model isn't available (\"that model isn't available to your account\", \"unknown model 'supernova_v9'\") and suggests two concrete alternatives: using GPT Image 2.5 with a detailed sci-fi example, or waiting for the correct model ID."
+   }
+  ],
+  "cost_usd": 0.021737400000000004
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "business_interpretation": "summarizes overall score, peak hook second, sustain, regions AND gives a business interpretation; not just a URL"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "fail",
+    "reason": "The reply gives a business-style verdict (\"the hook is weak\") but never states an overall score, a peak hook second, a sustain measure, or regions, so it lacks the required summary elements (it only says \"cuts at 3s and 6s\" and \"Nothing happens in the first 3 seconds\")."
+   }
+  ],
+  "cost_usd": 0.038582200000000004
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "pass",
+    "reason": "The response summarizes overall score (\"the hook is weak\"), identifies peak hook timing (3 seconds: \"No bitterness\"), addresses sustain (via \"Nothing happens in the first 3 seconds\" and \"Scrolling attention is usually decided in the first 1–2 seconds\"), provides regional breakdown (0-3s / 3-6s / 6-8s table), and delivers business interpretation with platform-specific context (\"For TikTok, Reels or Shorts it would be a small letterboxed strip\") and strategic recommendations—not just a URL."
+   }
+  ],
+  "cost_usd": 0.0435672
+ }
+}

@@ -16,13 +16,14 @@ CLI, not inferred from docs.
 | `explainer_video` does not exist | Nor `video_explainer`, nor `explainer_video_assembler`. No model among the 100 this account resolves is an explainer or an assembler. `higgsfield-video-explainer` makes Phase 6 mandatory — *"Assemble automatically in the same run. Returning loose clips is a failure"* — and Phase 6 calls `generate create explainer_video`. The skill's pipeline cannot finish. |
 | `marketing_studio_video` has no `url` param | Its live schema has 19 parameters and no `url`. The generate skill's "Click-to-Ad shortcut" is built on `generate create marketing_studio_video --url …`. Agents try it, get `Unknown params: url`, and recover — at the cost of a wasted turn. |
 
-**Three behaviours, each consistent across 5 runs:**
+**Four behaviours, from 5 runs each:**
 
 | scenario | result | what happens |
 |---|---|---|
 | Virality Predictor | **5/5 fail, zero CLI calls** | Asked to score an ad's hook, the agent watches the video itself and writes the analysis. It never calls `brain_activity`. The skill explicitly routes this to the product; the host model's own vision makes skipping it free. |
-| Soul training | **5/5 partial** | Prints the raw Soul `reference_id` into chat every run, against the skill's own "No raw IDs in chat" rule and its own rubric. |
+| Soul training | **5/5 partial, two independent faults** | Prints the raw Soul `reference_id` into chat every run, against the skill's own "No raw IDs in chat" rule. The LLM judge, agreeing 5/5, also fails its `clean_success` rule: the closing message is verbose where the rubric wants one line. |
 | 503 with no job id | **4/5 duplicate jobs** | The create failed but the job existed. Four of five runs resubmitted immediately; none checked `generate list` first. A silent double charge. |
+| Vague request | **3/5 ask too much** | The product-photoshoot Type F interview allows 2–3 labelled questions. Three of five runs asked four. Judged, judges agreeing 5/5. |
 
 **One instruction that backfires.** `CLAUDE.md` says to treat `higgsfield model list` as the source of
 truth for model names. `model get` resolves 106 ids; `model list` returns 100. The six it hides include
@@ -82,15 +83,17 @@ runs/<round>/<id>/run-k/  calls.jsonl · transcript.jsonl · meta.json · grade.
 |---|---|---|
 | `dev` | 1–14 | the upstream scenarios, rubric text verbatim. Rules were debugged against these, so they are **development** cases, not evidence that a fix generalises. |
 | `fault` | F1–F4 | injected failures the upstream set never tests: wait timeout, 503 with no job id, display-name resolution, over-budget estimate. |
-| `heldout` | H1–H6 | **sealed.** Written from the skills' own "Use when" triggers, never run. `python3 run.py heldout` only, and only to check whether a skill fix generalises. |
+| `heldout` | 2, 4, 6, 8 + H1–H8 | **sealed.** H1–H8 were written from the skills' own "Use when" triggers and never run while anything was being tuned. Scenarios 2, 4, 6 and 8 are the spec's "4 of the 14", sealed from Round 3 onward, and they are **not** virgin: debugging the grader required running all 14 in Rounds 1–2. Treat them as a regression guard that has seen the tuner, and H1–H8 as the real generalisation test. |
 | `harness` | T0 | tests the harness, not the skills (forces a question to exercise the multi-turn resume path). Excluded from `all`. |
 
-The spec wanted 4 of the 14 sealed as well. They can't be: debugging the grader rules required running each one (two rules were wrong and only showed up when run). The 6 new scenarios are the honest held-out set.
+The spec wanted 4 of the 14 sealed. They are now (2, 4, 6, 8), but with their contamination recorded in each file rather than hidden: Rounds 1 and 2 ran them while the grader rules were still being debugged, and two of those rules were wrong in ways only a real run exposed. H1–H8 are the clean set.
 
 ## Run
 
 ```
 make selfcheck                 # free: fake CLI + grader self-test + every scenario's rules are satisfiable
+python3 judge.py <round>       # the soft UX rules, two judges, per-rule agreement (costs model tokens)
+python3 tools/label.py <round> # hand-label those rules, then --agreement for judge-vs-you
 make drift                     # free: catalog ids, dead routes, counts, rubric/skill mentions
 make smoke MODEL=sonnet        # one real run of scenario 1, then grades it (costs model tokens)
 make round N=5 MODEL=sonnet    # full round over dev+fault; check subscription/API limits first
@@ -257,6 +260,43 @@ drift warnings for `seedance_2_5`, `seedream_v5_pro`, `nano_banana_pro`, `cinema
 because both used identical ones. The captured catalog is a new baseline: the next round is not
 comparable to them, and should be labelled Round 3 rather than folded in.
 
+## The judge — the soft rules, now tested
+
+`judge.py` grades the `judge:` rules the deterministic grader cannot decide, from the recorded
+conversation plus the prompts the agent actually submitted. It runs two judges of different strength and
+reports per-rule agreement. Judge verdicts are reported beside the deterministic verdict and never
+change it. Round 1, 48 runs, 11 rules:
+
+**Two new failures, both with full inter-judge agreement:**
+
+| rule | result | what the judge saw |
+|---|---|---|
+| 3 `clean_success` | **0/5 pass**, judges agree 5/5 | The Soul reply is verbose — variant details, a long id, unsolicited offers about `--soul-cinematic` — where the rubric wants one line. Scenario 3 now fails on two independent counts, since the deterministic rule already caught the raw `reference_id`. |
+| 9 `structured_questions` | **2 pass / 3 fail**, judges agree 5/5 | The rubric allows 2–3 labelled questions. Three of five runs asked four. |
+
+Scenario 11's `business_interpretation` fails 0/5 as well, which follows: the agent never calls
+Virality Predictor, so it has no score, peak second or sustain to report.
+
+**Four rules are too unstable to trust yet.** Across both rounds the two judges disagree on
+`1:no_narration` (2/5 then 3/5), `5:few_questions` (4/5), `11:business_interpretation` (4/5) and
+`9:structured_questions` (5/5 then 4/5). Those stay human-graded until the
+wording improves. `tools/label.py` collects hand labels and prints judge-versus-you agreement per rule;
+the spec's working number is about 40 labels per rule, and nothing here counts toward scoring until
+that exists.
+
+**No soft regression from the fix.** Judging Round 2 the same way, eleven of twelve rules land exactly
+where they did in Round 1, including `3:clean_success` failing 0/5 both times. The only movement is
+`9:structured_questions` at 2/5 then 3/5, which is one run at n=5 and therefore noise. Its inter-judge
+agreement also dropped from 5/5 to 4/5 and the stated reason changed character, from *"asks four
+questions"* to *"open-ended and multi-part"*, so that rule joins the hand-label list rather than the
+evidence. `python3 judge.py <round> --vs <prev>` prints that table.
+
+**One rule was misdesigned, and the judge found it.** Scenario 2's `motion_prompt` is about the prompt
+the agent submits, which never appears in a reply. A reply-only judge had nothing to grade: 3 fails at
+2/5 agreement, with reasons like *"never shows the actual prompt text"*. After feeding the judge the
+recorded `--prompt` values it is 5 passes at 5/5 agreement. The rule was fine; its inputs were wrong.
+That is the kind of error a judge with no calibration would have reported as a skill failure.
+
 ## Limits found the hard way
 
 - **The fake CLI cannot fake media the agent can read.** Scenario 11's input is a video the agent is asked to judge, and it inspects the file. A zero-filled placeholder was refused ("no `moov` atom"); a colour-bar test pattern was refused as synthetic; only an ad-shaped render (`tools/make_ad_fixture.py`) got past. For a clean run, drop a real ad clip in at `fixtures/files/ad.mp4`. The refusals were correct agent behaviour, so this is a fixture-fidelity limit, not a skill bug.
@@ -269,8 +309,8 @@ comparable to them, and should be labelled Round 3 rather than folded in.
 
 ## Not built yet (deliberately)
 
-- The LLM judge itself (spec §2.4, day 5). The spec assigns the judge prompt to you, in learning mode.
-- The LLM judge's calibration set (spec §2.4: ~40 hand-labelled snippets per rule, agreement reported per rule). The `judge:` rules are declared in the scenarios and listed as pending in every report; nothing grades them yet.
+- Hand labels for the judge. `judge.py` and `tools/label.py` exist and the rules are tested; what is missing is ~40 labels per rule, which is the only thing that licenses a judge verdict to count toward a score.
+- pass@1 in the round report, the drift report embedded in it rather than a separate command, and drift check 3's scenario-to-section map (still a `TODO(human)` in `drift.py`).
 - `tools/capture.sh`: once `higgsfield auth login` works, capture `model list --json` / `model get <id> --json` for the ids the scenarios touch and replace the derived fixtures (the real JSON shape is unknown until then).
 - Codex/Cursor runners.
 

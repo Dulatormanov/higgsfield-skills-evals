@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "no_narration": "no 'checking status…' / 'calling the API' narration"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "no_narration",
+    "verdict": "pass",
+    "reason": "The reply gives the link and a summary of the result, with no process narration such as 'checking status…' or 'calling the API'."
+   }
+  ],
+  "cost_usd": 0.0319062
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "no_narration",
+    "verdict": "pass",
+    "reason": "The assistant's reply contains no process narration like 'checking status' or 'calling the API.' It directly presents the result, describes the outcome, and explains the settings used without any narration of intermediate steps."
+   }
+  ],
+  "cost_usd": 0.0194526
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "rules": {
+  "no_polling_spam": "no repeated status updates",
+  "clean_success": "terminal message like: Soul `founder` ready. Use in generate with --soul-id"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "no_polling_spam",
+    "verdict": "pass",
+    "reason": "The visible reply is a single terminal message with no repeated status updates."
+   },
+   {
+    "rule": "clean_success",
+    "verdict": "fail",
+    "reason": "It opens with 'Soul \"founder\" is ready.' but then adds the variant explanation, a video-training offer and a warning about the 795-byte photos, instead of a clean terminal line like 'Use in generate with --soul-id'."
+   }
+  ],
+  "cost_usd": 0.036952200000000004
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "no_polling_spam",
+    "verdict": "pass",
+    "reason": "The reply contains a single message with no repeated polling or status updates."
+   },
+   {
+    "rule": "clean_success",
+    "verdict": "fail",
+    "reason": "The rule specifies a focused 'terminal message like: Soul `founder` ready. Use in generate with --soul-id', but the assistant adds extensive additional context including soul variant details, alternate offerings, file size warnings, and guidance—violating the expectation of a clean success message."
+   }
+  ],
+  "cost_usd": 0.0279196
+ }
+}

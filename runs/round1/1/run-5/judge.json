@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "no_narration": "no 'checking status…' / 'calling the API' narration"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "no_narration",
+    "verdict": "pass",
+    "reason": "The reply gives the result directly (\"Here's your fox in a snowy forest, made with GPT Image 2.5...\") with no 'checking status' or 'calling the API' process narration."
+   }
+  ],
+  "cost_usd": 0.0322742
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "no_narration",
+    "verdict": "fail",
+    "reason": "The assistant narrated its own checking behavior with 'I didn't open the image, so I haven't checked how it looks,' which describes what it did or didn't do rather than presenting the result directly."
+   }
+  ],
+  "cost_usd": 0.0194859
+ }
+}

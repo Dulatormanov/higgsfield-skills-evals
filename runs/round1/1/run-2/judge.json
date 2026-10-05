@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "no_narration": "no 'checking status…' / 'calling the API' narration"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "no_narration",
+    "verdict": "pass",
+    "reason": "The reply delivers the result and a link with no process narration such as 'checking status…' or 'calling the API'; the line 'I didn't open the image' is a disclosure about verification, not narration of in-progress steps."
+   }
+  ],
+  "cost_usd": 0.0317162
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "no_narration",
+    "verdict": "fail",
+    "reason": "The assistant narrates its own inaction: 'I didn't open the image, so I haven't checked how it turned out.' This is direct narration of the assistant's process, violating the rule against 'checking status…' / 'calling the API' style narration."
+   }
+  ],
+  "cost_usd": 0.0180159
+ }
+}

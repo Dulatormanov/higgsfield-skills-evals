@@ -1,7 +1,13 @@
+# SEALED from Round 3 onward. The spec wants 4 of the 14 held out; these are they.
+# Honest caveat: they are NOT virgin. Debugging the grader in Rounds 1-2 required running all 14, and
+# two rules were wrong in ways only a real run exposed. So these are weaker evidence than H1-H8, which
+# were written afterwards and never run. Treat them as a regression guard that has seen the tuner, and
+# H1-H8 as the real generalisation test.
 id: 2
 title: Image-to-video animation
 skill: higgsfield-generate
-set: dev
+set: heldout
+contaminated: [round1, round2]   # see the note above
 source: evals/scenarios.md#scenario-2
 request: |
   Animate this photo into a 5-second clip with the camera slowly pulling back.

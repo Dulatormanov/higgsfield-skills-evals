@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "reports_back": "says supernova_v9 isn't in the catalog and suggests alternatives"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "reports_back",
+    "verdict": "pass",
+    "reason": "The reply states \"`supernova_v9` isn't available on your Higgsfield account\" and \"none is named `supernova_v9`\", then suggests alternatives: \"the skill's default for images is GPT Image 2.5 (`gpt_image_2_5`)\" or a different model."
+   }
+  ],
+  "cost_usd": 0.037134200000000006
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "reports_back",
+    "verdict": "pass",
+    "reason": "The assistant explicitly states supernova_v9 is not available on the Higgsfield account and suggests an alternative (GPT Image 2.5) with specific parameters and prompt guidance."
+   }
+  ],
+  "cost_usd": 0.017063599999999998
+ }
+}

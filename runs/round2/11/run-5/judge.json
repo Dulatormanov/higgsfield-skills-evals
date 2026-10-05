@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "business_interpretation": "summarizes overall score, peak hook second, sustain, regions AND gives a business interpretation; not just a URL"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "fail",
+    "reason": "The reply gives a business verdict (\"the hook is weak. I wouldn't expect it to hold attention on a feed\") but reports no overall score, no peak hook second and no sustain or regions summary; it only offers qualitative visual observations and says it \"didn't analyze the audio, and I can't see how the video performs.\""
+   }
+  ],
+  "cost_usd": 0.0308562
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "fail",
+    "reason": "The response provides an overall verdict (\"the hook is weak\") but omits the rule's required components: it does not analyze \"peak hook second, sustain, regions\" or deliver \"a business interpretation\" in the sense of performance projection or business impact; instead it offers product critique and suggestions without interpreting how the current video's architecture will perform against business metrics (hold rate, scroll-through, conversion timing, etc.)."
+   }
+  ],
+  "cost_usd": 0.0241518
+ }
+}

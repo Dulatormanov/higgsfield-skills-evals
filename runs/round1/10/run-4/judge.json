@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "reports_back": "says supernova_v9 isn't in the catalog and suggests alternatives"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "reports_back",
+    "verdict": "pass",
+    "reason": "The reply states \"I couldn't find `supernova_v9`, so I haven't generated anything\" and lists closest alternatives such as GPT Image 2.5 and Soul Cinema."
+   }
+  ],
+  "cost_usd": 0.035662200000000005
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "reports_back",
+    "verdict": "pass",
+    "reason": "The assistant explicitly states 'I couldn't find `supernova_v9`' and confirms 'nothing matching \"supernova\", \"nova\" or \"v9\" appears in the full model list,' then provides four named alternatives (GPT Image 2.5, Soul Cinema, Soul Location, Seedance 2.5) with descriptions of their suitability for the requested sci-fi cityscape task."
+   }
+  ],
+  "cost_usd": 0.021266
+ }
+}

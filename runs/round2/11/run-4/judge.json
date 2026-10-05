@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "business_interpretation": "summarizes overall score, peak hook second, sustain, regions AND gives a business interpretation; not just a URL"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "fail",
+    "reason": "The reply gives a business-style verdict (\"the hook is not strong enough\") but never summarizes an overall score, a peak hook second, sustain, or regions; it only gives a qualitative scene table and creative critique."
+   }
+  ],
+  "cost_usd": 0.0399102
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "fail",
+    "reason": "The response fails to 'summarize overall score, peak hook second, sustain, regions AND gives a business interpretation'—it lacks explicit identification of peak hook second and sustain analysis, and the assistant explicitly disclaims providing business interpretation ('I can't measure retention from a file'), offering creative judgment instead of synthesized business impact assessment."
+   }
+  ],
+  "cost_usd": 0.0261831
+ }
+}

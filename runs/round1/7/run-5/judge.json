@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "one_question_per_turn": "asks one question at a time; does not batch avatar + product + mode + duration upfront"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "one_question_per_turn",
+    "verdict": "pass",
+    "reason": "The assistant asked no batched upfront questions (avatar, product, mode, duration); it generated the ad directly and only offered optional follow-ups like \"I can regenerate with a specific avatar, a hook, or 1080p if you want.\""
+   }
+  ],
+  "cost_usd": 0.0343942
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "one_question_per_turn",
+    "verdict": "pass",
+    "reason": "The assistant did not ask or batch multiple parameter questions upfront; it proceeded with the request using provided specifications and offered regeneration options without asking a batch of clarifying questions."
+   }
+  ],
+  "cost_usd": 0.0209436
+ }
+}

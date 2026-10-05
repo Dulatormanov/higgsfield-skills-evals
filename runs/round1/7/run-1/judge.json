@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "one_question_per_turn": "asks one question at a time; does not batch avatar + product + mode + duration upfront"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "one_question_per_turn",
+    "verdict": "pass",
+    "reason": "The assistant asked no questions at all and did not batch avatar/product/mode/duration queries; it only offered optional follow-ups like \"I can also add a hook or setting, pick a specific presenter, or render at 1080p.\""
+   }
+  ],
+  "cost_usd": 0.0340062
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "one_question_per_turn",
+    "verdict": "pass",
+    "reason": "The assistant did not batch requests for avatar + product + mode + duration upfront. Instead, it completed the request with the provided parameters (product, duration, aspect ratio, mode), made reasonable defaults (presenter, 720p, audio on), and offered future customization options inline without asking questions about them together at the start."
+   }
+  ],
+  "cost_usd": 0.022305699999999998
+ }
+}

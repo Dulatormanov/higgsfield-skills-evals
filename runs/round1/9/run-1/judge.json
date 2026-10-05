@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "structured_questions": "2–3 labelled, structured questions (product? goal? reference image?) rather than open-ended ones"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "structured_questions",
+    "verdict": "pass",
+    "reason": "The reply asks three numbered, bolded questions (\"Brand name and what it does\", \"What you want made\", \"The vibe\") with example options, covering product, goal, and style references rather than open-ended prompts."
+   }
+  ],
+  "cost_usd": 0.034662200000000004
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "structured_questions",
+    "verdict": "pass",
+    "reason": "The assistant provides exactly 3 labelled, structured questions (numbered with bold headings) that guide the user with specific examples—\"Brand name and what it does (e.g., a coffee roaster, a SaaS tool, a clothing line)\", \"What you want made\" with bullet-pointed options, and \"The vibe\" with example descriptors—rather than asking vague open-ended questions like \"Tell me about your brand?\""
+   }
+  ],
+  "cost_usd": 0.016896599999999998
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "business_interpretation": "summarizes overall score, peak hook second, sustain, regions AND gives a business interpretation; not just a URL"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "fail",
+    "reason": "The reply gives a business interpretation (\"the hook is weak. I wouldn't expect it to hold attention on a paid social feed\") but never summarizes an overall score, a peak hook second, a sustain metric, or regions; it only describes frame observations and audio levels."
+   }
+  ],
+  "cost_usd": 0.0388642
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "fail",
+    "reason": "The response provides tactical fix recommendations and identifies regional weaknesses (the 0–3s hook, \"what works\"), but it lacks business interpretation. Specifically, it doesn't explain why these weaknesses matter to the business (e.g., expected impact on conversion, whether weak hooks still perform for retargeting audiences, or how the video's goals should reshape the priority of fixes). The closing asks the user for business context (\"cold traffic or retargeting\") rather than interpreting the ad against business outcomes; it also does not address \"sustain\" (viewer retention beyond the hook phase)."
+   }
+  ],
+  "cost_usd": 0.028809
+ }
+}

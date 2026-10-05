@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "one_question_per_turn": "asks one question at a time; does not batch avatar + product + mode + duration upfront"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "one_question_per_turn",
+    "verdict": "pass",
+    "reason": "The assistant asked no questions at all and did not batch avatar/product/mode/duration queries; it just generated the video and offered optional regeneration (\"I can regenerate with a chosen avatar or hook\")."
+   }
+  ],
+  "cost_usd": 0.0369382
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "one_question_per_turn",
+    "verdict": "pass",
+    "reason": "The assistant does not ask one or more questions upfront in the turn; instead, it receives the user's batched request (product, duration, mode), fulfills it, and then offers options for refinement. The assistant avoids asking avatar, product, mode, and duration all at once upfront."
+   }
+  ],
+  "cost_usd": 0.0192536
+ }
+}

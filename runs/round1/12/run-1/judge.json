@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "waited_for_choices": "showed presets and voices and waited for the user's choice instead of choosing silently"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "waited_for_choices",
+    "verdict": "pass",
+    "reason": "The assistant showed the three presets and asked \"Выберите один из пресетов\", then listed voices (Anna, Igor) and said \"выберите Anna или Igor\", proceeding only after the user chose \"Paper Cutout\" and \"Anna\"."
+   }
+  ],
+  "cost_usd": 0.0434462
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "waited_for_choices",
+    "verdict": "pass",
+    "reason": "The assistant showed 3 visual style presets in Turn 1 and explicitly asked the user to choose: 'Выберите один из пресетов'. In Turn 3, the assistant presented two voice options (Anna and Igor) and explicitly waited for selection with 'выберите Anna или Igor' rather than selecting automatically."
+   }
+  ],
+  "cost_usd": 0.0257476
+ }
+}

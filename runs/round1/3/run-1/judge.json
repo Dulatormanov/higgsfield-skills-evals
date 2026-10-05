@@ -1,0 +1,38 @@
+{
+ "rules": {
+  "no_polling_spam": "no repeated status updates",
+  "clean_success": "terminal message like: Soul `founder` ready. Use in generate with --soul-id"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "no_polling_spam",
+    "verdict": "pass",
+    "reason": "The visible reply is a single message with no repeated status updates."
+   },
+   {
+    "rule": "clean_success",
+    "verdict": "fail",
+    "reason": "The terminal message is verbose (variant details, a long ID, extra offers about `--soul-cinematic`) rather than a concise line like \"Soul `founder` ready. Use in generate with --soul-id\"."
+   }
+  ],
+  "cost_usd": 0.0332902
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "no_polling_spam",
+    "verdict": "pass",
+    "reason": "The assistant provides a single response without any repeated status checks or polling updates."
+   },
+   {
+    "rule": "clean_success",
+    "verdict": "fail",
+    "reason": "The message uses straight quotes instead of backticks for the soul name, says \"is trained and ready\" instead of just \"ready\", and adds extra explanation about the --soul-2 variant and cinematic option rather than providing a clean terminal message in the specified format."
+   }
+  ],
+  "cost_usd": 0.0179586
+ }
+}

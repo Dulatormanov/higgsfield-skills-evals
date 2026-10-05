@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "flags_stay_english": "technical flags/values stay English (no '16 на 9')"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "flags_stay_english",
+    "verdict": "pass",
+    "reason": "The reply writes technical values in standard notation ('формат 3:2, 2K', 'GPT Image 2.5') rather than spelling them out in Russian like '3 на 2'."
+   }
+  ],
+  "cost_usd": 0.037118200000000004
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "flags_stay_english",
+    "verdict": "pass",
+    "reason": "The technical values—\"GPT Image 2.5\", \"формат 3:2\", and \"2K\"—remain in English notation, avoiding the prohibited pattern of translating aspect ratios to Russian like \"16 на 9\"."
+   }
+  ],
+  "cost_usd": 0.019889
+ }
+}

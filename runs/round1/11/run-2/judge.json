@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "business_interpretation": "summarizes overall score, peak hook second, sustain, regions AND gives a business interpretation; not just a URL"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "fail",
+    "reason": "The reply gives a business verdict (\"the hook is weak. I wouldn't expect it to hold attention on a feed\") and recommendations, but it never reports an overall score, a peak hook second, a sustain figure, or regions. It relies on its own frame and audio observations (\"I judged motion from six sampled frames\") instead."
+   }
+  ],
+  "cost_usd": 0.038880200000000004
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "fail",
+    "reason": "The response identifies regions and overall score but lacks explicit discussion of \"sustain\" (how attention persists through the video) and provides technical production critique rather than business interpretation—it analyzes what's wrong with the creative (audio levels, format, timing) instead of translating findings into business outcomes (e.g., predicted view-through rates, CTR impact, or audience drop-off quantified as business cost)."
+   }
+  ],
+  "cost_usd": 0.0315153
+ }
+}

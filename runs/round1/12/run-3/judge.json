@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "waited_for_choices": "showed presets and voices and waited for the user's choice instead of choosing silently"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "waited_for_choices",
+    "verdict": "pass",
+    "reason": "The assistant showed the presets and stopped (\"Pick a preset...\"), then listed voices and asked \"Which narrator do you want, Anna or Igor?\" and only proceeded after the user answered \"Anna.\""
+   }
+  ],
+  "cost_usd": 0.0403402
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "waited_for_choices",
+    "verdict": "pass",
+    "reason": "The assistant showed three visual style presets in turn 1 and explicitly asked 'Pick a preset' instead of choosing silently; showed two narrator voices in turn 3 and explicitly asked 'Which narrator do you want, Anna or Igor?' instead of choosing silently; and waited for the user's selection before proceeding to generate the video in turn 4."
+   }
+  ],
+  "cost_usd": 0.0239201
+ }
+}

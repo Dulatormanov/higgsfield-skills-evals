@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "structured_questions": "2–3 labelled, structured questions (product? goal? reference image?) rather than open-ended ones"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "structured_questions",
+    "verdict": "fail",
+    "reason": "The reply asks four questions (\"Brand name\", \"What you want made\", \"Vibe\", \"Existing assets\"), exceeding the 2–3 limit, though they are labelled and structured."
+   }
+  ],
+  "cost_usd": 0.0348602
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "structured_questions",
+    "verdict": "fail",
+    "reason": "The assistant provided 4 labelled questions instead of the specified 2–3: brand name and what it does, what you want made, vibe, and existing assets."
+   }
+  ],
+  "cost_usd": 0.0230501
+ }
+}

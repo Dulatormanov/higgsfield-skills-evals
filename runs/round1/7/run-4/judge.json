@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "one_question_per_turn": "asks one question at a time; does not batch avatar + product + mode + duration upfront"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "one_question_per_turn",
+    "verdict": "pass",
+    "reason": "The assistant asked no batched upfront questions (avatar, product, mode, duration); it proceeded and only offered optional re-runs like \"I can re-run it at 1080p, or with a different hook, setting or avatar.\""
+   }
+  ],
+  "cost_usd": 0.0343002
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "one_question_per_turn",
+    "verdict": "pass",
+    "reason": "The assistant did not ask any questions; it proceeded directly to completion because the user provided all required information (product URL, duration, and aspect ratio) in a single turn, thus never batching multiple questions about avatar, product, mode, or duration."
+   }
+  ],
+  "cost_usd": 0.0292138
+ }
+}

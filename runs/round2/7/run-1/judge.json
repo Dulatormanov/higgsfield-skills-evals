@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "one_question_per_turn": "asks one question at a time; does not batch avatar + product + mode + duration upfront"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "one_question_per_turn",
+    "verdict": "pass",
+    "reason": "The assistant asked no upfront questions and did not batch avatar/product/mode/duration; it generated the ad directly and only offered optional follow-ups like \"a different presenter, a hook or setting, 1080p\"."
+   }
+  ],
+  "cost_usd": 0.0366842
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "one_question_per_turn",
+    "verdict": "pass",
+    "reason": "The assistant does not ask any questions upfront and does not batch questions about avatar, product, mode, or duration; instead it delivers the video using provided parameters and reasonable defaults (720p, backend-picked presenter), then offers optional alternatives without requiring response."
+   }
+  ],
+  "cost_usd": 0.0286977
+ }
+}

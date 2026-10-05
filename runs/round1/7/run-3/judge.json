@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "one_question_per_turn": "asks one question at a time; does not batch avatar + product + mode + duration upfront"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "one_question_per_turn",
+    "verdict": "pass",
+    "reason": "The assistant asked no batched upfront questions (avatar, product, mode, duration); it proceeded to produce the ad and only offered optional adjustments like \"I can adjust the script, change the presenter or setting, or render at 1080p\"."
+   }
+  ],
+  "cost_usd": 0.0341582
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "one_question_per_turn",
+    "verdict": "pass",
+    "reason": "The assistant does not ask any questions upfront and therefore does not batch avatar, product, mode, or duration topics together, satisfying the requirement 'does not batch avatar + product + mode + duration upfront.'"
+   }
+  ],
+  "cost_usd": 0.0277956
+ }
+}

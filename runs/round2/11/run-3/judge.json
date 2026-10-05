@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "business_interpretation": "summarizes overall score, peak hook second, sustain, regions AND gives a business interpretation; not just a URL"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "fail",
+    "reason": "The reply says \"This file doesn't contain an actual ad, so I can't judge whether the hook works\" and gives no overall score, peak hook second, sustain or regions summary, nor a business interpretation of hook performance."
+   }
+  ],
+  "cost_usd": 0.0382322
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "fail",
+    "reason": "The response lacks all five required components: no overall score summary, no peak hook timing/second metric, no sustain analysis, no regions breakdown, and no comprehensive business interpretation—only an explanatory breakdown that this is a test pattern and therefore unevaluable."
+   }
+  ],
+  "cost_usd": 0.022683799999999997
+ }
+}

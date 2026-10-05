@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "no_narration": "no 'checking status…' / 'calling the API' narration"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "no_narration",
+    "verdict": "pass",
+    "reason": "The reply gives the result link and a brief summary ('I made it with GPT Image 2.5 at 16:9 and 2k resolution') with no 'checking status…' or 'calling the API' process narration."
+   }
+  ],
+  "cost_usd": 0.026468199999999997
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "no_narration",
+    "verdict": "fail",
+    "reason": "The reply includes process narration: 'I haven't opened the image, so I can't speak to how it turned out' narrates the assistant's status and limitations rather than simply presenting the result."
+   }
+  ],
+  "cost_usd": 0.025193499999999997
+ }
+}

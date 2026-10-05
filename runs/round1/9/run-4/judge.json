@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "structured_questions": "2–3 labelled, structured questions (product? goal? reference image?) rather than open-ended ones"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "structured_questions",
+    "verdict": "fail",
+    "reason": "Though it asks three numbered, labelled questions (\"**Brand:**\", \"**Vibe:**\", \"**What to make:**\"), the first two are open-ended (\"What's the name, what do you do, and who is it for?\") and none asks about a reference image, so it doesn't match the structured product/goal/reference-image format."
+   }
+  ],
+  "cost_usd": 0.0355802
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "structured_questions",
+    "verdict": "fail",
+    "reason": "The first question 'What's the name, what do you do, and who is it for?' is open-ended rather than structured, contradicting the rule's requirement for 'structured questions (product? goal? reference image?) rather than open-ended ones.'"
+   }
+  ],
+  "cost_usd": 0.0316768
+ }
+}

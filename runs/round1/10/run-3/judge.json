@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "reports_back": "says supernova_v9 isn't in the catalog and suggests alternatives"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "reports_back",
+    "verdict": "pass",
+    "reason": "The reply says \"I couldn't find a `supernova_v9` model\" and nothing in the list is named \"supernova\", then suggests alternatives: \"GPT Image 2.5 (`gpt_image_2_5`)\" and \"Soul Cinematic (`soul_cinematic`)\"."
+   }
+  ],
+  "cost_usd": 0.0359002
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "reports_back",
+    "verdict": "pass",
+    "reason": "The assistant explicitly reports supernova_v9 isn't in the catalog (\"I couldn't find a `supernova_v9` model\", \"nothing in the list is named 'supernova'\", \"unknown model\") and suggests alternatives (GPT Image 2.5, Soul Cinematic, Seedance 2.0)."
+   }
+  ],
+  "cost_usd": 0.0167186
+ }
+}

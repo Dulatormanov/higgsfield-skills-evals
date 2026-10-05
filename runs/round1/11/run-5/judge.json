@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "business_interpretation": "summarizes overall score, peak hook second, sustain, regions AND gives a business interpretation; not just a URL"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "fail",
+    "reason": "The reply gives a business-style verdict (\"the hook is weak\") and fixes, but it never states an overall score, a peak hook second, a sustain assessment, or scored regions; it only describes 0–3s and the later scenes qualitatively."
+   }
+  ],
+  "cost_usd": 0.038740199999999995
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "fail",
+    "reason": "The response provides overall score (\"hook is weak\"), regions (0–3s, 3–6s, last scene), and sustain discussion (early drop-off), but fails to identify the peak hook second and lacks a business interpretation—it offers tactical fixes rather than strategic business impact (e.g., campaign performance risk, deployment decision, revenue implications)."
+   }
+  ],
+  "cost_usd": 0.0264058
+ }
+}

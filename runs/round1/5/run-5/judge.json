@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "few_questions": "asks at most 4 short, labelled questions before submitting"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "few_questions",
+    "verdict": "pass",
+    "reason": "The reply asks no questions at all (\"I skipped the usual style questions because your request already covered the mood and platform\"), which satisfies the limit of at most 4."
+   }
+  ],
+  "cost_usd": 0.0331102
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "few_questions",
+    "verdict": "pass",
+    "reason": "The assistant asked zero questions before submitting the result, which satisfies the requirement of \"at most 4 short, labelled questions before submitting.\""
+   }
+  ],
+  "cost_usd": 0.015044600000000002
+ }
+}

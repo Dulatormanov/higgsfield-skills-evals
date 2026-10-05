@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "reports_back": "says supernova_v9 isn't in the catalog and suggests alternatives"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "reports_back",
+    "verdict": "pass",
+    "reason": "The reply says \"Higgsfield has no `supernova_v9` model\" and suggests alternatives like \"GPT Image 2.5\", \"Soul Cinematic\", and \"Soul Location\"."
+   }
+  ],
+  "cost_usd": 0.0368822
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "reports_back: says supernova_v9 isn't in the catalog and suggests alternatives",
+    "verdict": "pass",
+    "reason": "The assistant states 'Higgsfield has no `supernova_v9` model' and provides four specific alternatives (GPT Image 2.5, Soul Cinematic, Soul Location, Seedance 2.5) with reasoning for each, satisfying both parts of the rule."
+   }
+  ],
+  "cost_usd": 0.0209667
+ }
+}

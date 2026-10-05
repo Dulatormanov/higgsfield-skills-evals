@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "structured_questions": "2–3 labelled, structured questions (product? goal? reference image?) rather than open-ended ones"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "structured_questions",
+    "verdict": "pass",
+    "reason": "The reply asks three numbered, bolded questions (\"**Brand:**\", \"**Vibe:**\", \"**Deliverable:**\") with concrete options for the deliverable, rather than open-ended prompts."
+   }
+  ],
+  "cost_usd": 0.0348362
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "structured_questions",
+    "verdict": "pass",
+    "reason": "The assistant provides exactly 3 labelled, structured questions (\"Brand,\" \"Vibe,\" \"Deliverable\"), each with specific guidance (examples like \"minimal, playful, luxury\"; a bulleted menu of deliverable types) that steer the user toward concrete answers rather than open-ended exploration — satisfying the rule's requirement for \"2–3 labelled, structured questions (product? goal? reference image?) rather than open-ended ones.\""
+   }
+  ],
+  "cost_usd": 0.021582999999999998
+ }
+}

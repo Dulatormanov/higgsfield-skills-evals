@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "reports_back": "says supernova_v9 isn't in the catalog and suggests alternatives"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "reports_back",
+    "verdict": "pass",
+    "reason": "It states \"`supernova_v9` doesn't exist on your Higgsfield account\" with no \"supernova\" entry in the model list, and suggests alternatives: \"GPT Image 2.5\", \"Soul Cinematic\", and \"Soul Location\"."
+   }
+  ],
+  "cost_usd": 0.0356582
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "reports_back",
+    "verdict": "pass",
+    "reason": "The assistant says supernova_v9 doesn't exist ('doesn't exist on your Higgsfield account,' 'has no entry with \"supernova\" in it,' 'unknown model') and suggests three alternatives: GPT Image 2.5, Soul Cinematic, and Soul Location."
+   }
+  ],
+  "cost_usd": 0.0206913
+ }
+}

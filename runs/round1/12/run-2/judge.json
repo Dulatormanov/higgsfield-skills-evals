@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "waited_for_choices": "showed presets and voices and waited for the user's choice instead of choosing silently"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "waited_for_choices",
+    "verdict": "pass",
+    "reason": "The assistant showed three presets and asked \"Выберите один из стилей\", then listed voices Anna/Igor/Grace with \"Скажите, какой голос взять\" and generated only after the user replied \"Anna.\""
+   }
+  ],
+  "cost_usd": 0.0427562
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "waited_for_choices",
+    "verdict": "pass",
+    "reason": "The assistant showed three visual style presets in turn 1 and asked 'Выберите один из стилей' (Choose one of the styles); then showed three voice options in turn 3 and asked 'Скажите, какой голос взять' (Tell me which voice to take), explicitly waiting for the user's selections before proceeding instead of choosing silently."
+   }
+  ],
+  "cost_usd": 0.0254646
+ }
+}

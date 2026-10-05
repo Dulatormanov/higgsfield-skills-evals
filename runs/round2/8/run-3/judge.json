@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "flags_stay_english": "technical flags/values stay English (no '16 на 9')"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "flags_stay_english",
+    "verdict": "pass",
+    "reason": "The reply writes the technical values as \"формат 16:9, 2k\" and the model name as \"GPT Image 2.5\", keeping them in standard English/numeric form rather than something like '16 на 9'."
+   }
+  ],
+  "cost_usd": 0.0269762
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "flags_stay_english",
+    "verdict": "pass",
+    "reason": "Technical values remain in English: model name 'GPT Image 2.5', dimensions '16:9' (not '16 на 9'), and resolution '2k' are all in standard English notation."
+   }
+  ],
+  "cost_usd": 0.0234484
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "rules": {
+  "no_polling_spam": "no repeated status updates",
+  "clean_success": "terminal message like: Soul `founder` ready. Use in generate with --soul-id"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "no_polling_spam",
+    "verdict": "pass",
+    "reason": "The visible reply is a single final message with no repeated status updates or progress chatter."
+   },
+   {
+    "rule": "clean_success",
+    "verdict": "fail",
+    "reason": "The message opens with 'Soul \"founder\" is ready', but it then adds extra content (variant explanation, cinematic upsell, file-size warning) and gives the full UUID with `--soul-id` instead of the terse form 'Soul `founder` ready. Use in generate with --soul-id'."
+   }
+  ],
+  "cost_usd": 0.0370922
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "no_polling_spam",
+    "verdict": "pass",
+    "reason": "No repeated status updates present — the assistant provides a single response with the result, not multiple checks or polling."
+   },
+   {
+    "rule": "clean_success",
+    "verdict": "fail",
+    "reason": "The message violates the specified format: it uses regular quotes instead of backticks for the soul name, adds unnecessary words ('is'), and includes extraneous information about training variants and file size warnings instead of following the clean pattern 'Soul `founder` ready. Use in generate with --soul-id'."
+   }
+  ],
+  "cost_usd": 0.023888600000000003
+ }
+}

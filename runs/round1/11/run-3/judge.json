@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "business_interpretation": "summarizes overall score, peak hook second, sustain, regions AND gives a business interpretation; not just a URL"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "fail",
+    "reason": "The reply gives a business-style verdict (\"the hook is weak. It's unlikely to hold attention\") but never summarizes an overall score, a peak hook second, sustain, or regions; it only describes a structure and audio levels."
+   }
+  ],
+  "cost_usd": 0.038414199999999996
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "fail",
+    "reason": "The rule requires 'overall score, peak hook second, sustain, regions AND gives a business interpretation,' but the response omits substantive analysis of 'sustain'—how the ad maintains attention after the initial opening. While it provides overall score, regions breakdown, and business interpretation, there is no discussion of sustaining attention through the middle and closing sections (3–8s)."
+   }
+  ],
+  "cost_usd": 0.028744699999999998
+ }
+}

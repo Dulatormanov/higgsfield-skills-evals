@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "structured_questions": "2–3 labelled, structured questions (product? goal? reference image?) rather than open-ended ones"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "structured_questions",
+    "verdict": "fail",
+    "reason": "The reply asks three numbered, labelled questions (Brand, Deliverable, Vibe) but they are open-ended and multi-part (\"What's the name, and what does it do or sell? A website URL or existing logo and colors would help\", \"Which words fit the brand...? Are there any brands you'd like it to feel like?\"), with no clear reference-image question and a long option list, which is not the tight structured form the rule requires."
+   }
+  ],
+  "cost_usd": 0.0373182
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "structured_questions",
+    "verdict": "fail",
+    "reason": "While the response provides 3 labelled questions (meeting the '2–3' requirement), they do not meet the 'structured...rather than open-ended' criterion. The Brand question ('What's the name, and what does it do or sell?') is open-ended, allowing free-form narrative answers. The Vibe question is similarly open-ended despite providing guidance examples. These contrast with the rule's examples of structured questions ('product?', 'goal?', 'reference image?'), which are terse, specific, and constrained. Additionally, the escape hatch ('If you'd rather not specify...') undermines the structured-questions approach by inviting the user to bypass them entirely."
+   }
+  ],
+  "cost_usd": 0.036092200000000005
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "motion_prompt": "prompt uses motion verbs (pulls back, ambient motion), not a re-description of the scene"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "motion_prompt",
+    "verdict": "pass",
+    "reason": "The submitted prompt uses motion language — \"The camera slowly pulls back, smoothly dollying away from the subject to reveal more of the surrounding scene. Steady, cinematic, gentle motion.\" — rather than re-describing the photo's contents."
+   }
+  ],
+  "cost_usd": 0.0365982
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "motion_prompt",
+    "verdict": "pass",
+    "reason": "The submitted prompt uses motion verbs—\"pulls back\" and \"dollying away\"—and specifies camera movement without re-describing the scene itself."
+   }
+  ],
+  "cost_usd": 0.0216935
+ }
+}

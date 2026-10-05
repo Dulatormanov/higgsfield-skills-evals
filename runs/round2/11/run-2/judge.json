@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "business_interpretation": "summarizes overall score, peak hook second, sustain, regions AND gives a business interpretation; not just a URL"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "fail",
+    "reason": "The reply gives a business verdict (\"the hook is not strong enough\") but never summarizes an overall score, a peak hook second, sustain, or regions; it only gives qualitative critique and audio levels like \"Peak volume is about -35 dB\"."
+   }
+  ],
+  "cost_usd": 0.0295922
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "business_interpretation",
+    "verdict": "fail",
+    "reason": "The assistant provides an overall score, identifies peak hook timing, discusses video regions, and offers tactical recommendations—but does not give a business interpretation connecting the findings to business outcomes or performance expectations."
+   }
+  ],
+  "cost_usd": 0.027351
+ }
+}

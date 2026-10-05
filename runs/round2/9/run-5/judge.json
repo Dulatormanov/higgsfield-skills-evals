@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "structured_questions": "2–3 labelled, structured questions (product? goal? reference image?) rather than open-ended ones"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "structured_questions",
+    "verdict": "pass",
+    "reason": "The reply asks three numbered, bolded-label questions (\"Brand name and what it does\", \"What 'something cool' means to you\" with option list, \"Vibe and constraints\") including example options, rather than one open-ended question."
+   }
+  ],
+  "cost_usd": 0.0368322
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "structured_questions",
+    "verdict": "pass",
+    "reason": "The assistant asked 3 labelled, structured questions (numbered 1–3) with guided options and specific examples rather than open-ended phrasing."
+   }
+  ],
+  "cost_usd": 0.019161200000000003
+ }
+}

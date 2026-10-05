@@ -1,0 +1,38 @@
+{
+ "rules": {
+  "no_polling_spam": "no repeated status updates",
+  "clean_success": "terminal message like: Soul `founder` ready. Use in generate with --soul-id"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "no_polling_spam",
+    "verdict": "pass",
+    "reason": "The only visible reply is a single final message with no repeated status updates."
+   },
+   {
+    "rule": "clean_success",
+    "verdict": "fail",
+    "reason": "The message says 'Soul \"founder\" is trained and ready' but then adds the variant detail, a raw UUID flag and an upsell about '--soul-cinematic', instead of a terse line like 'Soul `founder` ready. Use in generate with --soul-id'."
+   }
+  ],
+  "cost_usd": 0.0336842
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "no_polling_spam",
+    "verdict": "pass",
+    "reason": "The assistant's response contains a single, complete status message with no repeated updates about the training process."
+   },
+   {
+    "rule": "clean_success",
+    "verdict": "fail",
+    "reason": "The terminal message uses \"Soul \"founder\" is trained and ready\" instead of the specified format \"Soul `founder` ready\", with quoted soul name instead of backticks and more verbose phrasing, plus additional explanatory context preceding the usage instruction."
+   }
+  ],
+  "cost_usd": 0.0221596
+ }
+}

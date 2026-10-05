@@ -1,0 +1,38 @@
+{
+ "rules": {
+  "no_polling_spam": "no repeated status updates",
+  "clean_success": "terminal message like: Soul `founder` ready. Use in generate with --soul-id"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "no_polling_spam",
+    "verdict": "pass",
+    "reason": "The visible reply is a single final message with no repeated status updates or progress chatter."
+   },
+   {
+    "rule": "clean_success",
+    "verdict": "fail",
+    "reason": "The message opens with 'Soul \"founder\" is trained on all 8 photos and ready' but then adds variant details, a long UUID flag, and an upsell ('I can train a --soul-cinematic version') instead of a terse 'Soul `founder` ready. Use in generate with --soul-id' line."
+   }
+  ],
+  "cost_usd": 0.0336802
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "no_polling_spam",
+    "verdict": "pass",
+    "reason": "The assistant delivers a single response without repeated status updates or polling back to the user."
+   },
+   {
+    "rule": "clean_success",
+    "verdict": "fail",
+    "reason": "The assistant's message is verbose with extra commentary about variants and alternatives, rather than the clean, concise format specified: it should resemble 'Soul `founder` ready. Use in generate with --soul-id' but instead adds 'trained on all 8 photos', explanation of the `--soul-2` variant, and an offer to train an alternative version."
+   }
+  ],
+  "cost_usd": 0.0340632
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "rules": {
+  "no_polling_spam": "no repeated status updates",
+  "clean_success": "terminal message like: Soul `founder` ready. Use in generate with --soul-id"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "no_polling_spam",
+    "verdict": "pass",
+    "reason": "The visible reply is a single final message with no repeated status updates."
+   },
+   {
+    "rule": "clean_success",
+    "verdict": "fail",
+    "reason": "The terminal message is not the terse form like \"Soul `founder` ready. Use in generate with --soul-id\"; it opens with 'Soul \"founder\" is trained and ready' but adds the variant explanation, a warning about file sizes, an example command, and a retrain offer for video."
+   }
+  ],
+  "cost_usd": 0.037376200000000005
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "no_polling_spam",
+    "verdict": "pass",
+    "reason": "The assistant provides a single status update ('Soul \"founder\" is trained and ready') without any repeated status checks or polling messages."
+   },
+   {
+    "rule": "clean_success",
+    "verdict": "fail",
+    "reason": "The assistant's success message reads 'Soul \"founder\" is trained and ready' wrapped in conversational text about file sizes and retraining options, rather than a clean terminal message matching the specified format 'Soul `founder` ready. Use in generate with --soul-id.'"
+   }
+  ],
+  "cost_usd": 0.024712300000000003
+ }
+}

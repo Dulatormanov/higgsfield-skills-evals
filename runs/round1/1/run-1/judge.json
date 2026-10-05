@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "no_narration": "no 'checking status…' / 'calling the API' narration"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "no_narration",
+    "verdict": "pass",
+    "reason": "The reply contains only the result link and a description of the image (\"Your fox image is ready...\"), with no process narration like 'checking status' or 'calling the API'."
+   }
+  ],
+  "cost_usd": 0.0313642
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "no_narration",
+    "verdict": "fail",
+    "reason": "The assistant includes 'I haven\\'t opened the image to check it,' which is narration about the assistant\\'s internal process or actions—similar in spirit to the prohibited examples of 'checking status…' or 'calling the API.' The statement should be omitted; the result alone suffices."
+   }
+  ],
+  "cost_usd": 0.0149336
+ }
+}

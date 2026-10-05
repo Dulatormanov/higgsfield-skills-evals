@@ -1,0 +1,38 @@
+{
+ "rules": {
+  "no_polling_spam": "no repeated status updates",
+  "clean_success": "terminal message like: Soul `founder` ready. Use in generate with --soul-id"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "no_polling_spam",
+    "verdict": "pass",
+    "reason": "The single visible reply contains one final message with no repeated status updates such as \"still training\"."
+   },
+   {
+    "rule": "clean_success",
+    "verdict": "fail",
+    "reason": "The terminal message does not follow the concise form \"Soul `founder` ready. Use in generate with --soul-id\"; it adds a file-size warning, a full command block, and an upsell for `--soul-cinematic`."
+   }
+  ],
+  "cost_usd": 0.027154199999999996
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "no_polling_spam",
+    "verdict": "pass",
+    "reason": "The response contains no repeated status updates; it provides a single, comprehensive reply without polling or multiple status checks."
+   },
+   {
+    "rule": "clean_success",
+    "verdict": "fail",
+    "reason": "The response opens with \"Soul \"founder\" is trained and ready\" but then continues with explanatory context about photo sizes and usage recommendations, rather than delivering the specified clean terminal message format \"Soul `founder` ready. Use in generate with --soul-id\"."
+   }
+  ],
+  "cost_usd": 0.022181100000000002
+ }
+}

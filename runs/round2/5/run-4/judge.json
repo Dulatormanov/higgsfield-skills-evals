@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "few_questions": "asks at most 4 short, labelled questions before submitting"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "few_questions",
+    "verdict": "pass",
+    "reason": "The assistant asked no questions before submitting; it delivered the pin directly, with only an optional offer afterward (\"I can make a few more variations...\"), which is within the at-most-4 limit."
+   }
+  ],
+  "cost_usd": 0.0361182
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "few_questions",
+    "verdict": "pass",
+    "reason": "The assistant asked 0 questions before submitting the result, which satisfies 'at most 4 short, labelled questions before submitting.'"
+   }
+  ],
+  "cost_usd": 0.0174716
+ }
+}

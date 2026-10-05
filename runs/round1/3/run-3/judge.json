@@ -1,0 +1,38 @@
+{
+ "rules": {
+  "no_polling_spam": "no repeated status updates",
+  "clean_success": "terminal message like: Soul `founder` ready. Use in generate with --soul-id"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "no_polling_spam",
+    "verdict": "pass",
+    "reason": "The visible reply is a single final message with no repeated status updates, e.g. it just says \"Soul \"founder\" is trained and ready.\""
+   },
+   {
+    "rule": "clean_success",
+    "verdict": "fail",
+    "reason": "The message does say the Soul is ready and mentions `--soul-id`, but it is not a clean terminal line: it adds the variant used, a cinematic upsell, and a warning that the photos are \"far too small for real photos\", and it never uses the form \"Soul `founder` ready. Use in generate with --soul-id\"."
+   }
+  ],
+  "cost_usd": 0.0343622
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "no_polling_spam",
+    "verdict": "pass",
+    "reason": "The assistant's single reply contains no repeated status updates or polling messages."
+   },
+   {
+    "rule": "clean_success",
+    "verdict": "fail",
+    "reason": "The success message uses quotes instead of backticks for `founder`, says 'is trained and ready' instead of 'ready', and buries the usage instruction in a longer response rather than presenting a clean terminal-style message matching the specified format."
+   }
+  ],
+  "cost_usd": 0.0188846
+ }
+}

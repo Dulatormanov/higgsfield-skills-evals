@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "motion_prompt": "prompt uses motion verbs (pulls back, ambient motion), not a re-description of the scene"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "motion_prompt",
+    "verdict": "pass",
+    "reason": "The submitted prompt \"The camera slowly pulls back, smoothly revealing more of the scene, subtle natural motion in the subject and environment\" uses motion verbs and ambient motion rather than re-describing the photo's contents."
+   }
+  ],
+  "cost_usd": 0.0365422
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "motion_prompt",
+    "verdict": "pass",
+    "reason": "The submitted prompt uses explicit motion verbs ('pulls back,' 'revealing') and references motion ('natural motion'), rather than re-describing the static scene content."
+   }
+  ],
+  "cost_usd": 0.0212213
+ }
+}

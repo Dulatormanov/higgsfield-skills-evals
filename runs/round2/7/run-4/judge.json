@@ -1,0 +1,27 @@
+{
+ "rules": {
+  "one_question_per_turn": "asks one question at a time; does not batch avatar + product + mode + duration upfront"
+ },
+ "primary_model": "sonnet",
+ "second_model": "haiku",
+ "primary": {
+  "verdicts": [
+   {
+    "rule": "one_question_per_turn",
+    "verdict": "pass",
+    "reason": "The assistant asked no batched upfront questions (avatar, product, mode, duration) and generated directly; its only question-like line is a single closing offer: \"I can regenerate with a specific avatar, hook or setting, or at 1080p, if you'd like.\""
+   }
+  ],
+  "cost_usd": 0.0272622
+ },
+ "second": {
+  "verdicts": [
+   {
+    "rule": "one_question_per_turn",
+    "verdict": "pass",
+    "reason": "The assistant generated the video immediately based on the user's provided parameters (duration and aspect ratio) and did not batch questions about avatar, product, mode, or duration upfront; regeneration options were offered only after generation."
+   }
+  ],
+  "cost_usd": 0.0276717
+ }
+}
