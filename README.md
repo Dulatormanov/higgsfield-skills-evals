@@ -1,5 +1,9 @@
 # higgsfield-skills-evals
 
+> **Status:** Built against upstream `f83af0b` (v0.13.0, Oct 2026). The captured CLI fixtures predate
+> GPT Image 2.6 and the faceless-video skill; recapture with `tools/capture.sh` before re-running
+> against current main.
+
 `higgsfield-ai/skills` ships 14 eval scenarios and says, in `evals/README.md`: *"There is no automated
 runner yet… every refactor is a hope."* This is that runner. It grades the scenarios against recorded
 tool calls, spends no Higgsfield credits, and runs on every PR for free.
